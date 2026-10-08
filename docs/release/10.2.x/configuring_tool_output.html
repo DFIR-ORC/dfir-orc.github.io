@@ -53,6 +53,13 @@
     
     <li>
       
+        <a href="../10.4.x/configuring_tool_output.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <a href="../10.3.x/configuring_tool_output.html">10.3.x</a>
       
     </li>
@@ -196,7 +203,7 @@ Supported values are:</p>
 <li><p>Maximum</p></li>
 <li><p>Ultra</p></li>
 </ul>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">compression=</span><span class="s">&quot;fast&quot;</span><span class="nt">&gt;</span>MyOutput.7z<span class="nt">&lt;/output&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">compression=</span><span class="s">"fast"</span><span class="nt">&gt;</span>MyOutput.7z<span class="nt">&lt;/output&gt;</span>
 </pre></div>
 </div>
 <div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>MyTool.exe /out=c:\temp\foo.zip /compression=Normal
@@ -210,10 +217,10 @@ Supported values are:</p>
 <p>The only tools supporting this option are GetThis and GetSamples.</p>
 </div>
 <p>The output archive can be password protected by providing either the <code class="docutils literal notranslate"><span class="pre">/password</span></code> option or a <code class="docutils literal notranslate"><span class="pre">password</span></code> attribute for the <code class="docutils literal notranslate"><span class="pre">output</span></code> element in an XML configuration file.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">password=</span><span class="s">&quot;avproof&quot;</span><span class="nt">&gt;</span>MyOutput.7z<span class="nt">&lt;/output&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">password=</span><span class="s">"avproof"</span><span class="nt">&gt;</span>MyOutput.7z<span class="nt">&lt;/output&gt;</span>
 </pre></div>
 </div>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>MyTool.exe /out=MyOutput.7z /password=<span class="s2">&quot;avproof&quot;</span>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>MyTool.exe /out=MyOutput.7z /password=<span class="s2">"avproof"</span>
 </pre></div>
 </div>
 <p>This password should not be regarded as a security feature but can be used to evade anti-viruses when collecting malicious samples.
@@ -225,11 +232,11 @@ In order to encrypt archives, one should use the corresponding feature in <a cla
 <p>To reduce output file size and ease file analysis on Linux systems (that seems to have issues with UTF16), the default encoding for CSV is UTF8.
 The command-line options <code class="docutils literal notranslate"><span class="pre">/utf8</span></code> and <code class="docutils literal notranslate"><span class="pre">/utf16</span></code> can be used to explicitly control the encoding of the output.</p>
 <p>Also, XML configuration files elements <code class="docutils literal notranslate"><span class="pre">output</span></code> can have an optional attribute <code class="docutils literal notranslate"><span class="pre">encoding</span></code>:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">encoding=</span><span class="s">&quot;utf16&quot;</span><span class="nt">&gt;</span>c:\temp<span class="nt">&lt;/output&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">encoding=</span><span class="s">"utf16"</span><span class="nt">&gt;</span>c:\temp<span class="nt">&lt;/output&gt;</span>
 </pre></div>
 </div>
 <p>Or</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">encoding=</span><span class="s">&quot;utf8&quot;</span><span class="nt">&gt;</span>c:\temp\test.csv<span class="nt">&lt;/output&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">encoding=</span><span class="s">"utf8"</span><span class="nt">&gt;</span>c:\temp\test.csv<span class="nt">&lt;/output&gt;</span>
 </pre></div>
 </div>
 </section>

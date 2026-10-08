@@ -52,6 +52,13 @@
     
     <li>
       
+        <a href="../10.4.x/FatInfo.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -229,7 +236,7 @@ Basically, the tool enumerates the file system entries and outputs user-chosen d
 
 <span class="w">    </span><span class="nt">&lt;output&gt;</span>c:\TEMP\CompleteUSN.csv<span class="nt">&lt;/output&gt;</span>
 
-<span class="w">    </span><span class="nt">&lt;logging</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;c:\TEMP\FatInfo.log&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;logging</span><span class="w"> </span><span class="na">file=</span><span class="s">"c:\TEMP\FatInfo.log"</span><span class="w"> </span><span class="nt">/&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>F:\<span class="nt">&lt;/location&gt;</span>
 
@@ -373,7 +380,7 @@ Basically, the tool enumerates the file system entries and outputs user-chosen d
 <p>This only computes a value put in the column SHA1 if the file size is smaller than 1 MB.</p>
 <p>Equivalent XML syntax:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;columns&gt;</span>
-<span class="w">    </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">SizeLT=</span><span class="s">&quot;1M&quot;</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/add&gt;</span>
+<span class="w">    </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">SizeLT=</span><span class="s">"1M"</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/add&gt;</span>
 <span class="nt">&lt;/columns&gt;</span>
 </pre></div>
 </div>
@@ -384,7 +391,7 @@ Basically, the tool enumerates the file system entries and outputs user-chosen d
 <p>This does not compute MD5 if the file has an archive extension (.cab, .zip).</p>
 <p>Equivalent XML syntax:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;columns&gt;</span>
-<span class="w">    </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">ExtArchive=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>MD5<span class="nt">&lt;/omit&gt;</span>
+<span class="w">    </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">ExtArchive=</span><span class="s">""</span><span class="nt">&gt;</span>MD5<span class="nt">&lt;/omit&gt;</span>
 <span class="nt">&lt;/columns&gt;</span>
 </pre></div>
 </div>
@@ -398,8 +405,8 @@ Basically, the tool enumerates the file system entries and outputs user-chosen d
 </div>
 <p>For example, the following filters</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;columns&gt;</span>
-<span class="w">    </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">SizeLT=</span><span class="s">&quot;1M&quot;</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/add&gt;</span>
-<span class="w">    </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">ExtArchive=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/omit&gt;</span>
+<span class="w">    </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">SizeLT=</span><span class="s">"1M"</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/add&gt;</span>
+<span class="w">    </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">ExtArchive=</span><span class="s">""</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/omit&gt;</span>
 <span class="nt">&lt;/columns&gt;</span>
 </pre></div>
 </div>
@@ -436,7 +443,7 @@ Basically, the tool enumerates the file system entries and outputs user-chosen d
 </pre></div>
 </div>
 <p>Equivalent XML Syntax:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;fatinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">&quot;MFT&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;fatinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">"MFT"</span><span class="nt">&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;output&gt;</span>Details.csv<span class="nt">&lt;/output&gt;</span>
 
@@ -444,7 +451,7 @@ Basically, the tool enumerates the file system entries and outputs user-chosen d
 
 <span class="w">    </span><span class="nt">&lt;columns&gt;</span>
 <span class="w">        </span><span class="nt">&lt;default&gt;</span>Default<span class="nt">&lt;/default&gt;</span>
-<span class="w">        </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">HasVersionInfo=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;&lt;/add&gt;</span>
+<span class="w">        </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">HasVersionInfo=</span><span class="s">""</span><span class="nt">&gt;&lt;/add&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/columns&gt;</span>
 <span class="nt">&lt;/fatinfo&gt;</span>
 </pre></div>
@@ -462,8 +469,8 @@ Basically, the tool enumerates the file system entries and outputs user-chosen d
 
 <span class="w">    </span><span class="nt">&lt;columns&gt;</span>
 <span class="w">        </span><span class="nt">&lt;default&gt;</span>Default<span class="nt">&lt;/default&gt;</span>
-<span class="w">        </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">HasPE=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>Hashes,Details<span class="nt">&lt;/add&gt;</span>
-<span class="w">        </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">SizeGT=</span><span class="s">&quot;1M&quot;</span><span class="nt">&gt;</span>Hashes<span class="nt">&lt;/omit&gt;</span>
+<span class="w">        </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">HasPE=</span><span class="s">""</span><span class="nt">&gt;</span>Hashes,Details<span class="nt">&lt;/add&gt;</span>
+<span class="w">        </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">SizeGT=</span><span class="s">"1M"</span><span class="nt">&gt;</span>Hashes<span class="nt">&lt;/omit&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/columns&gt;</span>
 <span class="nt">&lt;/fatinfo&gt;</span>
 </pre></div>

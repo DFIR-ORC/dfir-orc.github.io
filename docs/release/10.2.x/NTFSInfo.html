@@ -52,6 +52,13 @@
     
     <li>
       
+        <a href="../10.4.x/NTFSInfo.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <a href="../10.3.x/NTFSInfo.html">10.3.x</a>
       
     </li>
@@ -604,15 +611,15 @@ This file is <strong>not</strong> sorted.</p>
 <ul class="simple">
 <li><p>Command-line parameters example:</p></li>
 </ul>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">&quot;</span><span class="nv">%SystemDrive%</span><span class="s2">\Program Files&quot;</span> /fileinfo=<span class="nv">%TEMP%</span>\test.csv /logfile=<span class="nv">%TEMP%</span>\NTFSInfo.log /Dates,File,ParentName,USN,FRN,LastAttrChangeDate,ADS,SizeInBytes
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">"</span><span class="nv">%SystemDrive%</span><span class="s2">\Program Files"</span> /fileinfo=<span class="nv">%TEMP%</span>\test.csv /logfile=<span class="nv">%TEMP%</span>\NTFSInfo.log /Dates,File,ParentName,USN,FRN,LastAttrChangeDate,ADS,SizeInBytes
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>XML configuration file example:</p></li>
 </ul>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfsinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">&quot;MFT&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfsinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">"MFT"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;fileinfo&gt;</span>%TEMP%\test.csv<span class="nt">&lt;/fileinfo&gt;</span>
-<span class="w">    </span><span class="nt">&lt;logging</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;%TEMP%\NTFSInfo.log&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;logging</span><span class="w"> </span><span class="na">file=</span><span class="s">"%TEMP%\NTFSInfo.log"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>%SystemDrive%\Program<span class="w"> </span>files<span class="nt">&lt;/location&gt;</span>
 <span class="w">    </span><span class="nt">&lt;columns&gt;</span>
 <span class="w">        </span><span class="nt">&lt;default&gt;</span>Dates<span class="nt">&lt;/default&gt;</span>
@@ -1090,7 +1097,7 @@ Filtering column content can help reduce resource consumption for some columns (
 <li><p>XML element:</p>
 <blockquote>
 <div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;columns&gt;</span>
-<span class="w">    </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">SizeLT=</span><span class="s">&quot;1M&quot;</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/add&gt;</span>
+<span class="w">    </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">SizeLT=</span><span class="s">"1M"</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/add&gt;</span>
 <span class="nt">&lt;/columns&gt;</span>
 </pre></div>
 </div>
@@ -1109,7 +1116,7 @@ Filtering column content can help reduce resource consumption for some columns (
 <li><p>XML element:</p>
 <blockquote>
 <div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;columns&gt;</span>
-<span class="w">    </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">ExtArchive=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>MD5<span class="nt">&lt;/omit&gt;</span>
+<span class="w">    </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">ExtArchive=</span><span class="s">""</span><span class="nt">&gt;</span>MD5<span class="nt">&lt;/omit&gt;</span>
 <span class="nt">&lt;/columns&gt;</span>
 </pre></div>
 </div>
@@ -1125,8 +1132,8 @@ Filtering column content can help reduce resource consumption for some columns (
 </ol>
 <p>For example:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;columns&gt;</span>
-<span class="w">    </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">SizeLT=</span><span class="s">&quot;1M&quot;</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/add&gt;</span>
-<span class="w">    </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">ExtArchive=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/omit&gt;</span>
+<span class="w">    </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">SizeLT=</span><span class="s">"1M"</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/add&gt;</span>
+<span class="w">    </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">ExtArchive=</span><span class="s">""</span><span class="nt">&gt;</span>SHA1<span class="nt">&lt;/omit&gt;</span>
 <span class="nt">&lt;/columns&gt;</span>
 </pre></div>
 </div>
@@ -1143,7 +1150,7 @@ Filtering column content can help reduce resource consumption for some columns (
 </pre></div>
 </div>
 <p>The equivalent XML syntax would be:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfsinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">&quot;MFT&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfsinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">"MFT"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;fileinfo&gt;</span>VolumesEntries.csv<span class="nt">&lt;/fileinfo&gt;</span>
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>*<span class="nt">&lt;/location&gt;</span>
 <span class="w">    </span><span class="nt">&lt;columns&gt;</span>
@@ -1161,12 +1168,12 @@ Filtering column content can help reduce resource consumption for some columns (
 </pre></div>
 </div>
 <p>Equivalent XML Syntax:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfsinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">&quot;MFT&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfsinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">"MFT"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;fileinfo&gt;</span>Details.csv<span class="nt">&lt;/fileinfo&gt;</span>
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>%SystemDrive%\<span class="nt">&lt;/location&gt;</span>
 <span class="w">    </span><span class="nt">&lt;columns&gt;</span>
 <span class="w">        </span><span class="nt">&lt;default&gt;</span>Default<span class="nt">&lt;/default&gt;</span>
-<span class="w">        </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">HasVersionInfo=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>Details<span class="nt">&lt;/add&gt;</span>
+<span class="w">        </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">HasVersionInfo=</span><span class="s">""</span><span class="nt">&gt;</span>Details<span class="nt">&lt;/add&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/columns&gt;</span>
 <span class="nt">&lt;/ntfsinfo&gt;</span>
 </pre></div>
@@ -1179,13 +1186,13 @@ Filtering column content can help reduce resource consumption for some columns (
 </pre></div>
 </div>
 <p>Equivalent XML Syntax:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfsinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">&quot;MFT&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfsinfo</span><span class="w"> </span><span class="na">walker=</span><span class="s">"MFT"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;fileinfo&gt;</span>%TEMP%\test.csv<span class="nt">&lt;/fileinfo&gt;</span>
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>%SystemDrive%\<span class="nt">&lt;/location&gt;</span>
 <span class="w">    </span><span class="nt">&lt;columns&gt;</span>
 <span class="w">        </span><span class="nt">&lt;default&gt;</span>Default<span class="nt">&lt;/default&gt;</span>
-<span class="w">        </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">HasPE=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>Hashes,Details<span class="nt">&lt;/add&gt;</span>
-<span class="w">        </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">SizeGT=</span><span class="s">&quot;1M&quot;</span><span class="nt">&gt;</span>Hashes<span class="nt">&lt;/omit&gt;</span>
+<span class="w">        </span><span class="nt">&lt;add</span><span class="w"> </span><span class="na">HasPE=</span><span class="s">""</span><span class="nt">&gt;</span>Hashes,Details<span class="nt">&lt;/add&gt;</span>
+<span class="w">        </span><span class="nt">&lt;omit</span><span class="w"> </span><span class="na">SizeGT=</span><span class="s">"1M"</span><span class="nt">&gt;</span>Hashes<span class="nt">&lt;/omit&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/columns&gt;</span>
 <span class="nt">&lt;/ntfsinfo&gt;</span>
 </pre></div>

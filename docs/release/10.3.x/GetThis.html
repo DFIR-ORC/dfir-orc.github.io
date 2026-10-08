@@ -52,6 +52,13 @@
     
     <li>
       
+        <a href="../10.4.x/GetThis.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -236,22 +243,22 @@ The same sample collected with the deprecated XOR pattern <code class="docutils 
 <p>GetThis can be used in two mutually exclusive manners, etiher with command-line parameters or with an XML configuration file.
 The XML syntax is to be preferred as it provides a better access to GetThis functionalities, especially the limit settings and yara rules.</p>
 <p>A typical command-line parameter syntax looks like the following:</p>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe GetThis /sample=git.exe /out=git.7z <span class="s2">&quot;C:\Program Files\git\bin&quot;</span> /nolimits
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe GetThis /sample=git.exe /out=git.7z <span class="s2">"C:\Program Files\git\bin"</span> /nolimits
 </pre></div>
 </div>
 <p id="getthis-xml-example">A typical XML configuration file looks like the following:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;getthis&gt;</span>
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>%SystemDrive%\<span class="nt">&lt;/location&gt;</span>
-<span class="w">    </span><span class="nt">&lt;yara</span><span class="w"> </span><span class="na">block=</span><span class="s">&quot;20M&quot;</span><span class="w"> </span><span class="na">overlap=</span><span class="s">&quot;2M&quot;</span><span class="w"> </span><span class="na">timeout=</span><span class="s">&quot;20&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;GetThisSample.yara&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">&quot;50MB&quot;</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">&quot;15000&quot;</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">&quot;1024MB&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;git&quot;</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">&quot;50MB&quot;</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">&quot;150&quot;</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">&quot;150MB&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Program Files\git\bin\git.exe&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;yara</span><span class="w"> </span><span class="na">block=</span><span class="s">"20M"</span><span class="w"> </span><span class="na">overlap=</span><span class="s">"2M"</span><span class="w"> </span><span class="na">timeout=</span><span class="s">"20"</span><span class="w"> </span><span class="na">source=</span><span class="s">"GetThisSample.yara"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"50MB"</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">"15000"</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">"1024MB"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"git"</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"50MB"</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">"150"</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">"150MB"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Program Files\git\bin\git.exe"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/sample&gt;</span>
-<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;WSTCODEC&quot;</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">&quot;50MB&quot;</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">&quot;150&quot;</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">&quot;150MB&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Windows\System32\DRIVERS\WSTCODEC.SYS&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"WSTCODEC"</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"50MB"</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">"150"</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">"150MB"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Windows\System32\DRIVERS\WSTCODEC.SYS"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/sample&gt;</span>
-<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;notdll&quot;</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">&quot;80MB&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name_match=</span><span class="s">&quot;\*.dll&quot;</span><span class="w">  </span><span class="na">yara_rule=</span><span class="s">&quot;is_not_dll&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"notdll"</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"80MB"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name_match=</span><span class="s">"\*.dll"</span><span class="w">  </span><span class="na">yara_rule=</span><span class="s">"is_not_dll"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/sample&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/samples&gt;</span>
 <span class="nt">&lt;/getthis&gt;</span>
@@ -340,7 +347,7 @@ Use the option value <code class="docutils literal notranslate"><span class="pre
 <ul class="simple">
 <li><p>XML element:</p></li>
 </ul>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">XOR=</span><span class="s">&quot;0x0BADF00D&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">XOR=</span><span class="s">"0x0BADF00D"</span><span class="nt">&gt;</span>
 <span class="w">    </span>PathToDirOrArchive
 <span class="nt">&lt;/output&gt;</span>
 </pre></div>
@@ -403,14 +410,14 @@ Those can be specified using three attributes:</p>
 <p class="admonition-title">Important</p>
 <p>The tool does not run unless limits are explicitly waived (using <code class="docutils literal notranslate"><span class="pre">nolimits</span></code>) or a combination of the <code class="docutils literal notranslate"><span class="pre">samples</span></code> attributes that determine the maximum size of the collection.</p>
 </div>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">&quot;500MB&quot;</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">&quot;150&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"500MB"</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">"150"</span><span class="w"> </span><span class="nt">&gt;</span>
 
-<span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;git&quot;</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">&quot;50MB&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Program Files\Git\bin\git.exe&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"git"</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"50MB"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Program Files\Git\bin\git.exe"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/sample&gt;</span>
 
-<span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;WSTCODEC&quot;</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">&quot;15&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Windows\System32\DRIVERS\WSTCODEC.SYS&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"WSTCODEC"</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">"15"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Windows\System32\DRIVERS\WSTCODEC.SYS"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/sample&gt;</span>
 
 <span class="nt">&lt;/samples&gt;</span>
@@ -461,12 +468,12 @@ Additionally, a single match in the <em>git</em> group cannot be larger than 50 
 </tbody>
 </table>
 <p>The syntax is as follows:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">content=</span><span class="s">&quot;data&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;git&quot;</span><span class="w"> </span><span class="na">content=</span><span class="s">&quot;strings&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Program Files\Git\bin\git.exe&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">content=</span><span class="s">"data"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"git"</span><span class="w"> </span><span class="na">content=</span><span class="s">"strings"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Program Files\Git\bin\git.exe"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/sample&gt;</span>
-<span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;WSTCODEC&quot;</span><span class="w"> </span><span class="na">content=</span><span class="s">&quot;strings:min=5,max=512&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Windows\System32\DRIVERS\WSTCODEC.SYS&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"WSTCODEC"</span><span class="w"> </span><span class="na">content=</span><span class="s">"strings:min=5,max=512"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Windows\System32\DRIVERS\WSTCODEC.SYS"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/sample&gt;</span>
 <span class="nt">&lt;/samples&gt;</span>
 </pre></div>
@@ -556,7 +563,7 @@ While the most classical use of this element is path-related, it is possible to 
 </pre></div>
 </div>
 <p>Equivalent XML Syntax:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">nolimits=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">nolimits=</span><span class="s">""</span><span class="nt">&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;output&gt;</span>%TEMP%<span class="nt">&lt;/output&gt;</span>
 
@@ -564,7 +571,7 @@ While the most classical use of this element is path-related, it is possible to 
 
 <span class="w">    </span><span class="nt">&lt;samples&gt;</span>
 <span class="w">        </span><span class="nt">&lt;sample&gt;</span>
-<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name_match=</span><span class="s">&quot;ker*.dll&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name_match=</span><span class="s">"ker*.dll"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/sample&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/samples&gt;</span>
 
@@ -579,15 +586,15 @@ While the most classical use of this element is path-related, it is possible to 
 </pre></div>
 </div>
 <p>Equivalent XML Syntax:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">nolimits=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">nolimits=</span><span class="s">""</span><span class="w"> </span><span class="nt">&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;output&gt;</span>%TEMP%<span class="nt">&lt;/output&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>%SystemDrive%\<span class="nt">&lt;/location&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;samples&gt;</span>
-<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;calc&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">ads=</span><span class="s">&quot;calc.exe&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"calc"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">ads=</span><span class="s">"calc.exe"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/sample&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/samples&gt;</span>
 
@@ -607,15 +614,15 @@ While the most classical use of this element is path-related, it is possible to 
 </pre></div>
 </div>
 <p>Equivalent XML Syntax:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">nolimits=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">nolimits=</span><span class="s">""</span><span class="w"> </span><span class="nt">&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;output&gt;</span>%TEMP%<span class="nt">&lt;/output&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>%SystemDrive%\temp<span class="nt">&lt;/location&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;samples&gt;</span>
-<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Malware&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;HostFileName.txt&quot;</span><span class="w"> </span><span class="na">ea_match=</span><span class="s">&quot;Malware*.exe&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"Malware"</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"HostFileName.txt"</span><span class="w"> </span><span class="na">ea_match=</span><span class="s">"Malware*.exe"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/sample&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/samples&gt;</span>
 

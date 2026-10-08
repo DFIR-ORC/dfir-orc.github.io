@@ -53,6 +53,13 @@
     
     <li>
       
+        <a href="../10.4.x/configuring_yara.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -127,7 +134,7 @@
 </dd>
 </dl>
 <p>A typical XML line for a <code class="docutils literal notranslate"><span class="pre">yara</span></code> element:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;yara</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;IOC.yara&quot;</span><span class="w"> </span><span class="na">block=</span><span class="s">&quot;2M&quot;</span><span class="w"> </span><span class="na">timeout=</span><span class="s">&quot;120&quot;</span><span class="w"> </span><span class="na">overlap=</span><span class="s">&quot;8192&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;yara</span><span class="w"> </span><span class="na">source=</span><span class="s">"IOC.yara"</span><span class="w"> </span><span class="na">block=</span><span class="s">"2M"</span><span class="w"> </span><span class="na">timeout=</span><span class="s">"120"</span><span class="w"> </span><span class="na">overlap=</span><span class="s">"8192"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <section id="source-attribute">
@@ -135,7 +142,7 @@
 <p>Comma-separated or semicolon-separated list of yara files.
 This list can be actual file names or references to embedded resources or both.
 When specifying file names, the paths are relative to the folder from which the configured binary is executed.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>source=&quot;res:#MyYaraContent,rules\ruleset.yara&quot;
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>source="res:#MyYaraContent,rules\ruleset.yara"
 </pre></div>
 </div>
 </section>
@@ -147,7 +154,7 @@ When specifying file names, the paths are relative to the folder from which the 
 <code class="docutils literal notranslate"><span class="pre">blocks_legacy</span></code> to read and scan files in blocks of size given by the <a class="reference external" href="#configuring-yara-block">block</a> attribute</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">filemapping</span></code> to read and scan files in one chunk using a pagefile-backed file mapping. This is <em>not</em> the same behavior as the <code class="docutils literal notranslate"><span class="pre">yarac.exe</span></code> binary which uses a file-backed mapping implying a sharing lock on the file which would be hazardous during live system scanning.</p></li>
 </ul>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>scan_method=&quot;blocks&quot;
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>scan_method="blocks"
 </pre></div>
 </div>
 <div class="admonition note">
@@ -174,7 +181,7 @@ also not fully compatible with all YARA modules.</p>
 <section id="block-attribute">
 <span id="configuring-yara-block"></span><h2><code class="docutils literal notranslate"><span class="pre">block</span></code> Attribute<a class="headerlink" href="#block-attribute" title="Permalink to this heading">¶</a></h2>
 <p>Integer specifying the size in bytes of the buffer Yara will use to scan each file. The following multipliers can be suffixed to this number: K, M, G (for kilobyte, megabyte and gigabyte respectively).</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>block=&quot;2M&quot;
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>block="2M"
 </pre></div>
 </div>
 <div class="admonition note">
@@ -185,14 +192,14 @@ also not fully compatible with all YARA modules.</p>
 <section id="overlap-attribute">
 <span id="configuring-yara-overlap"></span><h2><code class="docutils literal notranslate"><span class="pre">overlap</span></code> Attribute<a class="headerlink" href="#overlap-attribute" title="Permalink to this heading">¶</a></h2>
 <p>Integer specifying the size of the overlapping block created to scan for content that may match bytes in the region between two blocks. The following multipliers can be suffixed to this number: K, M, G (for kilobyte, megabyte and gigabyte respectively).</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>overlap=&quot;4K&quot;
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>overlap="4K"
 </pre></div>
 </div>
 </section>
 <section id="timeout-attribute">
 <span id="configuring-yara-timeout"></span><h2><code class="docutils literal notranslate"><span class="pre">timeout</span></code> Attribute<a class="headerlink" href="#timeout-attribute" title="Permalink to this heading">¶</a></h2>
 <p>Number of <em>seconds</em> after which the Yara engine will abort a file scan. This limit applies to each file individually.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>timeout=&quot;120&quot;
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span>timeout="120"
 </pre></div>
 </div>
 </section>

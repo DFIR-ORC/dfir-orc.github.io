@@ -52,6 +52,13 @@
     
     <li>
       
+        <a href="../10.4.x/wolf_config.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -214,9 +221,9 @@ Its point is to be exhaustive from the point of view of existing usable elements
 <section id="example">
 <h3>Example<a class="headerlink" href="#example" title="Permalink to this heading">¶</a></h3>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;log&gt;</span>
-<span class="w">    </span><span class="nt">&lt;console</span><span class="w"> </span><span class="na">level=</span><span class="s">&quot;critical&quot;</span><span class="w"> </span><span class="na">backtrace=</span><span class="s">&quot;off&quot;</span><span class="nt">&gt;&lt;/console&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">level=</span><span class="s">&quot;error&quot;</span><span class="w"> </span><span class="na">backtrace=</span><span class="s">&quot;error&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">disposition=</span><span class="s">&quot;truncate&quot;</span><span class="nt">&gt;</span>ORC_{SystemType}_{FullComputerName}_{TimeStamp}.dev.log<span class="nt">&lt;/output&gt;</span>
+<span class="w">    </span><span class="nt">&lt;console</span><span class="w"> </span><span class="na">level=</span><span class="s">"critical"</span><span class="w"> </span><span class="na">backtrace=</span><span class="s">"off"</span><span class="nt">&gt;&lt;/console&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">level=</span><span class="s">"error"</span><span class="w"> </span><span class="na">backtrace=</span><span class="s">"error"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">disposition=</span><span class="s">"truncate"</span><span class="nt">&gt;</span>ORC_{SystemType}_{FullComputerName}_{TimeStamp}.dev.log<span class="nt">&lt;/output&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/file&gt;</span>
 <span class="nt">&lt;/log&gt;</span>
 </pre></div>
@@ -295,7 +302,7 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 </section>
 <section id="id16">
 <h3>Example<a class="headerlink" href="#id16" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;outline</span><span class="w"> </span><span class="na">disposition=</span><span class="s">&#39;truncate&#39;</span><span class="w"> </span><span class="nt">&gt;</span>DFIR-ORC\_{SystemType}_{ComputerName}.json<span class="nt">&lt;/outline&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;outline</span><span class="w"> </span><span class="na">disposition=</span><span class="s">'truncate'</span><span class="w"> </span><span class="nt">&gt;</span>DFIR-ORC\_{SystemType}_{ComputerName}.json<span class="nt">&lt;/outline&gt;</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
@@ -350,7 +357,7 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 </section>
 <section id="id21">
 <h3>Example<a class="headerlink" href="#id21" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;outcome</span><span class="w"> </span><span class="na">disposition=</span><span class="s">&#39;truncate&#39;</span><span class="w"> </span><span class="nt">&gt;</span>DFIR-ORC\_{SystemType}_{ComputerName}.json<span class="nt">&lt;/outcome&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;outcome</span><span class="w"> </span><span class="na">disposition=</span><span class="s">'truncate'</span><span class="w"> </span><span class="nt">&gt;</span>DFIR-ORC\_{SystemType}_{ComputerName}.json<span class="nt">&lt;/outcome&gt;</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
@@ -377,7 +384,7 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 </section>
 <section id="id25">
 <h3>Example<a class="headerlink" href="#id25" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;certfr&#39;</span><span class="w"> </span><span class="na">archive=</span><span class="s">&#39;*&#39;</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">'certfr'</span><span class="w"> </span><span class="na">archive=</span><span class="s">'*'</span><span class="w"> </span><span class="nt">&gt;</span>
 <span class="w">  </span>-----BEGIN<span class="w"> </span>CERTIFICATE-----
 <span class="w">    </span>...<span class="w"> </span>value<span class="w"> </span>...
 <span class="w">  </span>-----END<span class="w"> </span>CERTIFICATE-----
@@ -460,12 +467,12 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 </section>
 <section id="id29">
 <h3>Example<a class="headerlink" href="#id29" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">job=</span><span class="s">&quot;DFIR-ORC&quot;</span><span class="w"> </span><span class="na">method=</span><span class="s">&quot;BITS&quot;</span>
-<span class="w">  </span><span class="na">server=</span><span class="s">&quot;http://MyBits.MyOrg.com&quot;</span>
-<span class="w">  </span><span class="na">path=</span><span class="s">&quot;upload&quot;</span>
-<span class="w">  </span><span class="na">user=</span><span class="s">&quot;MyORG\BITSUploadClient&quot;</span><span class="w"> </span><span class="na">password=</span><span class="s">&quot;P@ssw0rd!&quot;</span>
-<span class="w">  </span><span class="na">operation=</span><span class="s">&quot;move&quot;</span>
-<span class="w">  </span><span class="na">include=</span><span class="s">&quot;DFIR-ORC_*_Hives.7z&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">job=</span><span class="s">"DFIR-ORC"</span><span class="w"> </span><span class="na">method=</span><span class="s">"BITS"</span>
+<span class="w">  </span><span class="na">server=</span><span class="s">"http://MyBits.MyOrg.com"</span>
+<span class="w">  </span><span class="na">path=</span><span class="s">"upload"</span>
+<span class="w">  </span><span class="na">user=</span><span class="s">"MyORG\BITSUploadClient"</span><span class="w"> </span><span class="na">password=</span><span class="s">"P@ssw0rd!"</span>
+<span class="w">  </span><span class="na">operation=</span><span class="s">"move"</span>
+<span class="w">  </span><span class="na">include=</span><span class="s">"DFIR-ORC_*_Hives.7z"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
@@ -568,9 +575,9 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 </section>
 <section id="id34">
 <h3>Example<a class="headerlink" href="#id34" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;Quick\_{ComputerName}.7z&#39;</span><span class="w"> </span><span class="na">keyword=</span><span class="s">&#39;Basic&#39;</span><span class="w"> </span><span class="na">concurrency=</span><span class="s">&#39;2&#39;</span><span class="w"> </span><span class="na">repeat=</span><span class="s">&#39;Overwrite&#39;</span><span class="w"> </span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;restrictions</span><span class="w"> </span><span class="na">JobMemoryLimit=</span><span class="s">&#39;3G&#39;</span><span class="w"> </span><span class="na">JobCPULimit=</span><span class="s">&#39;30&#39;</span><span class="w"> </span><span class="na">ProcessMemoryLimit=</span><span class="s">&#39;1G&#39;</span>
-<span class="w">      </span><span class="na">ElapsedTimeLimit=</span><span class="s">&#39;360&#39;</span><span class="w"> </span><span class="na">ProcessCPULimit=</span><span class="s">&#39;10&#39;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">'Quick\_{ComputerName}.7z'</span><span class="w"> </span><span class="na">keyword=</span><span class="s">'Basic'</span><span class="w"> </span><span class="na">concurrency=</span><span class="s">'2'</span><span class="w"> </span><span class="na">repeat=</span><span class="s">'Overwrite'</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;restrictions</span><span class="w"> </span><span class="na">JobMemoryLimit=</span><span class="s">'3G'</span><span class="w"> </span><span class="na">JobCPULimit=</span><span class="s">'30'</span><span class="w"> </span><span class="na">ProcessMemoryLimit=</span><span class="s">'1G'</span>
+<span class="w">      </span><span class="na">ElapsedTimeLimit=</span><span class="s">'360'</span><span class="w"> </span><span class="na">ProcessCPULimit=</span><span class="s">'10'</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span>...
 <span class="nt">&lt;/archive&gt;</span>
 </pre></div>
@@ -614,7 +621,7 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 </section>
 <section id="id38">
 <h3>Example<a class="headerlink" href="#id38" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;restrictions</span><span class="w"> </span><span class="na">JobMemoryLimit=</span><span class="s">&quot;3G&quot;</span><span class="w"> </span><span class="na">ProcessMemoryLimit=</span><span class="s">&quot;2G&quot;</span><span class="w"> </span><span class="na">ElapsedTimeLimit=</span><span class="s">&quot;360&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;restrictions</span><span class="w"> </span><span class="na">JobMemoryLimit=</span><span class="s">"3G"</span><span class="w"> </span><span class="na">ProcessMemoryLimit=</span><span class="s">"2G"</span><span class="w"> </span><span class="na">ElapsedTimeLimit=</span><span class="s">"360"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
@@ -689,13 +696,13 @@ The available values for this attribute are:</p>
 </section>
 <section id="id41">
 <h3>Example<a class="headerlink" href="#id41" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;command</span><span class="w"> </span><span class="na">keyword=</span><span class="s">&#39;NTFSInfo&#39;</span><span class="w">  </span><span class="na">queue=</span><span class="s">&#39;flush&#39;</span><span class="nt">&gt;</span>
-<span class="w">          </span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;DFIR-Orc.exe&#39;</span><span class="w"> </span><span class="na">run=</span><span class="s">&#39;self:#NTFSInfo&#39;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;command</span><span class="w"> </span><span class="na">keyword=</span><span class="s">'NTFSInfo'</span><span class="w">  </span><span class="na">queue=</span><span class="s">'flush'</span><span class="nt">&gt;</span>
+<span class="w">          </span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">'DFIR-Orc.exe'</span><span class="w"> </span><span class="na">run=</span><span class="s">'self:#NTFSInfo'</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">          </span><span class="nt">&lt;argument&gt;</span>/config=res:#ntfsinfo_basic<span class="nt">&lt;/argument&gt;</span>
-<span class="w">          </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;NTFSInfo&#39;</span>
-<span class="w">                  </span><span class="na">source=</span><span class="s">&#39;Directory&#39;</span><span class="w"> </span><span class="na">filematch=</span><span class="s">&#39;\*.csv&#39;</span>
-<span class="w">                  </span><span class="na">argument=</span><span class="s">&#39;/fileinfo={DirectoryName}&#39;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">          </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;NTFSInfo.log&#39;</span><span class="w"> </span><span class="na">source=</span><span class="s">&#39;StdOut&#39;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">          </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">'NTFSInfo'</span>
+<span class="w">                  </span><span class="na">source=</span><span class="s">'Directory'</span><span class="w"> </span><span class="na">filematch=</span><span class="s">'\*.csv'</span>
+<span class="w">                  </span><span class="na">argument=</span><span class="s">'/fileinfo={DirectoryName}'</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">          </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">'NTFSInfo.log'</span><span class="w"> </span><span class="na">source=</span><span class="s">'StdOut'</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/command&gt;</span>
 </pre></div>
 </div>
@@ -739,7 +746,7 @@ Attributes named run, run32 and run64 can use the <a class="reference internal" 
 </section>
 <section id="id44">
 <h3>Example<a class="headerlink" href="#id44" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;ipconfig.exe&#39;</span><span class="w"> </span><span class="na">run=</span><span class="s">&#39;%windir%\System32\ipconfig.exe&#39;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">'ipconfig.exe'</span><span class="w"> </span><span class="na">run=</span><span class="s">'%windir%\System32\ipconfig.exe'</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
@@ -772,8 +779,8 @@ Command-line arguments can be passed to a tool using the argument attribute.</p>
 </section>
 <section id="id48">
 <h3>Example<a class="headerlink" href="#id48" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;input</span><span class="w">  </span><span class="na">name=</span><span class="s">&#39;NTFSInfo_Config.xml&#39;</span><span class="w"> </span><span class="na">source=</span><span class="s">&#39;res:#NTFSINFO_Config&#39;</span>
-<span class="w">  </span><span class="na">argument=</span><span class="s">&#39;/config={FileName}&#39;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;input</span><span class="w">  </span><span class="na">name=</span><span class="s">'NTFSInfo_Config.xml'</span><span class="w"> </span><span class="na">source=</span><span class="s">'res:#NTFSINFO_Config'</span>
+<span class="w">  </span><span class="na">argument=</span><span class="s">'/config={FileName}'</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
@@ -818,12 +825,12 @@ Command-line arguments to further specify the output can be passed to a tool usi
 </section>
 <section id="examples">
 <h3>Examples<a class="headerlink" href="#examples" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;NTFSInfo_AllRecords&#39;</span>
-<span class="w">          </span><span class="na">source=</span><span class="s">&#39;Directory&#39;</span><span class="w"> </span><span class="na">filematch=</span><span class="s">&#39;\*.csv&#39;</span>
-<span class="w">          </span><span class="na">argument=</span><span class="s">&#39;/fileinfo={DirectoryName}&#39;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">'NTFSInfo_AllRecords'</span>
+<span class="w">          </span><span class="na">source=</span><span class="s">'Directory'</span><span class="w"> </span><span class="na">filematch=</span><span class="s">'\*.csv'</span>
+<span class="w">          </span><span class="na">argument=</span><span class="s">'/fileinfo={DirectoryName}'</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w">  </span><span class="na">name=</span><span class="s">&#39;USNInfo.log&#39;</span><span class="w"> </span><span class="na">source=</span><span class="s">&#39;StdOut&#39;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;output</span><span class="w">  </span><span class="na">name=</span><span class="s">'USNInfo.log'</span><span class="w"> </span><span class="na">source=</span><span class="s">'StdOut'</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>

@@ -52,6 +52,13 @@
     
     <li>
       
+        <a href="../10.4.x/NTFSUtil.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -257,8 +264,8 @@ Start time            : 10/03/2019 15:23:45.247 (UTC)
 Computer              : DESKTOP-8B106QG
 WARNING (hr=0x80042302): Failed to initalise VSS service, most likely cause: you are running a 32 bits process on x64 system
 WARNING (hr=0x80042302): VSS functionatility is not available
-WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device &quot;\\.\HarddiskVolume16&quot;
-WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device &quot;\\?\Volume{bd14675a-c284-11e9-8e1b-fb1948d83d59}&quot;
+WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device "\\.\HarddiskVolume16"
+WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device "\\?\Volume{bd14675a-c284-11e9-8e1b-fb1948d83d59}"
 
 Serial Number 0x40B699C7B699BDBA
     DiskInterfaceVolume   : \\.\SCSI#Disk&amp;Ven_TOSHIBA&amp;Prod_MQ01ACF050#4&amp;132ac043&amp;0&amp;000000#{53f56307-b6bf-11d0-94f2-00a0c91efb8b},offset=1048576,size=523238912,sector=512 - NTFS - Valid (serial : 0x40b699c7b699bdba)
@@ -270,13 +277,13 @@ Serial Number 0x4A9B3EE8
     PhysicalDriveVolume   : \\.\PHYSICALDRIVE0,offset=524288000,size=104857088,sector=512 - FAT32 - Valid (serial : 0x4a9b3ee8)
     MountedVolume         : \\.\HarddiskVolume2 - FAT32 - Valid (serial : 0x4a9b3ee8)
 
-Serial Number 0x60669DB9669D9080 &quot;C:\&quot;
+Serial Number 0x60669DB9669D9080 "C:\"
     DiskInterfaceVolume   : \\.\SCSI#Disk&amp;Ven_TOSHIBA&amp;Prod_MQ01ACF050#4&amp;132ac043&amp;0&amp;000000#{53f56307-b6bf-11d0-94f2-00a0c91efb8b},offset=645922816,size=499461914112,sector=512 - NTFS - Valid (serial : 0x60669db9669d9080)
     PhysicalDriveVolume   : \\.\PHYSICALDRIVE0,offset=645922816,size=499461914112,sector=512 - NTFS - Valid (serial : 0x60669db9669d9080)
     MountedVolume         : \\?\Volume{4cada720-c048-4361-96f8-56ae661f8fca} - NTFS - Valid (serial : 0x60669db9669d9080)
     MountedVolume         : \\.\HarddiskVolume4 - NTFS - Valid (serial : 0x60669db9669d9080)
 
-Serial Number 0x692A9CF683CEB91 &quot;D:\&quot;
+Serial Number 0x692A9CF683CEB91 "D:\"
     DiskInterfaceVolume   : \\.\USBSTOR#Disk&amp;Ven\_&amp;Prod_USB_DISK_2.0&amp;Rev_PMAP#90007947C54F9A42&amp;0#{53f56307-b6bf-11d0-94f2-00a0c91efb8b},offset=1048576,size=7745830912,sector=512 - NTFS - Valid (serial : 0x692a9cf683ceb91)
     PhysicalDriveVolume   : \\.\PHYSICALDRIVE1,offset=1048576,size=7745830912,sector=512 - NTFS - Valid (serial : 0x692a9cf683ceb91)
     MountedVolume         : \\.\HarddiskVolume16 - NTFS - Valid (serial : 0x692a9cf683ceb91)
@@ -287,7 +294,7 @@ Elapsed time          : 110 msecs
 </div>
 <p>Explanations as to why the VSS-related message appears can be found in the paragraph <a class="reference internal" href="#ntfsutil-vss"><span class="std std-ref">/vss Option</span></a>.
 On a 64-bit system, using <code class="docutils literal notranslate"><span class="pre">DFIR-Orc_x64.exe</span> <span class="pre">/enumlocs</span></code> will list the device instances for each snapshot:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Serial Number 0x60669DB9669D9080 &quot;C:\&quot;
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Serial Number 0x60669DB9669D9080 "C:\"
     DiskInterfaceVolume   : \\.\SCSI#Disk&amp;Ven_TOSHIBA&amp;Prod_MQ01ACF050#4&amp;132ac043&amp;0&amp;000000#{53f56307-b6bf-11d0-94f2-00a0c91efb8b},offset=645922816,size=499461914112,sector=512 - NTFS - Valid (serial : 0x60669db9669d9080)
     PhysicalDriveVolume   : \\.\PHYSICALDRIVE0,offset=645922816,size=499461914112,sector=512 - NTFS - Valid (serial : 0x60669db9669d9080)
     MountedVolume         : \\?\Volume{4cada720-c048-4361-96f8-56ae661f8fca} - NTFS - Valid (serial : 0x60669db9669d9080)
@@ -359,16 +366,16 @@ of drive <code class="docutils literal notranslate"><span class="pre">D:</span><
 
 Computer              : DESKTOP-8B106QG
 Volume name           : D:
-WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device <span class="s2">&quot;\\.\D:&quot;</span>
+WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device <span class="s2">"\\.\D:"</span>
 
 RECORD 0x0001000000000046 (in use)
 
 ATTRIBUTES[04]:
 
-    ID=00: Name=<span class="s2">&quot;&quot;</span>,Type=$STANDARD_INFORMATION,Form=R
-    ID=02: Name=<span class="s2">&quot;&quot;</span>,Type=$FILE_NAME,Form=R
-    ID=03: Name=<span class="s2">&quot;&quot;</span>,Type=$OBJECT_ID,Form=R
-    ID=01: Name=<span class="s2">&quot;$I30&quot;</span>,Type=$INDEX_ROOT,Form=R
+    ID=00: Name=<span class="s2">""</span>,Type=$STANDARD_INFORMATION,Form=R
+    ID=02: Name=<span class="s2">""</span>,Type=$FILE_NAME,Form=R
+    ID=03: Name=<span class="s2">""</span>,Type=$OBJECT_ID,Form=R
+    ID=01: Name=<span class="s2">"$I30"</span>,Type=$INDEX_ROOT,Form=R
 
 $STANDARD_INFORMATION:
 
@@ -382,7 +389,7 @@ $STANDARD_INFORMATION:
 
 $FILE_NAMES[01]:
 
-    [00]FileName            : <span class="s2">&quot;TOOLS&quot;</span>
+    [00]FileName            : <span class="s2">"TOOLS"</span>
     [00]ParentDirectory     : 0x0001000000000028
     [00]CreationTime        : 2019-10-02 18:37:11.630
     [00]LastModificationTime: 2019-10-02 18:37:11.630
@@ -393,14 +400,14 @@ $FILE_NAMES[01]:
 
 
 
-$INDEX_ROOT(<span class="s2">&quot;$I30&quot;</span>)
+$INDEX_ROOT(<span class="s2">"$I30"</span>)
 
     IndexedAttributeType: 30 ($FILE_NAME)
     SizePerIndex        : 4096
     BlocksPerIndex      : 1
 
     [00]IndexedAttrOwner    : 0x0001000000000047
-    [00]FileName            : <span class="s2">&quot;autorunsc.exe&quot;</span>
+    [00]FileName            : <span class="s2">"autorunsc.exe"</span>
     [00]ParentDirectory     : 0x0001000000000046
     [00]CreationTime        : 2019-10-02 18:37:11.755
     [00]LastModificationTime: 2019-10-02 18:37:14.022
@@ -409,7 +416,7 @@ $INDEX_ROOT(<span class="s2">&quot;$I30&quot;</span>)
     [00]FileNameFlags       : FILE_NAME_WIN32
 
     [01]IndexedAttrOwner    : 0x0001000000000047
-    [01]FileName            : <span class="s2">&quot;AUTORU~1.EXE&quot;</span>
+    [01]FileName            : <span class="s2">"AUTORU~1.EXE"</span>
     [01]ParentDirectory     : 0x0001000000000046
     [01]CreationTime        : 2019-10-02 18:37:11.755
     [01]LastModificationTime: 2019-10-02 18:37:14.022
@@ -418,7 +425,7 @@ $INDEX_ROOT(<span class="s2">&quot;$I30&quot;</span>)
     [01]FileNameFlags       : FILE_NAME_DOS83
 
     [02]IndexedAttrOwner    : 0x0001000000000049
-    [02]FileName            : <span class="s2">&quot;DFIR-Orc_x64.exe&quot;</span>
+    [02]FileName            : <span class="s2">"DFIR-Orc_x64.exe"</span>
     [02]ParentDirectory     : 0x0001000000000046
     [02]CreationTime        : 2019-10-02 18:37:14.475
     [02]LastModificationTime: 2019-10-02 18:37:15.473
@@ -427,7 +434,7 @@ $INDEX_ROOT(<span class="s2">&quot;$I30&quot;</span>)
     [02]FileNameFlags       : FILE_NAME_WIN32
 
     [03]IndexedAttrOwner    : 0x0001000000000049
-    [03]FileName            : <span class="s2">&quot;DFIR-O~1.EXE&quot;</span>
+    [03]FileName            : <span class="s2">"DFIR-O~1.EXE"</span>
     [03]ParentDirectory     : 0x0001000000000046
     [03]CreationTime        : 2019-10-02 18:37:14.475
     [03]LastModificationTime: 2019-10-02 18:37:15.473
@@ -460,16 +467,16 @@ Start time            : 10/03/2019 15:17:15.672 (UTC)
 
 Computer              : DESKTOP-8B106QG
 Volume name           : D:
-WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device &quot;\\.\D:&quot;
+WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device "\\.\D:"
 
 RECORD 0x0001000000000049 (in use)
 
 ATTRIBUTES[04]:
 
-    ID=00: Name=&quot;&quot;,Type=$STANDARD_INFORMATION,Form=R
-    ID=03: Name=&quot;&quot;,Type=$FILE_NAME,Form=R
-    ID=02: Name=&quot;&quot;,Type=$FILE_NAME,Form=R
-    ID=04: Name=&quot;&quot;,Type=$DATA,Form=NR
+    ID=00: Name="",Type=$STANDARD_INFORMATION,Form=R
+    ID=03: Name="",Type=$FILE_NAME,Form=R
+    ID=02: Name="",Type=$FILE_NAME,Form=R
+    ID=04: Name="",Type=$DATA,Form=NR
 
 $STANDARD_INFORMATION:
 
@@ -483,7 +490,7 @@ $STANDARD_INFORMATION:
 
 $FILE_NAMES[02]:
 
-    [00]FileName            : &quot;DFIR-O~1.EXE&quot;
+    [00]FileName            : "DFIR-O~1.EXE"
     [00]ParentDirectory     : 0x0001000000000046
     [00]CreationTime        : 2019-10-02 18:37:14.475
     [00]LastModificationTime: 2019-10-02 18:37:14.475
@@ -492,7 +499,7 @@ $FILE_NAMES[02]:
     [00]FileNameFlags       : FILE_NAME_DOS83
     [00]FileNameID          : 3
 
-    [01]FileName            : &quot;DFIR-Orc_x64.exe&quot;
+    [01]FileName            : "DFIR-Orc_x64.exe"
     [01]ParentDirectory     : 0x0001000000000046
     [01]CreationTime        : 2019-10-02 18:37:14.475
     [01]LastModificationTime: 2019-10-02 18:37:14.475
@@ -505,7 +512,7 @@ $FILE_NAMES[02]:
 
 $DATA[01]:
 
-    [00]DataName            : &quot;&quot;
+    [00]DataName            : ""
     [00]DataSize            : 0x00000000005D8600
     [00]AllocatedSize       : 0x00000000005D9000
 
@@ -530,7 +537,7 @@ Elapsed time          : 109 msecs
 
 Computer              : DESKTOP-8B106QG
 Volume name           : D:
-WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device <span class="s2">&quot;\\.\D:&quot;</span>
+WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does not support StorageAccessAlignmentProperty for this device <span class="s2">"\\.\D:"</span>
 [0000] 4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00  MZ..............
 [0016] B8 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00  ........@.......
 [0032] 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
@@ -568,7 +575,7 @@ WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does 
 <span class="n">Computer</span>              <span class="p">:</span> <span class="n">DESKTOP</span><span class="o">-</span><span class="mi">8</span><span class="n">B106QG</span>
 <span class="n">Volume</span> <span class="n">name</span>           <span class="p">:</span> <span class="n">D</span><span class="p">:</span>
 <span class="n">WARNING</span> <span class="p">(</span><span class="n">Fonction</span> <span class="n">incorrecte</span><span class="p">,</span> <span class="n">hr</span><span class="o">=</span><span class="mh">0x80070001</span><span class="p">):</span> <span class="n">IOCTL_STORAGE_QUERY_PROPERTY</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">support</span> <span class="n">StorageAccessAlignmentProper</span>
-<span class="n">ty</span> <span class="k">for</span> <span class="n">this</span> <span class="n">device</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">.\D:&quot;</span>
+<span class="n">ty</span> <span class="k">for</span> <span class="n">this</span> <span class="n">device</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">.\D:"</span>
 
 <span class="n">Master</span> <span class="n">File</span> <span class="n">Table</span> <span class="k">for</span> <span class="n">volume</span> <span class="n">D</span><span class="p">:</span>\
         <span class="n">contains</span> <span class="mi">256</span> <span class="n">records</span>
@@ -628,7 +635,7 @@ WARNING (Fonction incorrecte, hr=0x80070001): IOCTL_STORAGE_QUERY_PROPERTY does 
 </dl>
 </li>
 <li><dl>
-<dt>offline:</dt><dd><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\DFIR-Orc.exe NTFSUtil /bitlocker F:\BitLocker.vhd,offset=16777216<span class="s2">&quot;</span>
+<dt>offline:</dt><dd><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\DFIR-Orc.exe NTFSUtil /bitlocker F:\BitLocker.vhd,offset=16777216<span class="s2">"</span>
 </pre></div>
 </div>
 <p>The result of the command looks like:</p>

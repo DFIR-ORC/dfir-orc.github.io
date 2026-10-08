@@ -51,6 +51,13 @@
     
     <li>
       
+        <a href="../10.4.x/tuto.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -179,8 +186,8 @@ Find a command line to use <a class="reference internal" href="NTFSUtil.html"><s
 <p><strong>Answer  ▶</strong></p>
 </div>
 <p>Both command lines work.</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">DFIR-Orc_x86</span><span class="p">.</span><span class="n">exe</span> <span class="n">NTFSUtil</span> <span class="p">/</span><span class="n">USN</span> <span class="s2">&quot;\\.\c:&quot;</span>
-<span class="p">.\</span><span class="n">DFIR-Orc_x64</span><span class="p">.</span><span class="n">exe</span> <span class="n">NTFSUtil</span> <span class="p">/</span><span class="n">USN</span> <span class="s2">&quot;\\.\c:&quot;</span>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">DFIR-Orc_x86</span><span class="p">.</span><span class="n">exe</span> <span class="n">NTFSUtil</span> <span class="p">/</span><span class="n">USN</span> <span class="s2">"\\.\c:"</span>
+<span class="p">.\</span><span class="n">DFIR-Orc_x64</span><span class="p">.</span><span class="n">exe</span> <span class="n">NTFSUtil</span> <span class="p">/</span><span class="n">USN</span> <span class="s2">"\\.\c:"</span>
 </pre></div>
 </div>
 </div>
@@ -198,7 +205,7 @@ Please refer to the short section <a class="reference internal" href="architectu
 <p>This step details how to obtain a <em>configured</em> binary from an <em>unconfigured</em> binary and the
 <a class="reference external" href="https://github.com/dfir-orc/dfir-orc-config">repository of existing configurations</a>.</p>
 <p>First, clone the default configuration:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="s2">&quot;https://github.com/dfir-orc/dfir-orc-config.git&quot;</span>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="s2">"https://github.com/dfir-orc/dfir-orc-config.git"</span>
 <span class="nb">cd </span><span class="n">dfir-orc-config</span>
 </pre></div>
 </div>
@@ -208,7 +215,7 @@ Please refer to the short section <a class="reference internal" href="architectu
 </pre></div>
 </div>
 <p>To illustrate how to include external tools into the DFIR ORC framework, we have chosen to provide an example configuration which uses <code class="docutils literal notranslate"><span class="pre">autorunsc.exe</span></code>. Hence, you need to <a class="reference external" href="https://live.sysinternals.com/autorunsc.exe">download it from the Microsoft SysInternals website</a>.</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Invoke-WebRequest</span> <span class="s2">&quot;https://live.sysinternals.com/autorunsc.exe&quot;</span> <span class="n">-OutFile</span> <span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">autorunsc</span><span class="p">.</span><span class="n">exe</span>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Invoke-WebRequest</span> <span class="s2">"https://live.sysinternals.com/autorunsc.exe"</span> <span class="n">-OutFile</span> <span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">autorunsc</span><span class="p">.</span><span class="n">exe</span>
 </pre></div>
 </div>
 <p>Finally, run the command below in an <strong>elevated</strong> command prompt:</p>
@@ -237,12 +244,12 @@ Please refer to the short section <a class="reference internal" href="architectu
 <h2><a class="toc-backref" href="#id5" role="doc-backlink">3. Test the Configuration</a><a class="headerlink" href="#test-the-configuration" title="Permalink to this heading">¶</a></h2>
 <p>Once we have a <em>configured</em> DFIR ORC binary, we can start testing it!</p>
 <p>Of course, we can use it to execute one of the <a class="reference internal" href="embedded_tool_suite.html"><span class="doc">embedded tools</span></a> (just like the <em>unconfigured</em> ones):</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">output</span><span class="p">\</span><span class="n">DFIR-Orc</span><span class="p">.</span><span class="n">exe</span> <span class="n">NTFSInfo</span> <span class="p">/</span><span class="n">out</span><span class="p">=</span><span class="n">C_drive</span><span class="p">.</span><span class="n">csv</span> <span class="s2">&quot;C:\&quot;</span>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">output</span><span class="p">\</span><span class="n">DFIR-Orc</span><span class="p">.</span><span class="n">exe</span> <span class="n">NTFSInfo</span> <span class="p">/</span><span class="n">out</span><span class="p">=</span><span class="n">C_drive</span><span class="p">.</span><span class="n">csv</span> <span class="s2">"C:\"</span>
 </pre></div>
 </div>
 <p>This command will create a file named <code class="docutils literal notranslate"><span class="pre">C_drive.csv</span></code> in the current directory with the enumeration of the Master File Table of the volume <code class="docutils literal notranslate"><span class="pre">C:</span></code>.</p>
 <p>In a similar manner, GetThis can be invoked from the command line:</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">output</span><span class="p">\</span><span class="n">DFIR-Orc</span><span class="p">.</span><span class="n">exe</span> <span class="n">GetThis</span> <span class="p">/</span><span class="n">nolimits</span> <span class="p">/</span><span class="n">sample</span><span class="p">=</span><span class="n">ntdll</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">out</span><span class="p">=</span><span class="n">ntdll</span><span class="p">.</span><span class="n">7z</span> <span class="s2">&quot;C:\&quot;</span>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">output</span><span class="p">\</span><span class="n">DFIR-Orc</span><span class="p">.</span><span class="n">exe</span> <span class="n">GetThis</span> <span class="p">/</span><span class="n">nolimits</span> <span class="p">/</span><span class="n">sample</span><span class="p">=</span><span class="n">ntdll</span><span class="p">.</span><span class="n">dll</span> <span class="p">/</span><span class="n">out</span><span class="p">=</span><span class="n">ntdll</span><span class="p">.</span><span class="n">7z</span> <span class="s2">"C:\"</span>
 </pre></div>
 </div>
 <p>This command will create a file called <code class="docutils literal notranslate"><span class="pre">ntdll.7z</span></code> in the current directory, containing all files named <code class="docutils literal notranslate"><span class="pre">ntdll.dll</span></code> in the <code class="docutils literal notranslate"><span class="pre">C:</span></code> volume.</p>
@@ -377,7 +384,7 @@ This can be useful in some deployment scenarios.</p>
 </pre></div>
 </div>
 <p>The corresponding file, named <code class="docutils literal notranslate"><span class="pre">DFIR-Orc.xml</span></code> and which we choose to store in <code class="docutils literal notranslate"><span class="pre">\Temp\testing\</span></code>,  looks as follows.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dfir-orc</span><span class="w"> </span><span class="na">priority=</span><span class="s">&quot;low&quot;</span><span class="w"> </span><span class="na">powerstate=</span><span class="s">&quot;SystemRequired,AwayMode&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dfir-orc</span><span class="w"> </span><span class="na">priority=</span><span class="s">"low"</span><span class="w"> </span><span class="na">powerstate=</span><span class="s">"SystemRequired,AwayMode"</span><span class="nt">&gt;</span>
 <span class="w">   </span><span class="nt">&lt;output&gt;</span>\Temp\testing<span class="nt">&lt;/output&gt;</span>
 <span class="w">   </span><span class="nt">&lt;key&gt;</span>SystemInfo<span class="nt">&lt;/key&gt;</span>
 <span class="nt">&lt;/dfir-orc&gt;</span>
@@ -388,10 +395,10 @@ This can be useful in some deployment scenarios.</p>
 </pre></div>
 </div>
 <p>Encrypting the archives with a public key requires adding a <code class="docutils literal notranslate"><span class="pre">recipient</span></code> element in the XML file.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dfir-orc</span><span class="w"> </span><span class="na">priority=</span><span class="s">&quot;low&quot;</span><span class="w"> </span><span class="na">powerstate=</span><span class="s">&quot;Systemrequired,AwayMode&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dfir-orc</span><span class="w"> </span><span class="na">priority=</span><span class="s">"low"</span><span class="w"> </span><span class="na">powerstate=</span><span class="s">"Systemrequired,AwayMode"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;output&gt;</span>\Temp\testing<span class="nt">&lt;/output&gt;</span>
 <span class="w">  </span><span class="nt">&lt;key&gt;</span>SystemInfo<span class="nt">&lt;/key&gt;</span>
-<span class="w">  </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;certfr&#39;</span><span class="w"> </span><span class="na">archive=</span><span class="s">&#39;*&#39;</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">'certfr'</span><span class="w"> </span><span class="na">archive=</span><span class="s">'*'</span><span class="w"> </span><span class="nt">&gt;</span>
 -----BEGIN<span class="w"> </span>CERTIFICATE-----
 MIIC7TCCAdmgAwIBAgIQR5AF92Ti8qtEwuT3PMVrJzAJBgUrDgMCHQUAMBIxEDAO
 BgNVBAMTB0NFUlQtRlIwHhcNMDQxMjMxMjIwMDAwWhcNMTQxMjMxMjIwMDAwWjAS
@@ -453,15 +460,15 @@ daTOT/9UylLxu1L/epiWiYtqRZOO/9i1fyqrkguIww7EjXXT3ybL5U/BakEC2Yg5
 <p><strong>Answer  ▶</strong></p>
 </div>
 <p>Here is one possible solution.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dfir-orc</span><span class="w"> </span><span class="na">priority=</span><span class="s">&quot;low&quot;</span><span class="w"> </span><span class="na">powerstate=</span><span class="s">&quot;Systemrequired,AwayMode&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dfir-orc</span><span class="w"> </span><span class="na">priority=</span><span class="s">"low"</span><span class="w"> </span><span class="na">powerstate=</span><span class="s">"Systemrequired,AwayMode"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;output&gt;</span>\Temp\testing<span class="nt">&lt;/output&gt;</span>
 <span class="w">  </span><span class="nt">&lt;key&gt;</span>SystemInfo,GetSamHive<span class="nt">&lt;/key&gt;</span>
-<span class="w">  </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;certfr&quot;</span><span class="w"> </span><span class="na">archive=</span><span class="s">&quot;*&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">"certfr"</span><span class="w"> </span><span class="na">archive=</span><span class="s">"*"</span><span class="w"> </span><span class="nt">&gt;</span>
 <span class="w">   </span>-----BEGIN<span class="w"> </span>CERTIFICATE-----
 <span class="w">   </span>etc.
 <span class="w">   </span>-----END<span class="w"> </span>CERTIFICATE-----
 <span class="w">  </span><span class="nt">&lt;/recipient&gt;</span>
-<span class="w">  </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Marc&quot;</span><span class="w"> </span><span class="na">archive=</span><span class="s">&quot;Hives&quot;</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">"Marc"</span><span class="w"> </span><span class="na">archive=</span><span class="s">"Hives"</span><span class="w"> </span><span class="nt">&gt;</span>
 <span class="w">  </span>-----BEGIN<span class="w"> </span>CERTIFICATE-----
 <span class="w">  </span>etc.
 <span class="w">  </span>-----END<span class="w"> </span>CERTIFICATE-------
@@ -478,28 +485,28 @@ daTOT/9UylLxu1L/epiWiYtqRZOO/9i1fyqrkguIww7EjXXT3ybL5U/BakEC2Yg5
 Please read <a class="reference internal" href="resources.html"><span class="doc">Referencing Resources in Configurations</span></a> before proceeding.</p>
 <p>As an example, let us try to find the command lines matching some instructions in the sample configuration file <code class="docutils literal notranslate"><span class="pre">DFIR-ORC_config.xml</span></code> from <a class="reference external" href="https://github.com/dfir-orc/dfir-orc-config">the repository of existing configurations</a>.</p>
 <p>First, let us focus on <code class="docutils literal notranslate"><span class="pre">autorunsc.exe</span></code>. The file reads:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;command</span><span class="w"> </span><span class="na">keyword=</span><span class="s">&quot;Autoruns&quot;</span><span class="nt">&gt;</span>
-<span class="w">   </span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;autorunsc.exe&quot;</span><span class="w"> </span><span class="na">run=</span><span class="s">&quot;7z:#Tools|autorunsc.exe&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;command</span><span class="w"> </span><span class="na">keyword=</span><span class="s">"Autoruns"</span><span class="nt">&gt;</span>
+<span class="w">   </span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">"autorunsc.exe"</span><span class="w"> </span><span class="na">run=</span><span class="s">"7z:#Tools|autorunsc.exe"</span><span class="nt">/&gt;</span>
 <span class="w">   </span><span class="nt">&lt;argument&gt;</span>-a<span class="w"> </span>*<span class="w"> </span>-c<span class="w"> </span>-h<span class="w"> </span>-m<span class="w"> </span>-s<span class="w"> </span>-t<span class="w"> </span>-accepteula<span class="nt">&lt;/argument&gt;</span>
-<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;autoruns.csv&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;StdOut&quot;</span><span class="nt">/&gt;</span>
-<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;autoruns.log&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;StdErr&quot;</span><span class="nt">/&gt;</span>
+<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">"autoruns.csv"</span><span class="w"> </span><span class="na">source=</span><span class="s">"StdOut"</span><span class="nt">/&gt;</span>
+<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">"autoruns.log"</span><span class="w"> </span><span class="na">source=</span><span class="s">"StdErr"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/command&gt;</span>
 </pre></div>
 </div>
 <p>This paragraph establishes that when command Autoruns is run, a temporary file named <code class="docutils literal notranslate"><span class="pre">autorunsc.exe</span></code> is extracted on disk from an archive resource embedded in <code class="docutils literal notranslate"><span class="pre">DFIR-Orc.exe</span></code> (see the second bullet point <a class="reference internal" href="resources.html"><span class="doc">here</span></a> and <a class="reference internal" href="wolf_config.html#wolf-config-execute-element"><span class="std std-ref">here</span></a> for details). Then, this temporary binary is run with arguments <code class="docutils literal notranslate"><span class="pre">-a</span> <span class="pre">*</span> <span class="pre">-c</span> <span class="pre">-h</span> <span class="pre">-m</span> <span class="pre">-s</span> <span class="pre">-t</span> <span class="pre">-accepteula</span></code>. This produces two outputs; lines output on StdOut are stored in a file named <code class="docutils literal notranslate"><span class="pre">autoruns.csv</span></code>, while lines output on StdErr are stored in autoruns.log.</p>
 <p>Secondly, let us detail the example of NTFSInfo. The configuration reads:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;command</span><span class="w"> </span><span class="na">keyword=</span><span class="s">&quot;NTFSInfo&quot;</span><span class="w"> </span><span class="na">queue=</span><span class="s">&quot;flush&quot;</span><span class="nt">&gt;</span>
-<span class="w">   </span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;DFIR-ORC.exe&quot;</span><span class="w"> </span><span class="na">run=</span><span class="s">&quot;self:#NTFSInfo&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;command</span><span class="w"> </span><span class="na">keyword=</span><span class="s">"NTFSInfo"</span><span class="w"> </span><span class="na">queue=</span><span class="s">"flush"</span><span class="nt">&gt;</span>
+<span class="w">   </span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">"DFIR-ORC.exe"</span><span class="w"> </span><span class="na">run=</span><span class="s">"self:#NTFSInfo"</span><span class="nt">/&gt;</span>
 <span class="w">   </span><span class="nt">&lt;argument&gt;</span>/config=res:#NTFSInfo_config.xml<span class="nt">&lt;/argument&gt;</span>
-<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NTFSInfo_SecDesc.7z&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;File&quot;</span><span class="w"> </span><span class="na">argument=</span><span class="s">&quot;/SecDescr={FileName}&quot;</span><span class="nt">/&gt;</span>
-<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NTFSInfo_i30Info.7z&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;File&quot;</span><span class="w"> </span><span class="na">argument=</span><span class="s">&quot;/i30info={FileName}&quot;</span><span class="nt">/&gt;</span>
-<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NTFSInfo.7z&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;File&quot;</span><span class="w"> </span><span class="na">argument=</span><span class="s">&quot;/out={FileName}&quot;</span><span class="nt">/&gt;</span>
-<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NTFSInfo.log&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;StdOutErr&quot;</span><span class="nt">/&gt;</span>
+<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">"NTFSInfo_SecDesc.7z"</span><span class="w"> </span><span class="na">source=</span><span class="s">"File"</span><span class="w"> </span><span class="na">argument=</span><span class="s">"/SecDescr={FileName}"</span><span class="nt">/&gt;</span>
+<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">"NTFSInfo_i30Info.7z"</span><span class="w"> </span><span class="na">source=</span><span class="s">"File"</span><span class="w"> </span><span class="na">argument=</span><span class="s">"/i30info={FileName}"</span><span class="nt">/&gt;</span>
+<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">"NTFSInfo.7z"</span><span class="w"> </span><span class="na">source=</span><span class="s">"File"</span><span class="w"> </span><span class="na">argument=</span><span class="s">"/out={FileName}"</span><span class="nt">/&gt;</span>
+<span class="w">   </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">"NTFSInfo.log"</span><span class="w"> </span><span class="na">source=</span><span class="s">"StdOutErr"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/command&gt;</span>
 </pre></div>
 </div>
 <p>This paragraph describes what should happen when the NTFSInfo command is run. As NTFSInfo is a raw, non-archived resource of the configured binary, the syntax used is <code class="docutils literal notranslate"><span class="pre">self:#NTFSInfo</span></code>. The configuration used by NTFSInfo (<cite>̀`res:#NTFSInfo_config.xml`</cite>) is a resource of the configured binary, named <code class="docutils literal notranslate"><span class="pre">NTFSInfo_config.xml</span></code>. This file has been embedded in the configured binary by ToolEmbed in <a class="reference internal" href="#tuto-step-2"><span class="std std-ref">2. Configure</span></a>. The following line in <code class="docutils literal notranslate"><span class="pre">DFIR-ORC_embed.xml</span></code> allows to match the resource to the original file.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NTFSInfo_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\%ORC_CONFIG_FOLDER%\NTFSInfo_config.xml&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"NTFSInfo_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\%ORC_CONFIG_FOLDER%\NTFSInfo_config.xml"</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>Recreating the command line can dine with a little help from <a class="reference internal" href="NTFSInfo.html#ntfsinfo-output"><span class="std std-ref">this section of the documentation of NTFSInfo</span></a>. Assuming that the configuration file is on the disk and in the same directory as the configured binary, this yields the following line.</p>
@@ -508,18 +515,18 @@ Please read <a class="reference internal" href="resources.html"><span class="doc
 </div>
 <p>Now that reading a WolfLauncher configuration file is less of a mystery, let’s try to modify it by adding the hives related to the AmCache. There are <a class="reference external" href="https://www.ssi.gouv.fr/en/publication/amcache-analysis/">several other useful files to collect</a>, but this is beyond the scope of this tutorial. The Amcache hive is systemwide, and it has to be collected along with transaction and temporary files. Thus, after searching for the configuration files involved in the SYSTEM hive collection, it seems reasonable to append our new requirements to <code class="docutils literal notranslate"><span class="pre">GetSystemHives_config.xml</span></code>.
 Below is an excerpt of the new configuration file to be used by <code class="docutils literal notranslate"><span class="pre">DFIR-Orc.exe</span></code>.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
-<span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">reportall=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">flushregistry=</span><span class="s">&quot;yes&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">reportall=</span><span class="s">""</span><span class="w"> </span><span class="na">flushregistry=</span><span class="s">"yes"</span><span class="nt">&gt;</span>
 <span class="w">   </span><span class="nt">&lt;location&gt;</span>%SystemRoot%<span class="nt">&lt;/location&gt;</span>
-<span class="w">   </span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">&quot;500MB&quot;</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">&quot;2048MB&quot;</span><span class="nt">&gt;</span>
+<span class="w">   </span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"500MB"</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">"2048MB"</span><span class="nt">&gt;</span>
 <span class="w">      </span><span class="nt">&lt;sample&gt;</span>
-<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;SECURITY&quot;</span><span class="w"> </span><span class="na">header=</span><span class="s">&quot;regf&quot;</span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"SECURITY"</span><span class="w"> </span><span class="na">header=</span><span class="s">"regf"</span><span class="nt">/&gt;</span>
 <span class="w">      </span><span class="nt">&lt;/sample&gt;</span>
 <span class="w">      </span>...
 <span class="w">      </span><span class="nt">&lt;sample&gt;</span>
-<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;AmCache.hve&quot;</span><span class="w"> </span><span class="na">header=</span><span class="s">&quot;regf&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;AmCache.hve.log1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;AmCache.hve.log2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"AmCache.hve"</span><span class="w"> </span><span class="na">header=</span><span class="s">"regf"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"AmCache.hve.log1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"AmCache.hve.log2"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">      </span><span class="nt">&lt;/sample&gt;</span>
 <span class="w">   </span><span class="nt">&lt;/samples&gt;</span>
 <span class="nt">&lt;/getthis&gt;</span>
@@ -609,29 +616,29 @@ is created.</p>
 </div>
 <p>The solution presented here is not the only way to go, but doing these modifications work.
 Firstly, create the following file named <code class="docutils literal notranslate"><span class="pre">GetExeInTemp_config.xml</span></code>, in the <code class="docutils literal notranslate"><span class="pre">config</span></code> directory of the repository of configurations cloned previously.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">reportall=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="nt">&lt;getthis</span><span class="w"> </span><span class="na">reportall=</span><span class="s">""</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;location&gt;</span>*<span class="nt">&lt;/location&gt;</span>
-<span class="w">    </span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">&quot;&lt;SomeLimitOfYourChoice&gt;&quot;</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">&quot;&lt;SomeOtherLimitToChoose&gt;&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"&lt;SomeLimitOfYourChoice&gt;"</span><span class="w"> </span><span class="na">MaxTotalBytes=</span><span class="s">"&lt;SomeOtherLimitToChoose&gt;"</span><span class="nt">&gt;</span>
 <span class="w">       </span><span class="nt">&lt;sample&gt;</span>
-<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path_match=</span><span class="s">&quot;\Temp\*&quot;</span><span class="w"> </span><span class="na">header=</span><span class="s">&quot;MZ&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path_match=</span><span class="s">"\Temp\*"</span><span class="w"> </span><span class="na">header=</span><span class="s">"MZ"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">       </span><span class="nt">&lt;/sample&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/samples&gt;</span>
 <span class="nt">&lt;/getthis&gt;</span>
 </pre></div>
 </div>
 <p>Then insert the following command element in <code class="docutils literal notranslate"><span class="pre">DFIR-ORC_config.xml</span></code>, e.g. in the Main archive.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;command</span><span class="w"> </span><span class="na">keyword=</span><span class="s">&quot;GetExeInTemp&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;DFIR-Orc.exe&quot;</span><span class="w"> </span><span class="na">run=</span><span class="s">&quot;self:#GetThis&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;command</span><span class="w"> </span><span class="na">keyword=</span><span class="s">"GetExeInTemp"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;execute</span><span class="w"> </span><span class="na">name=</span><span class="s">"DFIR-Orc.exe"</span><span class="w"> </span><span class="na">run=</span><span class="s">"self:#GetThis"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;argument&gt;</span>/config=res:#GetExeInTemp_config.xml<span class="nt">&lt;/argument&gt;</span>
-<span class="w">    </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ExeInTemp.7z&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;File&quot;</span><span class="w"> </span><span class="na">argument=</span><span class="s">&quot;/out={FileName}&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ExeInTemp.log&quot;</span><span class="w"> </span><span class="na">source=</span><span class="s">&quot;StdOutErr&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">"ExeInTemp.7z"</span><span class="w"> </span><span class="na">source=</span><span class="s">"File"</span><span class="w"> </span><span class="na">argument=</span><span class="s">"/out={FileName}"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">name=</span><span class="s">"ExeInTemp.log"</span><span class="w"> </span><span class="na">source=</span><span class="s">"StdOutErr"</span><span class="w"> </span><span class="nt">/&gt;</span>
 
 <span class="nt">&lt;/command&gt;</span>
 </pre></div>
 </div>
 <p>This addition requires that a (non-archived) resource named <code class="docutils literal notranslate"><span class="pre">GetExeInTemp_config.xml</span></code> is available when the configured binary runs; so we have to embed it. To do so, let us edit the file <code class="docutils literal notranslate"><span class="pre">DFIR-ORC_embed.xml</span></code>.
 We assume the file <code class="docutils literal notranslate"><span class="pre">GetExeInTemp.xml</span></code> exists along all the others in the <code class="docutils literal notranslate"><span class="pre">config/</span></code> directory. As a result, we insert the line below to the <code class="docutils literal notranslate"><span class="pre">DFIR-ORC_embed.xml</span></code> file.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GetExeInTemp_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\%ORC_CONFIG_FOLDER%\GetExeInTemp_config.xml&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"GetExeInTemp_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\%ORC_CONFIG_FOLDER%\GetExeInTemp_config.xml"</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>Eventually, reconfiguration can be done as documented in step <a class="reference internal" href="#tuto-step-2"><span class="std std-ref">2. Configure</span></a>.</p>

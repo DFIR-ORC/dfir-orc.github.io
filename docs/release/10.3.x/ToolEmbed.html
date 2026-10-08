@@ -52,6 +52,13 @@
     
     <li>
       
+        <a href="../10.4.x/ToolEmbed.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -132,26 +139,26 @@ To understand why this is needed and what happens when <code class="docutils lit
 <span class="w">    </span><span class="nt">&lt;input&gt;</span>.\tools\DFIR-Orc_x86.exe<span class="nt">&lt;/input&gt;</span>
 <span class="w">    </span><span class="nt">&lt;output&gt;</span>.\output\DFIR-Orc.exe<span class="nt">&lt;/output&gt;</span>
 
-<span class="w">    </span><span class="nt">&lt;run32</span><span class="w"> </span><span class="na">args=</span><span class="s">&quot;WolfLauncher&quot;</span><span class="nt">&gt;</span>self:#<span class="nt">&lt;/run32&gt;</span>
-<span class="w">    </span><span class="nt">&lt;run64</span><span class="w"> </span><span class="na">args=</span><span class="s">&quot;WolfLauncher&quot;</span><span class="nt">&gt;</span>7z:#Tools|DFIR-Orc_x64.exe<span class="nt">&lt;/run64&gt;</span>
+<span class="w">    </span><span class="nt">&lt;run32</span><span class="w"> </span><span class="na">args=</span><span class="s">"WolfLauncher"</span><span class="nt">&gt;</span>self:#<span class="nt">&lt;/run32&gt;</span>
+<span class="w">    </span><span class="nt">&lt;run64</span><span class="w"> </span><span class="na">args=</span><span class="s">"WolfLauncher"</span><span class="nt">&gt;</span>7z:#Tools|DFIR-Orc_x64.exe<span class="nt">&lt;/run64&gt;</span>
 
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;WOLFLAUNCHER_CONFIG&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\DFIR-ORC_config.xml&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"WOLFLAUNCHER_CONFIG"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\DFIR-ORC_config.xml"</span><span class="nt">/&gt;</span>
 
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GetHives_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\GetHives_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GetUserHives_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\GetUserHives_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GetSamHive_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\GetSamHive_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GetEvents_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\GetEvents_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NTFSInfo_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\NTFSInfo_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;NTFSInfoHashPE_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\NTFSInfoHashPE_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;FatInfo_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\FatInfo_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;FatInfoHashPE_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\FatInfoHashPE_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GetArtefacts_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\GetArtefacts_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;GetYaraSamples_config.xml&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\GetYaraSamples_config.xml&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ruleset.yara&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\ruleset.yara&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"GetHives_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\GetHives_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"GetUserHives_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\GetUserHives_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"GetSamHive_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\GetSamHive_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"GetEvents_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\GetEvents_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"NTFSInfo_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\NTFSInfo_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"NTFSInfoHashPE_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\NTFSInfoHashPE_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"FatInfo_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\FatInfo_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"FatInfoHashPE_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\FatInfoHashPE_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"GetArtefacts_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\GetArtefacts_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"GetYaraSamples_config.xml"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\GetYaraSamples_config.xml"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"ruleset.yara"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\ruleset.yara"</span><span class="nt">/&gt;</span>
 
-<span class="w">    </span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Tools&quot;</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;7z&quot;</span><span class="w"> </span><span class="na">compression=</span><span class="s">&quot;Ultra&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;DFIR-Orc_x64.exe&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\tools\DFIR-Orc_x64.exe&quot;</span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;autorunsc.exe&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\tools\autorunsc.exe&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tools"</span><span class="w"> </span><span class="na">format=</span><span class="s">"7z"</span><span class="w"> </span><span class="na">compression=</span><span class="s">"Ultra"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"DFIR-Orc_x64.exe"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\tools\DFIR-Orc_x64.exe"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"autorunsc.exe"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\tools\autorunsc.exe"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/archive&gt;</span>
 <span class="nt">&lt;/toolembed&gt;</span>
 </pre></div>
@@ -236,7 +243,7 @@ This element can be overridden by <code class="docutils literal notranslate"><sp
 <h4>Example<a class="headerlink" href="#id7" title="Permalink to this heading">¶</a></h4>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;input&gt;</span>.\tools\DFIR-Orc_x86.exe<span class="nt">&lt;/input&gt;</span>
 ...
-<span class="nt">&lt;run</span><span class="w"> </span><span class="na">args=</span><span class="s">&quot;WolfLauncher&quot;</span><span class="nt">&gt;</span>self:#<span class="nt">&lt;/run&gt;</span>
+<span class="nt">&lt;run</span><span class="w"> </span><span class="na">args=</span><span class="s">"WolfLauncher"</span><span class="nt">&gt;</span>self:#<span class="nt">&lt;/run&gt;</span>
 </pre></div>
 </div>
 <p>This example results in the Mothership binary relaunching itself with the added argument “WolfLauncher” (which results in the execution of the code of WolfLauncher, the scheduler for DFIR ORC).
@@ -266,7 +273,7 @@ When specified this element overrides a <code class="docutils literal notranslat
 <h4>Example<a class="headerlink" href="#id10" title="Permalink to this heading">¶</a></h4>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;input&gt;</span>.\tools\DFIR-Orc_x86.exe<span class="nt">&lt;/input&gt;</span>
 ...
-<span class="nt">&lt;run32</span><span class="w"> </span><span class="na">args=</span><span class="s">&quot;WolfLauncher&quot;</span><span class="nt">&gt;</span>self:#<span class="nt">&lt;/run32&gt;</span>
+<span class="nt">&lt;run32</span><span class="w"> </span><span class="na">args=</span><span class="s">"WolfLauncher"</span><span class="nt">&gt;</span>self:#<span class="nt">&lt;/run32&gt;</span>
 </pre></div>
 </div>
 <p>This example results in the Mothership binary relaunching itself with the added argument “WolfLauncher” (the scheduler for DFIR ORC).
@@ -294,7 +301,7 @@ When specified this element overrides a <code class="docutils literal notranslat
 </section>
 <section id="id13">
 <h4>Example<a class="headerlink" href="#id13" title="Permalink to this heading">¶</a></h4>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;run64</span><span class="w"> </span><span class="na">args=</span><span class="s">&quot;WolfLauncher&quot;</span><span class="nt">&gt;</span>7z:#Tools|Orc_x64.exe<span class="nt">&lt;/run64&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;run64</span><span class="w"> </span><span class="na">args=</span><span class="s">"WolfLauncher"</span><span class="nt">&gt;</span>7z:#Tools|Orc_x64.exe<span class="nt">&lt;/run64&gt;</span>
 </pre></div>
 </div>
 <p>This example results in the launch of <code class="docutils literal notranslate"><span class="pre">Orc_x64.exe</span></code> contained in the 7z archive Tools, with the added argument “WolfLauncher” (the scheduler for DFIR ORC).
@@ -323,7 +330,7 @@ Notation <code class="docutils literal notranslate"><span class="pre">7z:#Tools<
 </section>
 <section id="id16">
 <h4>Example<a class="headerlink" href="#id16" title="Permalink to this heading">¶</a></h4>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;WOLFLAUNCHER_CONFIG&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\config\DFIR-ORC_config.xml&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"WOLFLAUNCHER_CONFIG"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\DFIR-ORC_config.xml"</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>This creates a resource named WOLFLAUNCHER_CONFIG which contains the <code class="docutils literal notranslate"><span class="pre">.\config\DFIR-ORC_config.xml</span></code> file.
@@ -353,7 +360,7 @@ This should not be necessary in a user-created configuration.</p>
 </section>
 <section id="id19">
 <h4>Example<a class="headerlink" href="#id19" title="Permalink to this heading">¶</a></h4>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;pair</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;XMLLITE_X86DLL&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;7z:#Tools|xmllite.dll&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;pair</span><span class="w"> </span><span class="na">name=</span><span class="s">"XMLLITE_X86DLL"</span><span class="w"> </span><span class="na">value=</span><span class="s">"7z:#Tools|xmllite.dll"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>This line creates a resource named XMLLITE_X86DLL which contains the string “7z:#Tools|xmllite.dll”.</p>
@@ -400,7 +407,7 @@ This should not be necessary in a user-created configuration.</p>
 </section>
 <section id="id22">
 <h4>Example<a class="headerlink" href="#id22" title="Permalink to this heading">¶</a></h4>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Tools&quot;</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;7z&quot;</span><span class="w"> </span><span class="na">compression=</span><span class="s">&quot;Ultra&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tools"</span><span class="w"> </span><span class="na">format=</span><span class="s">"7z"</span><span class="w"> </span><span class="na">compression=</span><span class="s">"Ultra"</span><span class="nt">&gt;</span>
 <span class="w">        </span>...
 <span class="nt">&lt;/archive&gt;</span>
 </pre></div>
@@ -429,9 +436,9 @@ This should not be necessary in a user-created configuration.</p>
 </section>
 <section id="id25">
 <h4>Example<a class="headerlink" href="#id25" title="Permalink to this heading">¶</a></h4>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Tools&quot;</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;7z&quot;</span><span class="w"> </span><span class="na">compression=</span><span class="s">&quot;Ultra&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;DFIR-Orc_x64.exe&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\tools\DFIR-Orc_x64.exe&quot;</span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;autorunsc.exe&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\tools\autorunsc.exe&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tools"</span><span class="w"> </span><span class="na">format=</span><span class="s">"7z"</span><span class="w"> </span><span class="na">compression=</span><span class="s">"Ultra"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"DFIR-Orc_x64.exe"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\tools\DFIR-Orc_x64.exe"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"autorunsc.exe"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\tools\autorunsc.exe"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/archive&gt;</span>
 </pre></div>
 </div>

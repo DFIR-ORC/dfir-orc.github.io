@@ -53,6 +53,13 @@
     
     <li>
       
+        <a href="../10.4.x/configuring_ntfs_opt.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -121,24 +128,24 @@
 <p>The search is conducted as follows. Each <code class="docutils literal notranslate"><span class="pre">ntfs_find</span></code> element yields a (possibly combined) search clause, and the global search is conducted for records matching at least one clause.
 Then, amongst matching records, those verifying any of the exclusion clauses yield by <code class="docutils literal notranslate"><span class="pre">ntfs_exclude</span></code> elements are eliminated.</p>
 <p>When using several <code class="docutils literal notranslate"><span class="pre">ntfs_find</span></code> elements, a match is found if the artefact matches one of the elements. For instance</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;qfe.dat&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">size=</span><span class="s">&quot;104857600&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"qfe.dat"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">size=</span><span class="s">"104857600"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>indicates files should either be named “qfe.dat” <strong>OR</strong> their size should be 104857600 bytes to trigger a detection.</p>
 <p>When using several <code class="docutils literal notranslate"><span class="pre">ntfs_exclude</span></code> elements, a match is discarded if the artefact matches one of the elements. For instance</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;qfe.dat&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">size=</span><span class="s">&quot;104857600&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"qfe.dat"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">size=</span><span class="s">"104857600"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>indicates files are rejected if they are either named “qfe.dat” <strong>OR</strong> their size is 104857600 bytes.</p>
 <p>Within an element <code class="docutils literal notranslate"><span class="pre">ntfs_find</span></code> or <code class="docutils literal notranslate"><span class="pre">ntfs_exclude</span></code>, attributes of different classes can be combined to specify an “AND” condition. This combined condition is evaluated on MFT records.
 For instance</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;qfe.dat&quot;</span><span class="w"> </span><span class="na">size=</span><span class="s">&quot;104857600&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"qfe.dat"</span><span class="w"> </span><span class="na">size=</span><span class="s">"104857600"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>indicates files should be named “qfe.dat” <strong>AND</strong> their size should be 104857600 bytes to trigger a detection. Furthermore</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;qfe.dat&quot;</span><span class="w"> </span><span class="na">size=</span><span class="s">&quot;104857600&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">name=</span><span class="s">"qfe.dat"</span><span class="w"> </span><span class="na">size=</span><span class="s">"104857600"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>indicates files are rejected if they are named “qfe.dat” <strong>AND</strong> their size is 104857600 bytes.</p>
@@ -165,7 +172,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 <ul>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">name</span></code></dt><dd><p>The file name coincides with the supplied string.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;qfe.dat&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">name</span><span class="o">=</span><span class="s2">"qfe.dat"</span>
 </pre></div>
 </div>
 </dd>
@@ -173,7 +180,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">name_match</span></code></dt><dd><p>The file name matches the supplied expression.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">name_match</span><span class="o">=</span><span class="s2">&quot;q*.dat&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">name_match</span><span class="o">=</span><span class="s2">"q*.dat"</span>
 </pre></div>
 </div>
 </dd>
@@ -181,7 +188,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">name_regex</span></code></dt><dd><p>The file name matches the regular expression.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">name_regex</span><span class="o">=</span><span class="s2">&quot;q.*\.dat&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">name_regex</span><span class="o">=</span><span class="s2">"q.*\.dat"</span>
 </pre></div>
 </div>
 </dd>
@@ -189,7 +196,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">path</span></code></dt><dd><p>The full path of the file coincides with the supplied string.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">path</span><span class="o">=</span><span class="s2">&quot;\Windows\System32\drivers\mgr.sys&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">path</span><span class="o">=</span><span class="s2">"\Windows\System32\drivers\mgr.sys"</span>
 </pre></div>
 </div>
 </dd>
@@ -197,7 +204,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">path_match</span></code></dt><dd><p>The full path of the file matches the supplied string.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">path_match</span><span class="o">=</span><span class="s2">&quot;\Windows\System32\*\mgr.s?s&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">path_match</span><span class="o">=</span><span class="s2">"\Windows\System32\*\mgr.s?s"</span>
 </pre></div>
 </div>
 </dd>
@@ -205,7 +212,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">path_regex</span></code></dt><dd><p>The full path of the file matches the regular expression.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">path_regex</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">Windows</span><span class="se">\\</span><span class="s2">System32</span><span class="se">\\</span><span class="s2">.*</span><span class="se">\\</span><span class="s2">mgr\.s.s&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">path_regex</span><span class="o">=</span><span class="s2">"</span><span class="se">\\</span><span class="s2">Windows</span><span class="se">\\</span><span class="s2">System32</span><span class="se">\\</span><span class="s2">.*</span><span class="se">\\</span><span class="s2">mgr\.s.s"</span>
 </pre></div>
 </div>
 </dd>
@@ -223,7 +230,7 @@ Multipliers can be used:</p>
 <li><p>1M for 1024 kilobytes,</p></li>
 <li><p>1G for 1024 megabytes.</p></li>
 </ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size</span><span class="o">=</span><span class="s2">&quot;5M&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size</span><span class="o">=</span><span class="s2">"5M"</span>
 </pre></div>
 </div>
 </dd>
@@ -231,7 +238,7 @@ Multipliers can be used:</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">size_gt</span></code></dt><dd><p>The size of the file is greater than the supplied integer.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_gt</span><span class="o">=</span><span class="s2">&quot;5M&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_gt</span><span class="o">=</span><span class="s2">"5M"</span>
 </pre></div>
 </div>
 </dd>
@@ -239,7 +246,7 @@ Multipliers can be used:</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">size_ge</span></code></dt><dd><p>The size of the file is greater than or equal to the supplied integer.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_ge</span><span class="o">=</span><span class="s2">&quot;5M&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_ge</span><span class="o">=</span><span class="s2">"5M"</span>
 </pre></div>
 </div>
 </dd>
@@ -247,7 +254,7 @@ Multipliers can be used:</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">size_lt</span></code></dt><dd><p>The size of the file is less than the supplied integer.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_lt</span><span class="o">=</span><span class="s2">&quot;5M&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_lt</span><span class="o">=</span><span class="s2">"5M"</span>
 </pre></div>
 </div>
 </dd>
@@ -255,7 +262,7 @@ Multipliers can be used:</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">size_le</span></code></dt><dd><p>The size of the file is less than or equal to the supplied integer.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_le</span><span class="o">=</span><span class="s2">&quot;5M&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_le</span><span class="o">=</span><span class="s2">"5M"</span>
 </pre></div>
 </div>
 </dd>
@@ -263,7 +270,7 @@ Multipliers can be used:</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">ads</span></code></dt><dd><p>The name of an ADS coincides with the supplied string.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ads</span><span class="o">=</span><span class="s2">&quot;MyAds&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ads</span><span class="o">=</span><span class="s2">"MyAds"</span>
 </pre></div>
 </div>
 </dd>
@@ -271,7 +278,7 @@ Multipliers can be used:</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">ads_match</span></code></dt><dd><p>The file has an ADS which matches the supplied string.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ads_match</span><span class="o">=</span><span class="s2">&quot;My?ds&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ads_match</span><span class="o">=</span><span class="s2">"My?ds"</span>
 </pre></div>
 </div>
 </dd>
@@ -279,8 +286,8 @@ Multipliers can be used:</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">ads_regex</span></code></dt><dd><p>The file has an ADS which matches the regular expression specified.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ads_regex</span><span class="o">=</span><span class="s2">&quot;My.ds&quot;</span>
-<span class="n">ea_regex</span><span class="o">=</span><span class="s2">&quot;My.A&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ads_regex</span><span class="o">=</span><span class="s2">"My.ds"</span>
+<span class="n">ea_regex</span><span class="o">=</span><span class="s2">"My.A"</span>
 </pre></div>
 </div>
 </dd>
@@ -292,7 +299,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 <ul>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">md5</span></code></dt><dd><p>The MD5 hash of a data stream is the supplied value.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">md5</span><span class="o">=</span><span class="s2">&quot;b092e1d683fc21cea137dba2a8b4b08b&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">md5</span><span class="o">=</span><span class="s2">"b092e1d683fc21cea137dba2a8b4b08b"</span>
 </pre></div>
 </div>
 </dd>
@@ -300,7 +307,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">sha1</span></code></dt><dd><p>The SHA1 hash of a data stream is the supplied value.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sha1</span><span class="o">=</span><span class="s2">&quot;be0ccf54cdb3ec100de233b393d936d2ee1c33a3&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sha1</span><span class="o">=</span><span class="s2">"be0ccf54cdb3ec100de233b393d936d2ee1c33a3"</span>
 </pre></div>
 </div>
 </dd>
@@ -308,7 +315,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">sha256</span></code></dt><dd><p>The SHA256 hash of a data stream is the supplied value.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sha256</span><span class="o">=</span><span class="s2">&quot;4cdb3ec100de233b393d936d2ee1c33a3...&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sha256</span><span class="o">=</span><span class="s2">"4cdb3ec100de233b393d936d2ee1c33a3..."</span>
 </pre></div>
 </div>
 </dd>
@@ -316,7 +323,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">header</span></code></dt><dd><p>The header of a data stream coincides with the supplied string (ANSI encoding). Up to 128 bytes can be specified.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">header</span><span class="o">=</span><span class="s2">&quot;MZ&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">header</span><span class="o">=</span><span class="s2">"MZ"</span>
 </pre></div>
 </div>
 </dd>
@@ -325,7 +332,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">header_hex</span></code></dt><dd><p>The header of a data stream coincides with the supplied bytes, written in hexadecimal.
 “0x” prefix can be used and is optional. Up to 128 bytes can be specified.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">header_hex</span><span class="o">=</span><span class="s2">&quot;ccf54cdb&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">header_hex</span><span class="o">=</span><span class="s2">"ccf54cdb"</span>
 </pre></div>
 </div>
 </dd>
@@ -335,7 +342,7 @@ The artefact registered is the <code class="docutils literal notranslate"><span 
 <dt><code class="docutils literal notranslate"><span class="pre">header_regex</span></code></dt><dd><p>The header of a data stream matches the regular expression, against <code class="docutils literal notranslate"><span class="pre">header_length</span></code> bytes from the file.
 The value has to be at least that of the minimal string matching the expression, or no hits
 are found. For example, <code class="docutils literal notranslate"><span class="pre">header_regex=&quot;MZ&quot;</span> <span class="pre">header_len=&quot;1&quot;</span></code> does not match any file.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">header_regex</span><span class="o">=</span><span class="s2">&quot;M[X-Y]&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">header_regex</span><span class="o">=</span><span class="s2">"M[X-Y]"</span>
 </pre></div>
 </div>
 </dd>
@@ -344,7 +351,7 @@ are found. For example, <code class="docutils literal notranslate"><span class="
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">header_length</span></code></dt><dd><p>This attribute has to be used along <code class="docutils literal notranslate"><span class="pre">header_regex</span></code>.
 It specifies the length of the header to read to make the comparison (in bytes).</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">header_length</span><span class="o">=</span><span class="s2">&quot;1024&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">header_length</span><span class="o">=</span><span class="s2">"1024"</span>
 </pre></div>
 </div>
 </dd>
@@ -352,7 +359,7 @@ It specifies the length of the header to read to make the comparison (in bytes).
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">contains</span></code></dt><dd><p>A data stream contains the specified string (written in ASCII and case-sensitive).</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">contains</span><span class="o">=</span><span class="s2">&quot;Hello World&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">contains</span><span class="o">=</span><span class="s2">"Hello World"</span>
 </pre></div>
 </div>
 </dd>
@@ -360,7 +367,7 @@ It specifies the length of the header to read to make the comparison (in bytes).
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">contains_hex</span></code></dt><dd><p>A data stream contains a specific binary array.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">contains_hex</span><span class="o">=</span><span class="s2">&quot;0x0BADF00DBAADF000D&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">contains_hex</span><span class="o">=</span><span class="s2">"0x0BADF00DBAADF000D"</span>
 </pre></div>
 </div>
 </dd>
@@ -369,7 +376,7 @@ It specifies the length of the header to read to make the comparison (in bytes).
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">yara_rule</span></code></dt><dd><p>A data stream verifies one rule amongst a comma or semicolon separated list of yara rules.
 The rule specification may use “*” or “?” to match arbitrary characters.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">yara_rule</span><span class="o">=</span><span class="s2">&quot;is_dll;apt??_rat&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">yara_rule</span><span class="o">=</span><span class="s2">"is_dll;apt??_rat"</span>
 </pre></div>
 </div>
 </dd>
@@ -381,7 +388,7 @@ The artefact registered is the attribute matching the condition.</p>
 <ul>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">attr_name</span></code></dt><dd><p>The name of an attribute coincides with the supplied string</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">attr_name</span><span class="o">=</span><span class="s2">&quot;$I30&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">attr_name</span><span class="o">=</span><span class="s2">"$I30"</span>
 </pre></div>
 </div>
 </dd>
@@ -389,7 +396,7 @@ The artefact registered is the attribute matching the condition.</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">attr_match</span></code></dt><dd><p>Attribute name matches the supplied string</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">attr_match</span><span class="o">=</span><span class="s2">&quot;?I30&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">attr_match</span><span class="o">=</span><span class="s2">"?I30"</span>
 </pre></div>
 </div>
 </dd>
@@ -397,7 +404,7 @@ The artefact registered is the attribute matching the condition.</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">attr_regex</span></code></dt><dd><p>Attribute name matches the regular expression</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">attr_regex</span><span class="o">=</span><span class="s2">&quot;.I30&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">attr_regex</span><span class="o">=</span><span class="s2">".I30"</span>
 </pre></div>
 </div>
 </dd>
@@ -425,8 +432,8 @@ The artefact registered is the attribute matching the condition.</p>
 <li><p>$END</p></li>
 <li><p>Or a custom integer value.</p></li>
 </ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">attr_type</span><span class="o">=</span><span class="s2">&quot;$STANDARD_INFORMATION&quot;</span>
-<span class="n">attr_type</span><span class="o">=</span><span class="s2">&quot;16&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">attr_type</span><span class="o">=</span><span class="s2">"$STANDARD_INFORMATION"</span>
+<span class="n">attr_type</span><span class="o">=</span><span class="s2">"16"</span>
 </pre></div>
 </div>
 </dd>
@@ -437,7 +444,7 @@ The artefact registered is the attribute matching the condition.</p>
 <ul>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">ea</span></code></dt><dd><p>The name associated to a value in an extended attribute of the file coincides with the supplied string.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ea</span><span class="o">=</span><span class="s2">&quot;MyEA&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ea</span><span class="o">=</span><span class="s2">"MyEA"</span>
 </pre></div>
 </div>
 </dd>
@@ -445,7 +452,7 @@ The artefact registered is the attribute matching the condition.</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">ea_match</span></code></dt><dd><p>The name associated to a value of an extended attribute of the file matches the supplied string.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ea_match</span><span class="o">=</span><span class="s2">&quot;My?A&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ea_match</span><span class="o">=</span><span class="s2">"My?A"</span>
 </pre></div>
 </div>
 </dd>
@@ -453,7 +460,7 @@ The artefact registered is the attribute matching the condition.</p>
 </li>
 <li><dl>
 <dt><code class="docutils literal notranslate"><span class="pre">ea_regex</span></code></dt><dd><p>The name associated to a value of an extended attribute of the file matches the regular expression.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ea_regex</span><span class="o">=</span><span class="s2">&quot;My.*&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ea_regex</span><span class="o">=</span><span class="s2">"My.*"</span>
 </pre></div>
 </div>
 </dd>
@@ -555,28 +562,28 @@ when a record matches all attributes of an exclusion term, all NTFS artefacts re
 <section id="typical-usage-examples">
 <h2>Typical Usage Examples<a class="headerlink" href="#typical-usage-examples" title="Permalink to this heading">¶</a></h2>
 <p>To specify the registry hives of the system, the element would be</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Windows\System32\config\SOFTWARE&quot;</span><span class="w"> </span><span class="na">header=</span><span class="s">&quot;regf&quot;</span><span class="nt">/&gt;</span>
-<span class="nt">&lt;nffs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Windows\System32\config\SYSTEM&quot;</span><span class="w"> </span><span class="na">header=</span><span class="s">&quot;regf&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Windows\System32\config\SOFTWARE"</span><span class="w"> </span><span class="na">header=</span><span class="s">"regf"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;nffs_find</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Windows\System32\config\SYSTEM"</span><span class="w"> </span><span class="na">header=</span><span class="s">"regf"</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>To search for all user registry hives, one can use</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path_match=</span><span class="s">&quot;\Users\*\NTUSER.DAT&quot;</span><span class="nt">/&gt;</span>
-<span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path_match=</span><span class="s">&quot;\Documents and Settings\*\NTUSER.DAT&quot;</span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path_match=</span><span class="s">"\Users\*\NTUSER.DAT"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path_match=</span><span class="s">"\Documents and Settings\*\NTUSER.DAT"</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>For instance, you could be interested in getting all fields named <code class="docutils literal notranslate"><span class="pre">explorer.exe</span></code> except the one located in <code class="docutils literal notranslate"><span class="pre">\Windows\explorer.exe</span></code>. This can be done as follows:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;\Windows\explorer.exe&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;explorer.exe&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Windows\explorer.exe"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"explorer.exe"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>The following lines search for Windows catalogs, while excluding known ones:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path_match=</span><span class="s">&quot;\Windows\System32\catroot\*\*.cat&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">size=</span><span class="s">&quot;138618&quot;</span><span class="w"> </span><span class="na">md5=</span><span class="s">&quot;d2182e5de2b13d2e68ee66d1bb44fe34&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">path_match=</span><span class="s">"\Windows\System32\catroot\*\*.cat"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">size=</span><span class="s">"138618"</span><span class="w"> </span><span class="na">md5=</span><span class="s">"d2182e5de2b13d2e68ee66d1bb44fe34"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>To search for a file name qfe.dat which has a data stream whose sha1 is 7894ec01651ff3fcdf9d117f416875bbaef03b6d, which has an extended attribute with a value named toto and whose size is not 104857600, one can write</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;qfe.dat&quot;</span><span class="w"> </span><span class="na">ea=</span><span class="s">&quot;toto&quot;</span><span class="w"> </span><span class="na">sha1=</span><span class="s">&quot;7894ec01651ff3fcdf9d117f416875bbaef03b6d&quot;</span><span class="nt">/&gt;</span>
-<span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">size=</span><span class="s">&quot;104857600&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ntfs_find</span><span class="w"> </span><span class="na">name=</span><span class="s">"qfe.dat"</span><span class="w"> </span><span class="na">ea=</span><span class="s">"toto"</span><span class="w"> </span><span class="na">sha1=</span><span class="s">"7894ec01651ff3fcdf9d117f416875bbaef03b6d"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;ntfs_exclude</span><span class="w"> </span><span class="na">size=</span><span class="s">"104857600"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p>For a record with the matching file name, the NTFS artefacts registered in this case are all the data streams matching the sha1, on top of the content of matching extended attributes. All of these artefacts are eliminated if the size associated with the record is “104857600”, and they are all treated by the tool using the configuration file otherwise.</p>

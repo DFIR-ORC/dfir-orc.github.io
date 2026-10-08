@@ -52,6 +52,13 @@
     
     <li>
       
+        <a href="../10.4.x/resources.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <a href="../10.3.x/resources.html">10.3.x</a>
       
     </li>
@@ -114,7 +121,7 @@ To reference an embedded resource, Mothership and WolfLauncher use the syntax be
 </pre></div>
 </div>
 <p>For example, the string <code class="docutils literal notranslate"><span class="pre">res:#getthis_evt</span></code> references the resource named getthis_evt in the Embed configuration file for Mothership. Such a resource is created by the following <a class="reference internal" href="ToolEmbed.html"><span class="doc">ToolEmbed</span></a> XML configuration:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">file</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;getthis_evt&quot;</span> <span class="n">path</span><span class="o">=</span><span class="s2">&quot;.\%ORC_CONFIG_FOLDER%\GetEvents_config.xml&quot;</span><span class="o">/&gt;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">file</span> <span class="n">name</span><span class="o">=</span><span class="s2">"getthis_evt"</span> <span class="n">path</span><span class="o">=</span><span class="s2">".\%ORC_CONFIG_FOLDER%\GetEvents_config.xml"</span><span class="o">/&gt;</span>
 </pre></div>
 </div>
 <p>See <a class="reference internal" href="ToolEmbed.html"><span class="doc">ToolEmbed</span></a> for more examples.</p>
@@ -125,8 +132,8 @@ To reference an embedded resource, Mothership and WolfLauncher use the syntax be
 </div>
 <p>For example, the string <code class="docutils literal notranslate"><span class="pre">7z:#Tools|autorunsc.exe</span></code> will reference the resource autorunsc.exe in the 7zip archive named Tools. Such a resource is created by the following <a class="reference internal" href="ToolEmbed.html"><span class="doc">ToolEmbed</span></a> XML configuration:</p>
 <blockquote>
-<div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Tools&quot;</span><span class="w"> </span><span class="na">format=</span><span class="s">&quot;7z&quot;</span><span class="w"> </span><span class="na">compression=</span><span class="s">&quot;Ultra&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;autorunsc.exe&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;.\tools\autorunsc.exe&quot;</span><span class="nt">/&gt;</span>
+<div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tools"</span><span class="w"> </span><span class="na">format=</span><span class="s">"7z"</span><span class="w"> </span><span class="na">compression=</span><span class="s">"Ultra"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"autorunsc.exe"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\tools\autorunsc.exe"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/archive&gt;</span>
 </pre></div>
 </div>

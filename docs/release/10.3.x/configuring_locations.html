@@ -53,6 +53,13 @@
     
     <li>
       
+        <a href="../10.4.x/configuring_locations.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -256,7 +263,7 @@ One can also refer to a specific NTFS partition on a drive using the following c
 <h3>Locations for Disk Images (.dd)<a class="headerlink" href="#locations-for-disk-images-dd" title="Permalink to this heading">¶</a></h3>
 <p>The MFT parser has the ability to parse full disk images.</p>
 <p>On a command line, the appropriate syntax is:</p>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">&quot;F:\TestCases\disk_image.dd&quot;</span>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">"F:\TestCases\disk_image.dd"</span>
 </pre></div>
 </div>
 <p>while in a configuration file, one can use:</p>
@@ -269,7 +276,7 @@ One can also refer to a specific NTFS partition on a drive using the following c
 <h3>Locations for Volumes and Partitions of an Image (.dd)<a class="headerlink" href="#locations-for-volumes-and-partitions-of-an-image-dd" title="Permalink to this heading">¶</a></h3>
 <p>The MFT parser can parse partitions of raw or dd images. This requires the presence of the NTFS signature in the header of the image.</p>
 <p>The syntax below can be used as a command-line argument:</p>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">&quot;F:\TestCases\d_image.dd&quot;</span>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">"F:\TestCases\d_image.dd"</span>
 </pre></div>
 </div>
 <p>or in a configuration file as follows:</p>
@@ -277,12 +284,12 @@ One can also refer to a specific NTFS partition on a drive using the following c
 </pre></div>
 </div>
 <p>When dealing with the image of a disk, parsing can be done by specifying the partition:</p>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">&quot;F:\TestCases\d_image.dd,part=N&quot;</span>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">"F:\TestCases\d_image.dd,part=N"</span>
 </pre></div>
 </div>
 <p>This command will parse the N-th partition in the order of the table.</p>
 <p>The following command is also available, to parse the volume located at <code class="docutils literal notranslate"><span class="pre">&lt;Offset&gt;</span></code>, whose size is <code class="docutils literal notranslate"><span class="pre">&lt;Length&gt;</span></code> bytes, with sectors of <code class="docutils literal notranslate"><span class="pre">&lt;Size&gt;</span></code> bytes.</p>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">&quot;F:\TestCases\d_image.dd,offset=&lt;Offset&gt;,length=&lt;Length&gt;,sector=&lt;Size&gt;&quot;</span>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe NTFSInfo <span class="s2">"F:\TestCases\d_image.dd,offset=&lt;Offset&gt;,length=&lt;Length&gt;,sector=&lt;Size&gt;"</span>
 </pre></div>
 </div>
 <div class="admonition warning">
@@ -308,17 +315,17 @@ One can also refer to a specific NTFS partition on a drive using the following c
 <span id="configuring-locations-automatic-shadow"></span><h4>Automatic Shadow Copies Addition<a class="headerlink" href="#automatic-shadow-copies-addition" title="Permalink to this heading">¶</a></h4>
 <p>The volume shadow copies can be enumerated and added to the list of parsed locations.
 This feature can be enabled by adding the attribute <code class="docutils literal notranslate"><span class="pre">shadows=&quot;yes&quot;</span></code> in a <code class="docutils literal notranslate"><span class="pre">location</span></code> element:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">&quot;yes&quot;</span><span class="nt">&gt;</span>c:\<span class="nt">&lt;/location&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">"yes"</span><span class="nt">&gt;</span>c:\<span class="nt">&lt;/location&gt;</span>
 </pre></div>
 </div>
 <p>The location must be a mounted volume: parsing shadow copies is not supported for physical drive, raw disk images, or interfaces.</p>
 <p>Using <code class="docutils literal notranslate"><span class="pre">shadows=&quot;yes&quot;</span></code> activates VSS parsing, not using it (rather than <code class="docutils literal notranslate"><span class="pre">shadows=&quot;no&quot;</span></code>) does not activate parsing. As noted in introduction, the presence of this attribute in an XML file sets the option globally.</p>
 <p>The wildcard <code class="docutils literal notranslate"><span class="pre">*</span></code> is also supported:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">&quot;yes&quot;</span><span class="nt">&gt;</span>*<span class="nt">&lt;/location&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">"yes"</span><span class="nt">&gt;</span>*<span class="nt">&lt;/location&gt;</span>
 </pre></div>
 </div>
 <p>It is also possible to select ‘newest’, ‘mid’, ‘oldest’ or specific GUID of a shadow copy:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">&quot;newest,oldest,{04c16363-68ec-4f94-a956-abd80375c89f}&quot;</span><span class="nt">&gt;</span>*<span class="nt">&lt;/location&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">"newest,oldest,{04c16363-68ec-4f94-a956-abd80375c89f}"</span><span class="nt">&gt;</span>*<span class="nt">&lt;/location&gt;</span>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">/shadows</span></code> option can also be used on command lines and applies to all mounted volumes otherwise selected.</p>
@@ -329,7 +336,7 @@ This feature can be enabled by adding the attribute <code class="docutils litera
 <p>Until DFIR-Orc v10.2.0 the shadow copies were parsed using a volume created by Microsoft’s volsnap.sys named like <code class="docutils literal notranslate"><span class="pre">\\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy10</span></code>. An immediate drawback was that the <code class="docutils literal notranslate"><span class="pre">offline</span></code> DFIR-Orc mode did not handle shadow copies. A future one could be that Microsoft restricts the access to the shadow copy volumes.</p>
 <p>This why a custom shadow copy parser has been embedded and is now used as default.</p>
 <p>To use the Microsoft parser instead specify <code class="docutils literal notranslate"><span class="pre">shadows_parser=&quot;microsoft&quot;</span></code>.</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">&quot;yes&quot;</span><span class="w"> </span><span class="na">shadows_parser=</span><span class="s">&quot;microsoft&quot;</span><span class="nt">&gt;</span>c:\<span class="nt">&lt;/location&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">"yes"</span><span class="w"> </span><span class="na">shadows_parser=</span><span class="s">"microsoft"</span><span class="nt">&gt;</span>c:\<span class="nt">&lt;/location&gt;</span>
 </pre></div>
 </div>
 </section>
@@ -393,7 +400,7 @@ This allows the MFT to be parsed without malware potentially intervening in the 
 </pre></div>
 </div>
 <p>or via the <code class="docutils literal notranslate"><span class="pre">altitude</span></code> attribute of the <code class="docutils literal notranslate"><span class="pre">location</span></code> element:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">altitude=</span><span class="s">&quot;highest&quot;</span><span class="nt">&gt;</span>C:\Windows<span class="nt">&lt;/location&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">altitude=</span><span class="s">"highest"</span><span class="nt">&gt;</span>C:\Windows<span class="nt">&lt;/location&gt;</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -528,7 +535,7 @@ This allows the MFT to be parsed without malware potentially intervening in the 
 </pre></div>
 </div>
 <p>or via the <code class="docutils literal notranslate"><span class="pre">shadows</span></code> attribute of the <code class="docutils literal notranslate"><span class="pre">location</span></code> element:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">&quot;oldest,newest&quot;</span><span class="nt">&gt;</span>*<span class="nt">&lt;/location&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">shadows=</span><span class="s">"oldest,newest"</span><span class="nt">&gt;</span>*<span class="nt">&lt;/location&gt;</span>
 </pre></div>
 </div>
 <p>See also <a class="reference internal" href="#configuring-locations-automatic-shadow"><span class="std std-ref">above</span></a>.</p>
@@ -537,19 +544,19 @@ This allows the MFT to be parsed without malware potentially intervening in the 
 <span id="configuring-locations-exclude"></span><h3><code class="docutils literal notranslate"><span class="pre">exclude</span></code> Attribute, <code class="docutils literal notranslate"><span class="pre">/Exclude=&quot;&lt;DriveList&gt;&quot;</span></code> Option<a class="headerlink" href="#exclude-attribute-exclude-drivelist-option" title="Permalink to this heading">¶</a></h3>
 <p>Specify volume(s) to exclude from any processing. This can be particularly helpful when <code class="docutils literal notranslate"><span class="pre">location</span></code> value is wildcard ‘*’. It is also possible to exclude a “normal” volume when only its shadow copy volumes must be processed.</p>
 <p>Example processing all volumes but the ‘D’:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">exclude=</span><span class="s">&quot;D:&quot;</span><span class="nt">&gt;</span>*<span class="nt">&lt;/location&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">exclude=</span><span class="s">"D:"</span><span class="nt">&gt;</span>*<span class="nt">&lt;/location&gt;</span>
 </pre></div>
 </div>
 <p>Example processing only volume shadow copy from the system drive but not the mounted volume itself:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">exclude=</span><span class="s">&quot;%SYSTEMDRIVE%&quot;</span><span class="w"> </span><span class="na">shadows=</span><span class="s">&quot;yes&quot;</span><span class="nt">&gt;</span>%SYSTEMDRIVE%<span class="nt">&lt;/location&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;location</span><span class="w"> </span><span class="na">exclude=</span><span class="s">"%SYSTEMDRIVE%"</span><span class="w"> </span><span class="na">shadows=</span><span class="s">"yes"</span><span class="nt">&gt;</span>%SYSTEMDRIVE%<span class="nt">&lt;/location&gt;</span>
 </pre></div>
 </div>
 <p>Finally a XML configuration can be overloaded using the command line to remove exclusion:</p>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>/Exclude=<span class="s2">&quot;&quot;</span>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>/Exclude=<span class="s2">""</span>
 </pre></div>
 </div>
 <p>Or specify another one:</p>
-<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>/Exclude=<span class="s2">&quot;C:&quot;</span>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>/Exclude=<span class="s2">"C:"</span>
 </pre></div>
 </div>
 </section>

@@ -52,6 +52,13 @@
     
     <li>
       
+        <a href="../10.4.x/orc_local_config.html">10.4.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
         <strong>10.3.x (current)</strong>
       
     </li>
@@ -275,12 +282,12 @@ More information on power states: <a class="reference external" href="https://do
 </section>
 <section id="id17">
 <h3>Example<a class="headerlink" href="#id17" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">job=</span><span class="s">&quot;DFIR-ORC&quot;</span><span class="w"> </span><span class="na">method=</span><span class="s">&quot;BITS&quot;</span>
-<span class="w">  </span><span class="na">server=</span><span class="s">&quot;http://MyBits.MyOrg.com&quot;</span>
-<span class="w">  </span><span class="na">path=</span><span class="s">&quot;upload&quot;</span>
-<span class="w">  </span><span class="na">user=</span><span class="s">&quot;MyORG\BITSUploadClient&quot;</span><span class="w"> </span><span class="na">password=</span><span class="s">&quot;P@ssw0rd!&quot;</span>
-<span class="w">  </span><span class="na">operation=</span><span class="s">&quot;move&quot;</span>
-<span class="w">  </span><span class="na">include=</span><span class="s">&quot;DFIR-ORC_*_Hives.7z&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">job=</span><span class="s">"DFIR-ORC"</span><span class="w"> </span><span class="na">method=</span><span class="s">"BITS"</span>
+<span class="w">  </span><span class="na">server=</span><span class="s">"http://MyBits.MyOrg.com"</span>
+<span class="w">  </span><span class="na">path=</span><span class="s">"upload"</span>
+<span class="w">  </span><span class="na">user=</span><span class="s">"MyORG\BITSUploadClient"</span><span class="w"> </span><span class="na">password=</span><span class="s">"P@ssw0rd!"</span>
+<span class="w">  </span><span class="na">operation=</span><span class="s">"move"</span>
+<span class="w">  </span><span class="na">include=</span><span class="s">"DFIR-ORC_*_Hives.7z"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
@@ -307,7 +314,7 @@ More information on power states: <a class="reference external" href="https://do
 </section>
 <section id="id21">
 <h3>Example<a class="headerlink" href="#id21" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">&#39;certfr&#39;</span><span class="w"> </span><span class="na">archive=</span><span class="s">&#39;*&#39;</span><span class="w"> </span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">'certfr'</span><span class="w"> </span><span class="na">archive=</span><span class="s">'*'</span><span class="w"> </span><span class="nt">&gt;</span>
 <span class="w">  </span>-----BEGIN<span class="w"> </span>CERTIFICATE-----
 <span class="w">  </span>MIIC7TCCAdmgAwIBAgIQR5AF92Ti8qtEwuT3PMVrJzAJBgUrDgMCHQUAMBIxEDAO
 <span class="w">  </span>BgNVBAMTB0NFUlQtRlIwHhcNMDQxMjMxMjIwMDAwWhcNMTQxMjMxMjIwMDAwWjAS
@@ -443,9 +450,9 @@ This implies that tool progress cannot be followed from log file using “tail</
 <section id="id33">
 <h3>Example<a class="headerlink" href="#id33" title="Permalink to this heading">¶</a></h3>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;log&gt;</span>
-<span class="w">    </span><span class="nt">&lt;console</span><span class="w"> </span><span class="na">level=</span><span class="s">&quot;critical&quot;</span><span class="w"> </span><span class="na">backtrace=</span><span class="s">&quot;off&quot;</span><span class="nt">&gt;&lt;/console&gt;</span>
-<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">level=</span><span class="s">&quot;error&quot;</span><span class="w"> </span><span class="na">backtrace=</span><span class="s">&quot;error&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">disposition=</span><span class="s">&quot;truncate&quot;</span><span class="nt">&gt;</span>ORC_{SystemType}_{FullComputerName}_{TimeStamp}.dev.log<span class="nt">&lt;/output&gt;</span>
+<span class="w">    </span><span class="nt">&lt;console</span><span class="w"> </span><span class="na">level=</span><span class="s">"critical"</span><span class="w"> </span><span class="na">backtrace=</span><span class="s">"off"</span><span class="nt">&gt;&lt;/console&gt;</span>
+<span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">level=</span><span class="s">"error"</span><span class="w"> </span><span class="na">backtrace=</span><span class="s">"error"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;output</span><span class="w"> </span><span class="na">disposition=</span><span class="s">"truncate"</span><span class="nt">&gt;</span>ORC_{SystemType}_{FullComputerName}_{TimeStamp}.dev.log<span class="nt">&lt;/output&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/file&gt;</span>
 <span class="w">    </span><span class="nt">&lt;syslog&gt;</span>
 <span class="w">        </span><span class="nt">&lt;host&gt;</span>127.0.0.1<span class="nt">&lt;/host&gt;</span>
@@ -456,7 +463,7 @@ This implies that tool progress cannot be followed from log file using “tail</
 </div>
 <div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>dfir-orc.exe \
     /log:console,level=critical,backtrace=off \
-    /log:file,level=debug,backtrace=error,output=<span class="s2">&quot;dfir-orc.log&quot;</span> \
+    /log:file,level=debug,backtrace=error,output=<span class="s2">"dfir-orc.log"</span> \
     /log:syslog,host=127.0.0.1,port=514 ...
 </pre></div>
 </div>
