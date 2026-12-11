@@ -24,6 +24,30 @@ DFIR ORC is tested on the following platforms:
 * Microsoft Windows Server 2016 (64 bits)
 * Microsoft Windows Server 2019 (64 bits)
 
+Binaries and Platforms
+----------------------
+
+DFIR-ORC is built for the following platforms:
+
+.. csv-table::
+    :header: Platform, Windows versions
+    :align: left
+    :widths: auto
+
+    ``x64``, "Windows 7 / Server 2008 R2 and later, 64-bit"
+    ``x86``, "Windows 7 and later, 32-bit"
+    ``x64-xp``, "Windows XP x64 / Server 2003 and later, 64-bit"
+    ``x86-xp``, "Windows XP SP2 and later, 32-bit"
+    ``arm64``, "Windows on ARM64 (experimental)"
+
+Since 10.3.0, these binaries are packaged in a single ``DFIR-ORC.exe`` by OrcCapsule. At run time, the capsule starts the most capable binary it holds for the host: the ``-xp`` builds on Windows XP, Server 2003, Vista and Server 2008, the native architecture on later versions (see :ref:`architecture-capsule`).
+The default build packages ``x64-xp`` and ``x86-xp``, which run on every version listed above. The ``x64``, ``x86`` and ``arm64`` builds are optional.
+
+The capsule prepares the future freeze of DFIR-ORC for Windows XP / Server 2003 to Windows 7 / Server 2008 R1.
+
+Job Objects
+-----------
+
 DFIR ORC creates processes for data collection and assigns them to run within a Windows Job Object.
 This job object allows to control and monitor resources used by the tools (memory, IO, UI, ...).
 DFIR ORC needs to create this job object *and* be able to assign processes to it.

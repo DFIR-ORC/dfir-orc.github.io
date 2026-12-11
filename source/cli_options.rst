@@ -186,8 +186,8 @@ By default, level ``Normal`` is used.
 
 This option overrides the ``compression`` attribute set in the :ref:`archive element <wolf_config-archive-element>` in a WolfLauncher configuration file.
 
-``/archive_timeout=<TimeoutValue>`` Option
-------------------------------------------
+``/archive_timeout=<TimeoutValue>`` or ``/ArchiveTimeout=<TimeoutValue>`` Option
+--------------------------------------------------------------------------------
 
 This option configures the number of minutes during which the archive is allowed to run **after** the last command finishes. In other words, this parameter is the timeout after which the archive is canceled at the end of command execution.
 
@@ -199,8 +199,10 @@ By default, an archive creation has to complete within 5 minutes after the last 
 
 This option overrides the ``archive_timeout`` attribute set in the :ref:`archive element <wolf_config-archive-element>` in a WolfLauncher configuration file.
 
-``/command_timeout=<TimeoutValue>`` Option
-------------------------------------------
+The spelling ``/ArchiveTimeout`` is accepted since 10.3.0.
+
+``/command_timeout=<TimeoutValue>`` or ``/CommandTimeout=<TimeoutValue>`` Option
+--------------------------------------------------------------------------------
 
 This option configures the time span (in minutes) during which the command engine is allowed to run. In other words, this parameter configures the total amount of time, per archive, the commands can take to execute.
 
@@ -211,6 +213,36 @@ This option configures the time span (in minutes) during which the command engin
 By default, after 3 hours, any pending command is killed, the archive is then properly completed and closed.
 
 This option overrides the attribute ``command_timeout`` of the :ref:`archive element <wolf_config-archive-element>` in a WolfLauncher configuration file.
+
+The spelling ``/CommandTimeout`` is accepted since 10.3.0.
+
+``/diskfree=<Size>`` Option
+---------------------------
+
+Stops the commands when the free space of the disk holding the temporary working directory falls below ``<Size>`` (for instance ``10GB``). The space is checked every 30 seconds.
+It applies to every archive and every command, and overrides their ``diskfree`` attribute (cf. :ref:`archive element <wolf_config-archive-element>` and :ref:`command element <wolf_config-command-element>`).
+
+.. code:: bat
+
+    /diskfree=10GB
+
+``/MultipleInstance`` and ``/InstanceId=<Name>`` Options
+--------------------------------------------------------
+
+By default, DFIR-ORC refuses to start while another instance is running on the host: a critical error is logged and nothing is collected.
+``/MultipleInstance`` allows the new instance to run. Added in 10.3.0.
+
+.. code:: bat
+
+    /MultipleInstance
+
+An offline collection (``/offline=<Image>``) is always allowed to run beside another instance.
+
+``/InstanceId=<Name>`` sets the name used to detect another instance (default ``dfir-orc-instance``). Instances started with different names do not see each other.
+
+These options override the ``MultipleInstance`` and ``InstanceId`` attributes of the :ref:`wolf element <wolf_config-wolf-element>` and of the :ref:`dfir-orc element <orc_local_config-dfir-orc-element>` of a local configuration file.
+
+.. warning:: Two instances uploading with BITS interfere: a run cancels the BITS jobs left by former runs before its own upload (see :ref:`upload-bits-former-jobs`).
 
 ``/tee_cleartext`` Option
 -------------------------
@@ -302,3 +334,38 @@ Allows DFIR ORC to run concurrently multiple instances.
     /MultipleInstance
 
 .. note:: Multiple simultaneous instances of ``OrcOffline`` are allowed by default and do not require this option.
+
+Capsule Command-line Options
+----------------------------
+
+Since 10.3.0, ``DFIR-ORC.exe`` is a capsule that selects and runs the binary suited to the host (see :doc:`architecture`). The capsule replaces the former Mothership.
+The capsule reads the options below. It removes ``/NoWait`` and ``/NoRelocate`` and passes the rest of the command line to the binary it runs.
+When the capsule embeds a WolfLauncher configuration and the command line does not start with a tool name, it runs ``WolfLauncher``.
+
+``/NoWait`` (``--no-wait``) Option
+``````````````````````````````````
+
+The capsule starts the binary in a detached process and returns immediately.
+This option is typically used in startup scripts which could limit the time ``DFIR-ORC.exe`` is allowed to run.
+
+``/NoRelocate`` (``--no-relocate``) Option
+``````````````````````````````````````````
+
+By default, when ``DFIR-ORC.exe`` is run from a network path, it is first copied to the local temporary directory and run from there, to survive a network disconnection. This option disables the copy.
+
+``/TempDir=<Path>`` (``--temp-dir=<Path>``) Option
+``````````````````````````````````````````````````
+
+Directory under which the capsule creates its working directory. The selected binary is extracted there and deleted when it exits.
+
+``/SafeTemp=<Path>`` (``--safe-temp=<Path>``) Option
+````````````````````````````````````````````````````
+
+Use this directory as the working directory instead of creating one. It must be on a local disk.
+
+``--debug`` Option
+``````````````````
+
+Logs the capsule at debug level, and passes ``/debug`` to the binary it runs.
+
+.. note:: The Mothership options ``-WMI`` and ``-PreserveJob`` do not exist any more.
