@@ -3,40 +3,28 @@ DFIR-ORC Execution Outline
 ==========================
 
 The DFIR-ORC Execution Outline (introduced in dfir-orc v10.0.14) is a json file to summarize the dfir-orc execution context.
+It is written at the start of the collection when an ``outline`` element is configured (see :doc:`wolf_config`).
 
 When a recipient is configured, the outline is written compressed and encrypted like an archive, with a ``.7z.p7b`` suffix (e.g. ``outline.json.7z.p7b``), unless its element sets ``encrypt="no"``. It is decrypted with ``orc-decrypt`` and the private key of any recipient, as described in :ref:`Decrypting a collection <wolf_config-decrypting-files>`.
 
-DFIR-ORC binary executed
-========================
+DFIR-ORC Binary and Execution Context
+=====================================
 
-* version: The schema version of the outline file
-* dfir_orc_id: The identifier of the binary version run
+As of 10.4, the ``outline`` element holds:
 
-
-Example
--------
-
-.. code:: json
-
-    {
-        "dfir-orc": {
-            "version": "1.0",
-            "dfir_orc_id": "v10.0.14",
-            "[...]"
-        }
-    }
-
-DFIR-ORC execution context
-==========================
-
-* time: The time of DFIR-ORC execution in UTC
+* id: The identifier of this run
+* version: The version of DFIR-ORC
+* commit: The source commit DFIR-ORC was built from (10.4.1)
+* start: The start time of the collection (ISO 8601, UTC)
 * timestamp: The timestamp replacement string used throughout this DFIR-ORC execution in the following form: YYYYMMDD_HHMMSS (cf :doc:`WolfLauncher configuration <wolf_config>`)
-* command: The command line that started ORC execution
+* computer_name: The DFIR-ORC computer name (``/FullComputer``)
+* system_type: The system type (WorkStation, Server, DomainController)
+* capsule: The command line and the SHA1 of the capsule that started DFIR-ORC (see :ref:`architecture-capsule`)
 * output: The configured output directory
-* temp: The configured directory fot temp files
-* archives: The archives collected and their active commands (cf :doc:`configuration`)
-* process: Detailed WolfLauncher process information (command line, environment, user context, ...)
-
+* temp: The configured directory for temp files
+* archives: The archives to collect, with their timeouts, job limits and commands (with their expected output files)
+* process: Detailed WolfLauncher process information (binary, command line, user context, environment)
+* system, profiles: The system and user profile information below
 
 Example
 -------
@@ -44,40 +32,37 @@ Example
 .. code:: json
 
     {
+        "version": "1.0",
         "dfir-orc": {
-            "time": "2020-07-31 10:51:20.937",
-            "timestamp": "20200731_105120",
-            "command": "\"C:\\temp\\dir-orc.exe\"",
-            "output": "C:\\temp",
-            "temp": "C:\\Users\\Jean\\AppData\\Local\\Temp\\WorkingTemp",
-            "archives": [
-                {
-                    "keyword": "ORC_Archive",
-                    "file": "ORC_WorkStation_Machine_Archive.7z",
-                    "commands": [
-                        "... list of commands run in this archive (by their keyword)"
-                    ]
-                }
-            ],
-            "process": {
-                "binary": "C:\\Users\\Jean\\AppData\\Local\\Temp\\DFIR-Orc_x64.exe",
-                "syswow64": false,
-                "command_line": "\"C:\\Users\\Jean\\AppData\\Local\\Temp\\DFIR-Orc_x64.exe\" WolfLauncher",
-                "user": {
-                    "username": "MachineName\\UserName",
-                    "SID": "S-1-5-21-164153534902-4134548383802-265243332323-1001",
-                    "elevated": true,
-                    "locale": "en-US",
-                    "language": "English (United States)"
+            "outline": {
+                "id": "6B2A3C1E-5F0D-4E8B-9C1A-2D3E4F5A6B7C",
+                "version": "10.4.1",
+                "commit": "...",
+                "start": "2026-11-30T10:51:20Z",
+                "timestamp": "20261130_105120",
+                "computer_name": "MachineName.Domain.com",
+                "system_type": "WorkStation",
+                "capsule": {
+                    "command_line": "\"C:\\temp\\DFIR-ORC.exe\"",
+                    "sha1": "..."
                 },
-                "environment": [
+                "output": "C:\\temp",
+                "temp": "C:\\Windows\\Temp\\WorkingTemp",
+                "archives": [
                     {
-                        "Name": "COMPUTERNAME",
-                        "Value": "MachineName"
-                    },
+                        "keyword": "ORC_Archive",
+                        "file": "ORC_WorkStation_Machine_Archive.7z",
+                        "archive_timeout": 300,
+                        "command_timeout": 10800,
+                        "commands": [
+                            "[...]"
+                        ]
+                    }
+                ],
+                "system": {
                     "[...]"
-                ]
-            },
+                }
+            }
         }
     }
 
@@ -94,7 +79,7 @@ System's hardware and configuration information
         * language
         * locale
         * tag
-        * time_zone
+        * time_zone: names and biases of the time zone. ``time_zone_key_name`` (since 10.2.8) is the registry key name of the time zone (``TimeZoneKeyName``), which is always in English, unlike the ``daylight`` and ``standard`` names that follow the system language.
         * qfe
     * physical_drives
     * mounted_volumes
@@ -133,7 +118,8 @@ Example
                         "standard": "Romance Standard Time",
                         "standard_bias": 0,
                         "current_bias": -60,
-                        "current": "daylight"
+                        "current": "daylight",
+                        "time_zone_key_name": "Romance Standard Time"
                     },
                     "qfe": [
                         {

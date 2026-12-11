@@ -115,6 +115,9 @@ This file contains the following information on files and folders:
         * **CatalogSignedVerified:** File hash is listed in a catalog
         * **SignedNotVerified:** File signature does _not_ verify
         * **NotSigned:** No signature or catalog could be found for this file
+
+      Revocation is not checked. The certificate chain used for the signer and CA columns is built from local data only, without download.
+      A catalog named by the ``$CI.CATALOGHINT`` extended attribute of a file is used only when its own signature chains, offline, to a root trusted by the host (since 10.4.0).
     * **AuthenticodeSigner:** Signer's certificate (value of the first occurrence of the attributes szOID_COMMON_NAME, szOID_ORGANIZATIONAL_UNIT_NAME, szOID_ORGANIZATION_NAME, or szOID_RSA_emailAddr)
     * **AuthenticodeSignerThumbprint:** Signer's certificate hash
     * **AuthenticodeCA:** Signer's root CA certificate (value of the first occurrence of the attributes szOID_COMMON_NAME, szOID_ORGANIZATIONAL_UNIT_NAME, szOID_ORGANIZATION_NAME, or szOID_RSA_emailAddr)

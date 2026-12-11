@@ -14,6 +14,9 @@ Using this data, NTFS metadata information can be deduced.
 One of the immediate benefits of using an MFT parser is the ability to compute cryptographic
 hashes of locked or secured (DACLed) files, as well as being able to read their contents.
 
+The parser decompresses NTFS compressed files and files compressed by Windows Overlay Filter (WOF, used by ``compact /exe`` and by Windows itself).
+Since 10.4.0, WOF files compressed with LZX (used among others for the Microsoft Edge installation) are decompressed too. A file compressed with an algorithm DFIR-ORC cannot decompress is still listed with its names, dates and sizes; only its content is refused.
+
 USN Parser
 ==========
 
