@@ -40,6 +40,8 @@ When collecting a sample, GetThis creates a file in the output directory (or arc
 For example, when the full-path name of a sample is ``C:\Windows\System32\kernel32.dll``, the collected sample is named: ``0000000000000026_kernel32.dll_data`` (where 0000000000000026 is the FRN for ``C:\windows\system32``).
 The same sample collected with the deprecated XOR pattern ``0x0BADF00D`` is named ``XOR_0BADFOOD_0000000000000026_kernel32.dll_data``.
 
+This is the ``Default`` naming scheme. Another one can be selected with the ``SampleNameFormat`` attribute or option, see :ref:`getthis-sample-name-format`.
+
 Along with the sample, GetThis collects information about the location of a matching NTFS record, the file it describes and hashes to help identify the collected content. To fully grasp the NTFS attributes collected and represented in the columns in cases more complicated than files, please refer to :doc:`configuring_ntfs_opt`.
 
 This information is, by default, stored in a CSV file named ``GetThis.csv``, which is organized as follows:
@@ -248,6 +250,24 @@ Those can be specified using three attributes:
 Limits can be set globally on the ``samples`` element or locally on the ``sample`` element, documented below. When limits are evaluated, the closest attributes are taken into account first, and then the more general ones. If any criterion is not met, then the sample is not collected; otherwise, the sample is collected, and all the evaluated attributes take it into account for future restrictions.
 
 .. important:: The tool does not run unless limits are explicitly waived (using ``nolimits``) or a combination of the ``samples`` attributes that determine the maximum size of the collection.
+
+.. _getthis-sample-name-format:
+
+Sample Name Format
+******************
+
+* **SampleNameFormat** *(optional=yes, default=Default)*, ``/SampleNameFormat=<Format>`` Option:
+    Selects how collected samples are named. Added in 10.3.0. Values (case insensitive):
+
+    .. csv-table::
+        :header: Value, Sample name
+        :align: left
+        :widths: auto
+
+        ``Default``, "The naming described in `Output`_: FRN of the parent, file name, content suffix."
+        ``qualifier_then_frn`` (or ``QualifierThenFrn`` since 10.4.1), "The FRN of the file itself, as 16 hexadecimal digits, in the folder of its ``sample`` element when it has a ``name`` (for instance ``git\00080000000E75BC``). A name already used gets a ``_<suffix>``."
+
+    An unknown value is an error. The attribute is set on the ``samples`` element.
 
 .. code:: xml
 

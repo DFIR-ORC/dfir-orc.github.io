@@ -147,6 +147,7 @@ To use this feature, please refer to this documentation: <a class="reference int
 </ul>
 <p>For example, when the full-path name of a sample is <code class="docutils literal notranslate"><span class="pre">C:\Windows\System32\kernel32.dll</span></code>, the collected sample is named: <code class="docutils literal notranslate"><span class="pre">0000000000000026_kernel32.dll_data</span></code> (where 0000000000000026 is the FRN for <code class="docutils literal notranslate"><span class="pre">C:\windows\system32</span></code>).
 The same sample collected with the deprecated XOR pattern <code class="docutils literal notranslate"><span class="pre">0x0BADF00D</span></code> is named <code class="docutils literal notranslate"><span class="pre">XOR_0BADFOOD_0000000000000026_kernel32.dll_data</span></code>.</p>
+<p>This is the <code class="docutils literal notranslate"><span class="pre">Default</span></code> naming scheme. Another one can be selected with the <code class="docutils literal notranslate"><span class="pre">SampleNameFormat</span></code> attribute or option, see <a class="reference internal" href="#getthis-sample-name-format"><span class="std std-ref">Sample Name Format</span></a>.</p>
 <p>Along with the sample, GetThis collects information about the location of a matching NTFS record, the file it describes and hashes to help identify the collected content. To fully grasp the NTFS attributes collected and represented in the columns in cases more complicated than files, please refer to <a class="reference internal" href="configuring_ntfs_opt.html"><span class="doc">Configuring Attributes of ntfs_find and ntfs_exclude Elements</span></a>.</p>
 <p>This information is, by default, stored in a CSV file named <code class="docutils literal notranslate"><span class="pre">GetThis.csv</span></code>, which is organized as follows:</p>
 <table class="docutils align-left">
@@ -410,6 +411,32 @@ Those can be specified using three attributes:</p>
 <p class="admonition-title">Important</p>
 <p>The tool does not run unless limits are explicitly waived (using <code class="docutils literal notranslate"><span class="pre">nolimits</span></code>) or a combination of the <code class="docutils literal notranslate"><span class="pre">samples</span></code> attributes that determine the maximum size of the collection.</p>
 </div>
+</section>
+<section id="sample-name-format">
+<span id="getthis-sample-name-format"></span><h5>Sample Name Format<a class="headerlink" href="#sample-name-format" title="Permalink to this heading">¶</a></h5>
+<ul>
+<li><dl>
+<dt><strong>SampleNameFormat</strong> <em>(optional=yes, default=Default)</em>, <code class="docutils literal notranslate"><span class="pre">/SampleNameFormat=&lt;Format&gt;</span></code> Option:</dt><dd><p>Selects how collected samples are named. Added in 10.3.0. Values (case insensitive):</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Sample name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Default</span></code></p></td>
+<td><p>The naming described in <a class="reference internal" href="#output">Output</a>: FRN of the parent, file name, content suffix.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qualifier_then_frn</span></code> (or <code class="docutils literal notranslate"><span class="pre">QualifierThenFrn</span></code> since 10.4.1)</p></td>
+<td><p>The FRN of the file itself, as 16 hexadecimal digits, in the folder of its <code class="docutils literal notranslate"><span class="pre">sample</span></code> element when it has a <code class="docutils literal notranslate"><span class="pre">name</span></code> (for instance <code class="docutils literal notranslate"><span class="pre">git\00080000000E75BC</span></code>). A name already used gets a <code class="docutils literal notranslate"><span class="pre">_&lt;suffix&gt;</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>An unknown value is an error. The attribute is set on the <code class="docutils literal notranslate"><span class="pre">samples</span></code> element.</p>
+</dd>
+</dl>
+</li>
+</ul>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;samples</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"500MB"</span><span class="w"> </span><span class="na">MaxSampleCount=</span><span class="s">"150"</span><span class="w"> </span><span class="nt">&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;sample</span><span class="w"> </span><span class="na">name=</span><span class="s">"git"</span><span class="w"> </span><span class="na">MaxPerSampleBytes=</span><span class="s">"50MB"</span><span class="w"> </span><span class="nt">&gt;</span>

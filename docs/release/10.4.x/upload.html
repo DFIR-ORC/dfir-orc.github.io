@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Upload Configuration &#8212; DFIR ORC  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/solar.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="ToolEmbed" href="ToolEmbed.html" />
+    <link rel="prev" title="WolfLauncher Configuration File" href="wolf_config.html" /><link href='http://fonts.googleapis.com/css?family=Source+Code+Pro|Open+Sans:300italic,400italic,700italic,400,300,700' rel='stylesheet' type='text/css'>
+<link href="_static/solarized-dark.css" rel="stylesheet">
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        
+        
+        <li class="right" >
+          <a href="ToolEmbed.html" title="ToolEmbed"
+             accesskey="N">next</a>
+          
+        
+        
+        <li class="right" >
+          <a href="wolf_config.html" title="WolfLauncher Configuration File"
+             accesskey="P">previous</a>
+           |</li>
+          
+        
+        <li class="nav-item nav-item-0"><a href="index.html">DFIR ORC  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="configuration.html" accesskey="U">Configuration</a> &#187;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="index.html">
+              <img class="logo" src="_static/logo.jpg" alt="Logo"/>
+            </a></p>
+<div class="sidebar-version-selector">
+  <h3>Version</h3>
+  <ul>
+    
+    
+    <li>
+      
+        <strong>10.4.x (current)</strong>
+      
+    </li>
+    
+    
+    <li>
+      
+        <a href="../10.3.x/index.html">10.3.x</a>
+      
+    </li>
+    
+    
+    <li>
+      
+        <a href="../10.2.x/index.html">10.2.x</a>
+      
+    </li>
+    
+  </ul>
+</div>
+
+<h3><a href="index.html">Table of Contents</a></h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tuto.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platforms.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro_to_data_collection.html">Design and Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="configuration.html">Configuration</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="resources.html">Referencing Resources in Configurations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli_options.html">DFIR ORC Command-line Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wolf_config.html">WolfLauncher Configuration File</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Upload Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ToolEmbed.html">ToolEmbed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="orc_local_config.html">DFIR ORC Local Configuration File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outline.html">DFIR-ORC Execution Outline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome.html">DFIR-ORC Execution Outcome</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="embedded_tool_suite.html">Embedded Tool Suite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="licenses.html">Licenses</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" />
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="upload-configuration">
+<span id="upload-ref"></span><h1>Upload Configuration<a class="headerlink" href="#upload-configuration" title="Permalink to this heading">¶</a></h1>
+<p>DFIR-ORC can send what it collects to a remote destination while it runs.
+The upload is configured with the <code class="docutils literal notranslate"><span class="pre">upload</span></code> element, in the <a class="reference internal" href="wolf_config.html"><span class="doc">WolfLauncher configuration</span></a> or in a <a class="reference internal" href="orc_local_config.html"><span class="doc">local configuration file</span></a>.
+The same element, with the same attributes, is used in both files.</p>
+<p>The files sent are:</p>
+<ul class="simple">
+<li><p>the archives of the command sets (each archive is sent as soon as it is complete),</p></li>
+<li><p>the files the collection writes about itself: the <a class="reference internal" href="outline.html"><span class="doc">outline</span></a>, the <a class="reference internal" href="outcome.html"><span class="doc">outcome</span></a>, the log file and the console output file, unless their element carries <code class="docutils literal notranslate"><span class="pre">upload=&quot;no&quot;</span></code> (see <a class="reference internal" href="wolf_config.html#wolf-config-run-artifacts"><span class="std std-ref">Encryption and Upload of the Log, Console, Outline and Outcome Files</span></a>).</p></li>
+</ul>
+<div class="line-block">
+<div class="line">&lt;<a class="reference external" href="#upload-element">upload</a> attributes=”…” &gt;</div>
+<div class="line-block">
+<div class="line">&lt;<a class="reference external" href="#header-element">header</a>&gt; <em>value</em> &lt;/header&gt;</div>
+<div class="line">&lt;<a class="reference external" href="#rest-element">rest</a> attributes=”…” &gt;</div>
+<div class="line-block">
+<div class="line">&lt;<a class="reference external" href="#rest-element">header</a>&gt; <em>value</em> &lt;/header&gt;</div>
+<div class="line">&lt;<a class="reference external" href="#rest-element">response</a> attributes=”…” /&gt;</div>
+<div class="line">&lt;<a class="reference external" href="#rest-element">form</a> attributes=”…” /&gt;</div>
+</div>
+<div class="line">&lt;/rest&gt;</div>
+</div>
+<div class="line">&lt;/upload&gt;</div>
+<div class="line">&lt;<a class="reference external" href="#fallback-list-and-retry">upload</a> attributes=”…” /&gt; <em>(a fallback for the first one)</em></div>
+<div class="line"><br /></div>
+<div class="line">&lt;<a class="reference external" href="#several-destinations">uploads</a> attributes=”…”&gt;</div>
+<div class="line-block">
+<div class="line">&lt;<a class="reference external" href="#several-destinations">destination</a> attributes=”…”&gt;</div>
+<div class="line-block">
+<div class="line">&lt;upload attributes=”…” /&gt;</div>
+</div>
+<div class="line">&lt;/destination&gt;</div>
+</div>
+<div class="line">&lt;/uploads&gt;</div>
+</div>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Permalink to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">method</span></code> attribute selects how files are sent.</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Server</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filecopy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">file://&lt;host&gt;</span></code></p></td>
+<td><p>Copy to a Windows share (SMB). The copy is done by DFIR-ORC itself, synchronously.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bits</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">file://&lt;host&gt;</span></code></p></td>
+<td><p>Copy to a Windows share through the Background Intelligent Transfer Service (BITS).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bits</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">http://&lt;host&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">https://&lt;host&gt;</span></code></p></td>
+<td><p>Upload to an IIS server with the BITS server extension.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rest</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">http://&lt;host&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">https://&lt;host&gt;</span></code></p></td>
+<td><p>Upload to an HTTP(S) endpoint through a list of requests described by <code class="docutils literal notranslate"><span class="pre">rest</span></code> elements (added in 10.4.0).</p></td>
+</tr>
+</tbody>
+</table>
+<p>Method names are case insensitive.</p>
+</section>
+<section id="upload-element">
+<span id="upload-upload-element"></span><h2><code class="docutils literal notranslate"><span class="pre">upload</span></code> Element<a class="headerlink" href="#upload-element" title="Permalink to this heading">¶</a></h2>
+<p><em>optional=yes, default=no upload</em>, parent element: <code class="docutils literal notranslate"><span class="pre">wolf</span></code> (WolfLauncher configuration) or <code class="docutils literal notranslate"><span class="pre">dfir-orc</span></code> (local configuration)</p>
+<section id="common-attributes">
+<h3>Common Attributes<a class="headerlink" href="#common-attributes" title="Permalink to this heading">¶</a></h3>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>method</strong> <em>(optional=no, default=N/A)</em></dt><dd><p><code class="docutils literal notranslate"><span class="pre">filecopy</span></code>, <code class="docutils literal notranslate"><span class="pre">bits</span></code> or <code class="docutils literal notranslate"><span class="pre">rest</span></code>, see <a class="reference internal" href="#methods">Methods</a>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>server</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>The server as a URL: <code class="docutils literal notranslate"><span class="pre">file://&lt;host&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">http://&lt;host&gt;[:&lt;port&gt;]</span></code> or <code class="docutils literal notranslate"><span class="pre">https://&lt;host&gt;[:&lt;port&gt;]</span></code>. For <code class="docutils literal notranslate"><span class="pre">bits</span></code> and <code class="docutils literal notranslate"><span class="pre">rest</span></code> over HTTP(S), give the host and the optional port only, without a path. Environment variables are expanded; a variable that is not defined is an error.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>path</strong> <em>(optional=yes, default=/ or \ depending on the method)</em></dt><dd><p>For a share, the share name and the folder in it (for instance <code class="docutils literal notranslate"><span class="pre">\Share\Collect</span></code>). For BITS over HTTP(S), the virtual directory. Refused with <code class="docutils literal notranslate"><span class="pre">rest</span></code>, whose request paths are given by the <code class="docutils literal notranslate"><span class="pre">rest</span></code> elements. Environment variables are expanded.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>uri</strong> <em>(optional=yes, default=N/A)</em></dt><dd><p>The whole target in one value: scheme, optional <code class="docutils literal notranslate"><span class="pre">user:password&#64;</span></code>, host, port and path. It cannot be combined with <code class="docutils literal notranslate"><span class="pre">server</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">user</span></code> or <code class="docutils literal notranslate"><span class="pre">password</span></code>. It is expanded from environment variables, so a credential can be kept out of the configuration file (<code class="docutils literal notranslate"><span class="pre">uri=&quot;%ORC_UPLOAD_URI%&quot;</span></code>).</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>job</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Name of the upload operation (the BITS job name).</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>user</strong> <em>(optional=yes, default=none)</em></dt><dd><p>The account used to sign in to the server. <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code> are not expanded from environment variables. See <a class="reference internal" href="#upload-identity"><span class="std std-ref">Upload security</span></a> for what happens without it.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>password</strong> <em>(optional=yes, default=none)</em></dt><dd><p>The password of <code class="docutils literal notranslate"><span class="pre">user</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>authscheme</strong> <em>(optional=yes, default=for filecopy and bits Anonymous without ``user`` and ``password`` and Negotiate with them, Anonymous for rest)</em></dt><dd><p>The authentication scheme. Values: <code class="docutils literal notranslate"><span class="pre">Anonymous</span></code>, <code class="docutils literal notranslate"><span class="pre">Basic</span></code>, <code class="docutils literal notranslate"><span class="pre">NTLM</span></code>, <code class="docutils literal notranslate"><span class="pre">Kerberos</span></code>, <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code>, and <code class="docutils literal notranslate"><span class="pre">AWSv4</span></code> (<code class="docutils literal notranslate"><span class="pre">rest</span></code> only). See <a class="reference internal" href="#upload-identity"><span class="std std-ref">Upload security</span></a>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>operation</strong> <em>(optional=yes, default=copy)</em></dt><dd><p><code class="docutils literal notranslate"><span class="pre">copy</span></code> or <code class="docutils literal notranslate"><span class="pre">move</span></code>. With <code class="docutils literal notranslate"><span class="pre">move</span></code>, the local file is deleted once it is uploaded.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>mode</strong> <em>(optional=yes, default=sync)</em></dt><dd><p><code class="docutils literal notranslate"><span class="pre">sync</span></code> or <code class="docutils literal notranslate"><span class="pre">async</span></code>. With <code class="docutils literal notranslate"><span class="pre">async</span></code>, a BITS upload may finish after DFIR-ORC exits. <code class="docutils literal notranslate"><span class="pre">filecopy</span></code> ignores this attribute (its copy is always synchronous) and <code class="docutils literal notranslate"><span class="pre">rest</span></code> refuses <code class="docutils literal notranslate"><span class="pre">async</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>include</strong> <em>(optional=yes, default=none)</em></dt><dd><p>A comma (or semicolon) separated list of patterns, matching the file name of the files to upload. When missing, all files are uploaded (if not excluded, see below). When specified, only files whose name matches one of the patterns are uploaded.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>exclude</strong> <em>(optional=yes, default=none)</em></dt><dd><p>A comma (or semicolon) separated list of patterns, matching the file name of the files not to upload. An excluded file is left in the output directory, whatever the <code class="docutils literal notranslate"><span class="pre">operation</span></code>. <code class="docutils literal notranslate"><span class="pre">exclude</span></code> takes precedence over <code class="docutils literal notranslate"><span class="pre">include</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>retry</strong> <em>(optional=yes, default=0)</em></dt><dd><p>Number of additional attempts at this entry before the next entry of the list is tried (see <a class="reference internal" href="#fallback-list-and-retry">Fallback List and Retry</a>). At most 10.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>retry_delay</strong> <em>(optional=yes, default=30)</em></dt><dd><p>Seconds between two attempts at this entry. At most 1800. <code class="docutils literal notranslate"><span class="pre">retry</span></code> x <code class="docutils literal notranslate"><span class="pre">retry_delay</span></code> must not exceed 1800 seconds.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="bits-attributes">
+<h3>BITS Attributes<a class="headerlink" href="#bits-attributes" title="Permalink to this heading">¶</a></h3>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>delete_smb_share</strong> <em>(optional=yes, default=no)</em></dt><dd><p>BITS over a <code class="docutils literal notranslate"><span class="pre">file://</span></code> server only. When <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">yes</span></code>, the connection to the share is deleted at the end of the jobs (as with <code class="docutils literal notranslate"><span class="pre">net</span> <span class="pre">use</span> <span class="pre">/del</span></code>). It should only be needed when the share is served by Samba.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>keep_former_jobs</strong> <em>(optional=yes, default=no)</em></dt><dd><p>BITS only (ignored with a warning for another method). When <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">yes</span></code>, a run does not clear the BITS jobs and the stored credentials left by former runs. Added in 10.4.1. See <a class="reference internal" href="#upload-bits-former-jobs"><span class="std std-ref">BITS: Jobs of Former Runs</span></a> before turning it on.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="rest-attributes">
+<h3>REST Attributes<a class="headerlink" href="#rest-attributes" title="Permalink to this heading">¶</a></h3>
+<p>These attributes apply to <code class="docutils literal notranslate"><span class="pre">method=&quot;rest&quot;</span></code> only. Added in 10.4.0.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The REST method is new and has only been tested in a laboratory. Before relying on it, run a complete collection against your own server.</p>
+</div>
+<ul>
+<li><dl class="simple">
+<dt><strong>https_security</strong> <em>(optional=yes, default=”tls1.3, tls1.2[xp]”)</em></dt><dd><p>The minimum TLS version: <code class="docutils literal notranslate"><span class="pre">tls1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">tls1.1</span></code>, <code class="docutils literal notranslate"><span class="pre">tls1.2</span></code> or <code class="docutils literal notranslate"><span class="pre">tls1.3</span></code>. The agent enables this version and every higher one the system supports, and never negotiates a lower one. A comma separated list may add exceptions for an old system, tagged <code class="docutils literal notranslate"><span class="pre">[xp]</span></code> or <code class="docutils literal notranslate"><span class="pre">[seven]</span></code> (for instance <code class="docutils literal notranslate"><span class="pre">tls1.3,</span> <span class="pre">tls1.2[seven]</span></code>). Two whole values are also accepted: <code class="docutils literal notranslate"><span class="pre">os-max</span></code> (the highest version the system supports) and <code class="docutils literal notranslate"><span class="pre">os-default</span></code> (the system TLS policy; each connection must then negotiate TLS 1.2 or newer).</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>insecure</strong> <em>(optional=yes, default=false)</em></dt><dd><p><code class="docutils literal notranslate"><span class="pre">true</span></code> allows plain HTTP, TLS 1.0 and 1.1, and disables the validation of the server certificate. Without it, these configurations are refused.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>server_cert_pin</strong> <em>(optional=yes, default=none)</em></dt><dd><p>One or more certificates (PEM, or base64 DER), separated by commas or semicolons. The public key of the server certificate must match one of them. This is the way to use a self-signed server without <code class="docutils literal notranslate"><span class="pre">insecure</span></code>. Requires an <code class="docutils literal notranslate"><span class="pre">https</span></code> server.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>follow_redirects</strong> <em>(optional=yes, default=false)</em></dt><dd><p><code class="docutils literal notranslate"><span class="pre">true</span></code> follows HTTP redirections. The certificate pin is checked again on each new connection. A redirection is never followed with <code class="docutils literal notranslate"><span class="pre">authscheme=&quot;AWSv4&quot;</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl>
+<dt><strong>proxy</strong> <em>(optional=yes, default=machine configuration)</em></dt><dd><p>How to reach the server:</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>(attribute absent)</em></p></td>
+<td><p>The machine-wide WinHTTP proxy configuration (<code class="docutils literal notranslate"><span class="pre">netsh</span> <span class="pre">winhttp</span></code>), direct when none is set.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Empty, <code class="docutils literal notranslate"><span class="pre">direct</span></code> or <code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td><p>Direct connection, no proxy and no discovery.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">system</span></code></p></td>
+<td><p>The machine-wide WinHTTP proxy, named explicitly. Required to send proxy credentials to it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wpad</span></code> or <code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p>WPAD discovery. The upload is refused if no proxy can be discovered.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pac:&lt;url&gt;</span></code> or a URL ending in <code class="docutils literal notranslate"><span class="pre">.pac</span></code></p></td>
+<td><p>A PAC script. The upload is refused if it cannot be fetched.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;host&gt;:&lt;port&gt;</span></code></p></td>
+<td><p>This proxy.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Environment variables are expanded. A variable that is not defined on the host refuses the upload.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>proxy_bypass</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Hosts reached without the named proxy.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>proxy_user</strong>, <strong>proxy_password</strong> <em>(optional=yes, default=none)</em></dt><dd><p>The account for an authenticating proxy. They require a <code class="docutils literal notranslate"><span class="pre">proxy</span></code> attribute and a <code class="docutils literal notranslate"><span class="pre">proxy_authscheme</span></code>. For NTLM or Negotiate, write the user <code class="docutils literal notranslate"><span class="pre">DOMAIN\user</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>proxy_authscheme</strong> <em>(optional=yes, default=none)</em></dt><dd><p><code class="docutils literal notranslate"><span class="pre">Basic</span></code>, <code class="docutils literal notranslate"><span class="pre">NTLM</span></code> or <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code> (<code class="docutils literal notranslate"><span class="pre">Kerberos</span></code> is read as <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code>). The proxy is never answered with the account running DFIR-ORC.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>http_header</strong> <em>(optional=yes, default=none)</em></dt><dd><p>One header line, sent with every request, e.g. <code class="docutils literal notranslate"><span class="pre">http_header=&quot;Authorization:</span> <span class="pre">Bearer</span> <span class="pre">&amp;lt;token&amp;gt;&quot;</span></code>. To send several headers, use <code class="docutils literal notranslate"><span class="pre">header</span></code> elements.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>access_key</strong>, <strong>secret_key</strong>, <strong>session_token</strong>, <strong>aws_region</strong>, <strong>aws_service</strong>, <strong>aws_clock</strong></dt><dd><p>The credential and the settings of <code class="docutils literal notranslate"><span class="pre">authscheme=&quot;AWSv4&quot;</span></code>, see <a class="reference internal" href="#aws-sigv4">AWS SigV4</a>.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">upload</span></code> attributes <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">http_method</span></code>, <code class="docutils literal notranslate"><span class="pre">http_query</span></code> and <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code> are refused with <code class="docutils literal notranslate"><span class="pre">method=&quot;rest&quot;</span></code>: they belong to the <code class="docutils literal notranslate"><span class="pre">rest</span></code> elements.</p>
+<section id="aws-sigv4">
+<span id="upload-rest-awsv4"></span><h4>AWS SigV4<a class="headerlink" href="#aws-sigv4" title="Permalink to this heading">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">authscheme=&quot;AWSv4&quot;</span></code> signs each request as an S3 server expects: AWS S3, or a compatible server such as MinIO, RustFS or SeaweedFS.</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">access_key</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>the access key</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">secret_key</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>the secret key</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">session_token</span></code></p></td>
+<td><p>no</p></td>
+<td><p>the session token of a temporary credential</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aws_region</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>the region, e.g. <code class="docutils literal notranslate"><span class="pre">eu-west-3</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aws_service</span></code></p></td>
+<td><p>no (default <code class="docutils literal notranslate"><span class="pre">s3</span></code>)</p></td>
+<td><p>the service name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aws_clock</span></code></p></td>
+<td><p>no (default <code class="docutils literal notranslate"><span class="pre">local</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">server</span></code> uses the server’s time when the local clock is wrong</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>The keys are used as written: environment variables are not expanded in them. A temporary credential, with <code class="docutils literal notranslate"><span class="pre">session_token</span></code>, avoids embedding a permanent secret.</p></li>
+<li><p>Write the <code class="docutils literal notranslate"><span class="pre">path</span></code> as plain text, e.g. a space as a space, not encoded as <code class="docutils literal notranslate"><span class="pre">%20</span></code>.</p></li>
+<li><p>Redirections are not followed.</p></li>
+<li><p>Not available on Windows XP and 2003.</p></li>
+</ul>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">job=</span><span class="s">"DFIR-ORC"</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span>
+<span class="w">  </span><span class="na">server=</span><span class="s">"https://s3.mycorp.example"</span>
+<span class="w">  </span><span class="na">operation=</span><span class="s">"move"</span>
+<span class="w">  </span><span class="na">authscheme=</span><span class="s">"AWSv4"</span>
+<span class="w">  </span><span class="na">access_key=</span><span class="s">"AKIA..."</span><span class="w"> </span><span class="na">secret_key=</span><span class="s">"..."</span><span class="w"> </span><span class="na">aws_region=</span><span class="s">"eu-west-3"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/orc-bucket/incoming/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="header-element">
+<span id="upload-header-element"></span><h2><code class="docutils literal notranslate"><span class="pre">header</span></code> Element<a class="headerlink" href="#header-element" title="Permalink to this heading">¶</a></h2>
+<p><em>optional=yes, default=N/A</em>, parent element: <code class="docutils literal notranslate"><span class="pre">upload</span></code> or <code class="docutils literal notranslate"><span class="pre">rest</span></code></p>
+<p>An HTTP header, written <code class="docutils literal notranslate"><span class="pre">Name:</span> <span class="pre">Value</span></code>. In <code class="docutils literal notranslate"><span class="pre">upload</span></code>, it is sent with every request; in <code class="docutils literal notranslate"><span class="pre">rest</span></code>, with the requests of that step only.
+A token can be sent this way, for instance <code class="docutils literal notranslate"><span class="pre">&lt;header&gt;Authorization:</span> <span class="pre">Bearer</span> <span class="pre">...&lt;/header&gt;</span></code>.</p>
+</section>
+<section id="rest-element">
+<span id="upload-rest-element"></span><span id="id3"></span><h2><code class="docutils literal notranslate"><span class="pre">rest</span></code> Element<a class="headerlink" href="#rest-element" title="Permalink to this heading">¶</a></h2>
+<p><em>optional=no with method=”rest”, default=N/A</em>, parent element: <code class="docutils literal notranslate"><span class="pre">upload</span></code></p>
+<p>Each <code class="docutils literal notranslate"><span class="pre">rest</span></code> element is one HTTP request. They run in order for each uploaded file.
+Exactly one of them carries a <code class="docutils literal notranslate"><span class="pre">body</span></code>: it sends the file. The others are control requests (create a folder, ask the size already received, rename the file, …).</p>
+<section id="attributes">
+<h3>Attributes<a class="headerlink" href="#attributes" title="Permalink to this heading">¶</a></h3>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>http_method</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>The HTTP verb, e.g. “PUT”, “POST”, “PATCH”, “HEAD”, “MKCOL”, “MOVE”.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>path</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>Path of the request on the server, as a template.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>http_query</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Query string appended to the path, as a template, e.g. <code class="docutils literal notranslate"><span class="pre">?start={upload.range_start}</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>body</strong> <em>(optional=yes, default=no body)</em></dt><dd><p>The file to send, normally <code class="docutils literal notranslate"><span class="pre">{upload.local_path}</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>offset</strong> <em>(optional=yes, default=0)</em></dt><dd><p>Where to start in the file, e.g. <code class="docutils literal notranslate"><span class="pre">{remote_size}</span></code> captured by a previous step, to resume an upload.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>chunk_size</strong> <em>(optional=yes, default=the whole file in one request)</em></dt><dd><p>Sends the file in chunks of that many bytes. Required beyond 4 GB. Each chunk must be identified by <code class="docutils literal notranslate"><span class="pre">{upload.range_start}</span></code> in the path, the query or a header.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>accept_status</strong> <em>(optional=yes, default=any 2xx)</em></dt><dd><p>Additional HTTP status codes to treat as success, comma separated, e.g. <code class="docutils literal notranslate"><span class="pre">404</span></code> on a probe that legitimately finds nothing.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>session</strong> <em>(optional=yes, default=once per file)</em></dt><dd><p><code class="docutils literal notranslate"><span class="pre">session=&quot;once&quot;</span></code> runs the step only once, before the first file, instead of once per file: for a login. Cookies set by the server are kept for the following steps.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="header-child-element">
+<h3><code class="docutils literal notranslate"><span class="pre">header</span></code> child element<a class="headerlink" href="#header-child-element" title="Permalink to this heading">¶</a></h3>
+<p>One header line, sent with this request only. Repeat the element for several headers.</p>
+</section>
+<section id="response-child-element">
+<h3><code class="docutils literal notranslate"><span class="pre">response</span></code> child element<a class="headerlink" href="#response-child-element" title="Permalink to this heading">¶</a></h3>
+<p>Captures a value from the server’s answer to this step, for later steps to use. Each <code class="docutils literal notranslate"><span class="pre">response</span></code> reads exactly one of <code class="docutils literal notranslate"><span class="pre">header</span></code>, <code class="docutils literal notranslate"><span class="pre">form_input</span></code>, <code class="docutils literal notranslate"><span class="pre">attribute</span></code> or <code class="docutils literal notranslate"><span class="pre">dav_property</span></code>.</p>
+<ul>
+<li><dl class="simple">
+<dt><strong>name</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>Name of the captured value, written <code class="docutils literal notranslate"><span class="pre">{name}</span></code> in a later step. It cannot start with <code class="docutils literal notranslate"><span class="pre">upload.</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>header</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Name of the response header to capture.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>form_input</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Name of an HTML <code class="docutils literal notranslate"><span class="pre">&lt;input&gt;</span></code> - typically a hidden token - whose value is read from the returned page.</p>
+</dd>
+</dl>
+</li>
+<li><dl>
+<dt><strong>attribute</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Name of an HTML attribute whose value is read from the returned page, e.g. <code class="docutils literal notranslate"><span class="pre">data-requesttoken</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">form_input</span></code> or <code class="docutils literal notranslate"><span class="pre">attribute</span></code> finds nothing and no <code class="docutils literal notranslate"><span class="pre">default</span></code> is given, the upload stops.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>dav_property</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Name of a WebDAV property read from a PROPFIND answer, e.g. <code class="docutils literal notranslate"><span class="pre">getcontentlength</span></code>. Not available in the standard build.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>default</strong> <em>(optional=yes, default=empty)</em></dt><dd><p>Value used when the server does not return the header, property, input or attribute.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="form-child-element">
+<span id="id4"></span><h3><code class="docutils literal notranslate"><span class="pre">form</span></code> child element<a class="headerlink" href="#form-child-element" title="Permalink to this heading">¶</a></h3>
+<p>One field of a form sent as the request body, e.g. the password of a login form. Repeat the element for several fields.</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>field</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>Name of the field.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>value</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>Value of the field. It may use a value captured by an earlier step, e.g. <code class="docutils literal notranslate"><span class="pre">{rt}</span></code>.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>The step must use POST, PUT or PATCH, and cannot also carry <code class="docutils literal notranslate"><span class="pre">body</span></code>.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://share.mycorp.example"</span><span class="w"> </span><span class="na">operation=</span><span class="s">"copy"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"GET"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/s/SHARETOKEN"</span><span class="w"> </span><span class="na">session=</span><span class="s">"once"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;response</span><span class="w"> </span><span class="na">form_input=</span><span class="s">"requesttoken"</span><span class="w"> </span><span class="na">name=</span><span class="s">"rt"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"POST"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/s/SHARETOKEN"</span><span class="w"> </span><span class="na">session=</span><span class="s">"once"</span><span class="w"> </span><span class="na">accept_status=</span><span class="s">"302,303"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;form</span><span class="w"> </span><span class="na">field=</span><span class="s">"password"</span><span class="w">     </span><span class="na">value=</span><span class="s">"a-scoped-share-password"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;form</span><span class="w"> </span><span class="na">field=</span><span class="s">"requestToken"</span><span class="w"> </span><span class="na">value=</span><span class="s">"{rt}"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/public.php/dav/files/SHARETOKEN/{upload.filename}"</span>
+<span class="w">          </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+<p>The two login steps run once; the files are then sent with the session they opened. See <a class="reference internal" href="#rest-configuration-examples">REST configuration examples</a> for the form login of Nextcloud.</p>
+</section>
+<section id="placeholders">
+<h3>Placeholders<a class="headerlink" href="#placeholders" title="Permalink to this heading">¶</a></h3>
+<p>The following placeholders are replaced in <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">http_query</span></code>, <code class="docutils literal notranslate"><span class="pre">body</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code> and in each <code class="docutils literal notranslate"><span class="pre">header</span></code>:</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Placeholder</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{upload.local_path}</span></code></p></td>
+<td><p>The local path of the file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{upload.filename}</span></code></p></td>
+<td><p>The name of the file on the server</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{upload.filename_base64}</span></code></p></td>
+<td><p>The same name encoded in base64</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{upload.total_size}</span></code></p></td>
+<td><p>The size of the file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{upload.range_start}</span></code>, <code class="docutils literal notranslate"><span class="pre">{upload.range_end}</span></code>, <code class="docutils literal notranslate"><span class="pre">{upload.range_length}</span></code></p></td>
+<td><p>The range of the current chunk on the body step, 0 on the other steps</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{upload.random:&lt;charset&gt;:&lt;length&gt;[:&lt;id&gt;]}</span></code></p></td>
+<td><p>A random string generated once per file. <code class="docutils literal notranslate"><span class="pre">charset</span></code> is <code class="docutils literal notranslate"><span class="pre">hex</span></code>, <code class="docutils literal notranslate"><span class="pre">num</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code> or <code class="docutils literal notranslate"><span class="pre">alnum</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span></code> is 1 to 64.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{&lt;name&gt;}</span></code></p></td>
+<td><p>A value captured by a <code class="docutils literal notranslate"><span class="pre">response</span></code> element</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="authentication">
+<h3>Authentication<a class="headerlink" href="#authentication" title="Permalink to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Basic</span></code> with <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code>: the header is sent with every request.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NTLM</span></code>, <code class="docutils literal notranslate"><span class="pre">Kerberos</span></code> or <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code> with <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code>: the account running DFIR-ORC is never used. Without both <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code> these schemes are refused.</p></li>
+<li><p>A token: write it in a <code class="docutils literal notranslate"><span class="pre">header</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AWSv4</span></code>: see <a class="reference internal" href="#aws-sigv4">AWS SigV4</a>.</p></li>
+</ul>
+<p>A request refused with 401 or 407 (and not listed in <code class="docutils literal notranslate"><span class="pre">accept_status</span></code>) stops this <code class="docutils literal notranslate"><span class="pre">upload</span></code> entry: nothing else is sent with these credentials, to avoid locking the account. The files not sent are left for the next entry of the list.</p>
+</section>
+<section id="examples">
+<h3>Examples<a class="headerlink" href="#examples" title="Permalink to this heading">¶</a></h3>
+<p>More examples: the <a class="reference external" href="https://github.com/DFIR-ORC/dfir-orc/tree/main/tests/RestAgent">tests/RestAgent</a> directory of the DFIR-ORC sources holds many <code class="docutils literal notranslate"><span class="pre">upload</span></code> configurations used to test REST uploads (plain HTTP and HTTPS, chunked and resumed uploads, WebDAV, Nextcloud, form login, proxy, fallback entries, several destinations). Its <code class="docutils literal notranslate"><span class="pre">README.md</span></code> describes each of them, with a small test server to receive the files.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Understand each parameter before using a configuration: a wrong setting can make the upload insecure, for instance by sending the collection in clear text or to another server.</p>
+</div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">job=</span><span class="s">"DFIR-ORC"</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span>
+<span class="w">  </span><span class="na">server=</span><span class="s">"https://collect.mycorp.example"</span>
+<span class="w">  </span><span class="na">operation=</span><span class="s">"move"</span>
+<span class="w">  </span><span class="na">proxy=</span><span class="s">"system"</span><span class="w"> </span><span class="na">proxy_authscheme=</span><span class="s">"NTLM"</span><span class="w"> </span><span class="na">proxy_user=</span><span class="s">"MYCORP\orc-proxy"</span><span class="w"> </span><span class="na">proxy_password=</span><span class="s">"P@ssw0rd!"</span>
+<span class="w">  </span><span class="na">server_cert_pin=</span><span class="s">"MIIDLDCCAhSgAwIBAgIU..."</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/incoming/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span>
+<span class="w">          </span><span class="na">chunk_size=</span><span class="s">"1048576"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;header&gt;</span>Content-Range:<span class="w"> </span>bytes<span class="w"> </span>{upload.range_start}-{upload.range_end}/{upload.total_size}<span class="nt">&lt;/header&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+<p>A resumable upload asks the server what it already holds, then starts from there:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://collect.mycorp.example"</span><span class="w"> </span><span class="na">operation=</span><span class="s">"move"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"HEAD"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/incoming/{upload.filename}"</span><span class="w"> </span><span class="na">accept_status=</span><span class="s">"404"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;response</span><span class="w"> </span><span class="na">header=</span><span class="s">"content-length"</span><span class="w"> </span><span class="na">name=</span><span class="s">"remote_size"</span><span class="w"> </span><span class="na">default=</span><span class="s">"0"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/incoming/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span>
+<span class="w">          </span><span class="na">offset=</span><span class="s">"{remote_size}"</span><span class="w"> </span><span class="na">chunk_size=</span><span class="s">"1048576"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;header&gt;</span>Content-Range:<span class="w"> </span>bytes<span class="w"> </span>{upload.range_start}-{upload.range_end}/{upload.total_size}<span class="nt">&lt;/header&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="rest-server-dialogs">
+<span id="rest-dialogs"></span><h2>REST server dialogs<a class="headerlink" href="#rest-server-dialogs" title="Permalink to this heading">¶</a></h2>
+<p>The <a class="reference external" href="#rest-element">rest</a> elements describe requests, not a protocol: another server can be used by writing its own sequence of requests. These dialogs have been tested:</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Dialog</p></th>
+<th class="head"><p>Steps</p></th>
+<th class="head"><p>Where it has been exercised</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Single <code class="docutils literal notranslate"><span class="pre">PUT</span></code></p></td>
+<td><p>one body step</p></td>
+<td><p>the reference sink, Nextcloud 35, MinIO, RustFS, SeaweedFS</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chunked</p></td>
+<td><p>one body step with <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code>, the offset in the path, the query or a <code class="docutils literal notranslate"><span class="pre">Content-Range</span></code> header</p></td>
+<td><p>the reference sink</p></td>
+</tr>
+<tr class="row-even"><td><p>Resume</p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> probe capturing <code class="docutils literal notranslate"><span class="pre">content-length</span></code> into <code class="docutils literal notranslate"><span class="pre">{remote_size}</span></code>, then a body step with <code class="docutils literal notranslate"><span class="pre">offset=&quot;{remote_size}&quot;</span></code></p></td>
+<td><p>the reference sink</p></td>
+</tr>
+<tr class="row-odd"><td><p>WebDAV</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MKCOL</span></code> (with <code class="docutils literal notranslate"><span class="pre">accept_status=&quot;405&quot;</span></code>), the body step under a temporary name, then <code class="docutils literal notranslate"><span class="pre">MOVE</span></code> to the final name</p></td>
+<td><p>the reference sink, Nextcloud 35</p></td>
+</tr>
+<tr class="row-even"><td><p>Nextcloud chunked upload v2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MKCOL</span></code> the collection, <code class="docutils literal notranslate"><span class="pre">MKCOL</span></code> an upload directory named by <code class="docutils literal notranslate"><span class="pre">{upload.random:...}</span></code>, one chunk <code class="docutils literal notranslate"><span class="pre">PUT</span></code> per <code class="docutils literal notranslate"><span class="pre">{upload.range_start}</span></code>, then <code class="docutils literal notranslate"><span class="pre">MOVE</span></code></p></td>
+<td><p>Nextcloud 35</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3</p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">PUT</span></code> per object, anonymous or signed (<a class="reference internal" href="#aws-sigv4">AWS SigV4</a>)</p></td>
+<td><p>MinIO, RustFS, SeaweedFS</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">PUT</span></code> replaces the file: resuming only works with a server that appends. With Nextcloud or S3, an interrupted upload starts again from the beginning.</p></li>
+<li><p>Chunks are named by their offset, and the server must sort them as numbers. Nextcloud 35 does.</p></li>
+<li><p>With S3, a file is sent in a single request, which limits it to 5 GB.</p></li>
+</ul>
+<p>The test configurations for these servers are in <code class="docutils literal notranslate"><span class="pre">tests/RestAgent</span></code> of the source tree.</p>
+</section>
+<section id="rest-configuration-examples">
+<span id="rest-examples"></span><h2>REST configuration examples<a class="headerlink" href="#rest-configuration-examples" title="Permalink to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These examples show the syntax. They are not equally secure: each one says what it protects and what it does not. Do not reuse one without understanding it.</p>
+</div>
+<p>The collector may run on a compromised host: its configuration, credentials included, can be read.</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Stronger</p></th>
+<th class="head"><p>Weaker</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Is the server authenticated?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">server_cert_pin</span></code>, or a trusted certificate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">insecure=&quot;true&quot;</span></code>, plain HTTP</p></td>
+</tr>
+<tr class="row-odd"><td><p>What can the embedded credential do?</p></td>
+<td><p>only write, revocable, short-lived</p></td>
+<td><p>anonymous write; read or delete rights</p></td>
+</tr>
+<tr class="row-even"><td><p>Is the collection encrypted?</p></td>
+<td><p>a <a class="reference external" href="wolf_config.html#recipient-element">recipient</a> is configured</p></td>
+<td><p>no recipient</p></td>
+</tr>
+</tbody>
+</table>
+<p>Configure a <a class="reference external" href="wolf_config.html#recipient-element">recipient</a> with every example below.</p>
+<section id="https-with-a-pinned-certificate-and-a-scoped-account-webdav-nextcloud">
+<h3>HTTPS with a pinned certificate and a scoped account (WebDAV, Nextcloud)<a class="headerlink" href="#https-with-a-pinned-certificate-and-a-scoped-account-webdav-nextcloud" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://collect.mycorp.example"</span><span class="w"> </span><span class="na">operation=</span><span class="s">"copy"</span>
+<span class="w">        </span><span class="na">authscheme=</span><span class="s">"Basic"</span><span class="w"> </span><span class="na">user=</span><span class="s">"orc-upload"</span><span class="w"> </span><span class="na">password=</span><span class="s">"..."</span>
+<span class="w">        </span><span class="na">https_security=</span><span class="s">"tls1.3, tls1.2"</span>
+<span class="w">        </span><span class="na">server_cert_pin=</span><span class="s">"MIIDJTCCAg2gAwIBAgIU..."</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"MKCOL"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/remote.php/dav/files/orc-upload/incoming/"</span><span class="w"> </span><span class="na">accept_status=</span><span class="s">"405"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/remote.php/dav/files/orc-upload/incoming/{upload.filename}"</span>
+<span class="w">          </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+<p><em>Protects</em>: the server is identified by its pinned certificate, so the collection cannot be sent to another server.</p>
+<p><em>Does not protect</em>: the password can be read from the collector. Use an account dedicated to uploads, unable to read or delete, and disable it after the engagement.</p>
+</section>
+<section id="chunked-upload-into-nextcloud">
+<h3>Chunked upload into Nextcloud<a class="headerlink" href="#chunked-upload-into-nextcloud" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://collect.mycorp.example"</span><span class="w"> </span><span class="na">operation=</span><span class="s">"copy"</span>
+<span class="w">        </span><span class="na">authscheme=</span><span class="s">"Basic"</span><span class="w"> </span><span class="na">user=</span><span class="s">"orc-upload"</span><span class="w"> </span><span class="na">password=</span><span class="s">"..."</span>
+<span class="w">        </span><span class="na">https_security=</span><span class="s">"tls1.3, tls1.2"</span>
+<span class="w">        </span><span class="na">server_cert_pin=</span><span class="s">"MIIDJTCCAg2gAwIBAgIU..."</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"MKCOL"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/remote.php/dav/files/orc-upload/incoming/"</span><span class="w"> </span><span class="na">accept_status=</span><span class="s">"405"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"MKCOL"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/remote.php/dav/uploads/orc-upload/{upload.random:hex:16}"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/remote.php/dav/uploads/orc-upload/{upload.random:hex:16}/{upload.range_start}"</span>
+<span class="w">          </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="w"> </span><span class="na">chunk_size=</span><span class="s">"10485760"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"MOVE"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/remote.php/dav/uploads/orc-upload/{upload.random:hex:16}/.file"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;header&gt;</span>Destination:<span class="w"> </span>/remote.php/dav/files/orc-upload/incoming/{upload.filename}<span class="nt">&lt;/header&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+<p>Same protection as the previous example. Check that the file received is identical to the one collected.</p>
+</section>
+<section id="s3-with-a-signed-scoped-credential-aws-sigv4">
+<h3>S3 with a signed, scoped credential (AWS SigV4)<a class="headerlink" href="#s3-with-a-signed-scoped-credential-aws-sigv4" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://s3.mycorp.example"</span><span class="w"> </span><span class="na">operation=</span><span class="s">"copy"</span>
+<span class="w">        </span><span class="na">https_security=</span><span class="s">"tls1.3, tls1.2"</span>
+<span class="w">        </span><span class="na">authscheme=</span><span class="s">"AWSv4"</span><span class="w"> </span><span class="na">access_key=</span><span class="s">"..."</span><span class="w"> </span><span class="na">secret_key=</span><span class="s">"..."</span><span class="w"> </span><span class="na">session_token=</span><span class="s">"..."</span>
+<span class="w">        </span><span class="na">aws_region=</span><span class="s">"eu-west-3"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/orc-bucket/incoming/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+<p><em>Protects</em>: the credential can be revoked, and with <code class="docutils literal notranslate"><span class="pre">session_token</span></code> it expires on its own. Allow it only to write (<code class="docutils literal notranslate"><span class="pre">s3:PutObject</span></code>) to the upload folder.</p>
+<p><em>Does not protect</em>: until it expires, whoever holds the collector can write, and overwrite, in that folder: enable bucket versioning. Not available on Windows XP.</p>
+</section>
+<section id="s3-with-an-anonymous-write-only-bucket">
+<h3>S3 with an anonymous write-only bucket<a class="headerlink" href="#s3-with-an-anonymous-write-only-bucket" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://s3.mycorp.example"</span><span class="w"> </span><span class="na">operation=</span><span class="s">"copy"</span>
+<span class="w">        </span><span class="na">https_security=</span><span class="s">"tls1.3, tls1.2"</span>
+<span class="w">        </span><span class="na">server_cert_pin=</span><span class="s">"MIIDJTCCAg2gAwIBAgIU..."</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/orc-bucket/incoming/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+<p><strong>Weaker than the signed form.</strong> There is no credential, but the bucket accepts writes from <strong>anyone who can reach it</strong>, who can then fill it or overwrite a collection. Only acceptable if the bucket allows writing and nothing else, versioning is enabled, and the server is reachable only from the collected network. A <a class="reference external" href="wolf_config.html#recipient-element">recipient</a> is mandatory here.</p>
+</section>
+<section id="form-login-into-a-nextcloud-public-share">
+<h3>Form login into a Nextcloud public share<a class="headerlink" href="#form-login-into-a-nextcloud-public-share" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://share.mycorp.example"</span><span class="w"> </span><span class="na">operation=</span><span class="s">"copy"</span>
+<span class="w">        </span><span class="na">https_security=</span><span class="s">"tls1.3, tls1.2"</span>
+<span class="w">        </span><span class="na">server_cert_pin=</span><span class="s">"MIIDJTCCAg2gAwIBAgIU..."</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"GET"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/s/SHARETOKEN/authenticate/showshare"</span><span class="w"> </span><span class="na">session=</span><span class="s">"once"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;response</span><span class="w"> </span><span class="na">attribute=</span><span class="s">"data-requesttoken"</span><span class="w"> </span><span class="na">name=</span><span class="s">"rt1"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"POST"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/s/SHARETOKEN/authenticate/showshare"</span>
+<span class="w">          </span><span class="na">session=</span><span class="s">"once"</span><span class="w"> </span><span class="na">accept_status=</span><span class="s">"302,303"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;header&gt;</span>requesttoken:<span class="w"> </span>{rt1}<span class="nt">&lt;/header&gt;</span>
+<span class="w">        </span><span class="nt">&lt;form</span><span class="w"> </span><span class="na">field=</span><span class="s">"password"</span><span class="w">     </span><span class="na">value=</span><span class="s">"SHARE-PASSWORD"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;form</span><span class="w"> </span><span class="na">field=</span><span class="s">"sharingToken"</span><span class="w"> </span><span class="na">value=</span><span class="s">"SHARETOKEN"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;form</span><span class="w"> </span><span class="na">field=</span><span class="s">"sharingType"</span><span class="w">  </span><span class="na">value=</span><span class="s">"3"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"GET"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/s/SHARETOKEN"</span><span class="w"> </span><span class="na">session=</span><span class="s">"once"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;response</span><span class="w"> </span><span class="na">attribute=</span><span class="s">"data-requesttoken"</span><span class="w"> </span><span class="na">name=</span><span class="s">"rt2"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/public.php/dav/files/SHARETOKEN/{upload.filename}"</span>
+<span class="w">          </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;header&gt;</span>requesttoken:<span class="w"> </span>{rt2}<span class="nt">&lt;/header&gt;</span>
+<span class="w">        </span><span class="nt">&lt;header&gt;</span>X-Requested-With:<span class="w"> </span>XMLHttpRequest<span class="nt">&lt;/header&gt;</span>
+<span class="w">        </span><span class="nt">&lt;header&gt;</span>Origin:<span class="w"> </span>https://share.mycorp.example<span class="nt">&lt;/header&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/rest&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+<p><em>Protects</em>: no user account is embedded, and deleting the share revokes access.</p>
+<p><em>Does not protect</em>: the share token and password can be read from the collector. If the share lets visitors see or download its content, they give access to every collection. This was tested with a password-protected share only, and may break with a Nextcloud update.</p>
+</section>
+<section id="plain-http-for-a-laboratory-only">
+<h3>Plain HTTP, for a laboratory only<a class="headerlink" href="#plain-http-for-a-laboratory-only" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"http://127.0.0.1:8089"</span><span class="w"> </span><span class="na">operation=</span><span class="s">"copy"</span><span class="w"> </span><span class="na">insecure=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/up/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+</pre></div>
+</div>
+<p><strong>Never use this on a real collection.</strong> Nothing is encrypted and the server is not authenticated: anyone on the network path can read the collection. <code class="docutils literal notranslate"><span class="pre">insecure=&quot;true&quot;</span></code> is required so this cannot happen by mistake.</p>
+</section>
+</section>
+<section id="fallback-list-and-retry">
+<h2>Fallback List and Retry<a class="headerlink" href="#fallback-list-and-retry" title="Permalink to this heading">¶</a></h2>
+<p>Since 10.4.0, the <code class="docutils literal notranslate"><span class="pre">upload</span></code> element can be repeated. The first entry is the primary destination; each later one is a fallback, tried only when the ones before it failed.
+Each entry applies its own <code class="docutils literal notranslate"><span class="pre">operation</span></code>, <code class="docutils literal notranslate"><span class="pre">include</span></code> and <code class="docutils literal notranslate"><span class="pre">exclude</span></code>. A file is uploaded once, by the first entry that works.</p>
+<p>By default an entry gets one attempt. <code class="docutils literal notranslate"><span class="pre">retry</span></code> and <code class="docutils literal notranslate"><span class="pre">retry_delay</span></code> give it more attempts before the next entry is tried. All the attempts of one entry are made before the next entry starts.
+Retries happen at the end of the collection: they resend the files of the run that this entry has not received and that are still on disk.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://primary.example.org"</span><span class="w"> </span><span class="na">retry=</span><span class="s">"2"</span><span class="w"> </span><span class="na">retry_delay=</span><span class="s">"30"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/up/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/upload&gt;</span>
+<span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"filecopy"</span><span class="w"> </span><span class="na">server=</span><span class="s">"file://backup.example.org"</span><span class="w"> </span><span class="na">path=</span><span class="s">"\Collect"</span>
+<span class="w">        </span><span class="na">user=</span><span class="s">"EXAMPLE\orc-upload"</span><span class="w"> </span><span class="na">password=</span><span class="s">"..."</span><span class="w"> </span><span class="na">authscheme=</span><span class="s">"Kerberos"</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">include</span></code> and <code class="docutils literal notranslate"><span class="pre">exclude</span></code> select <strong>collected data</strong>: the archives produced by the commands. The run’s own files - the log, the console output, the <a class="reference internal" href="outline.html"><span class="doc">outline</span></a> and the <a class="reference internal" href="outcome.html"><span class="doc">outcome</span></a> - are not affected by these filters.</p>
+<p>Several <code class="docutils literal notranslate"><span class="pre">upload</span></code> elements may be declared. They form a <strong>fallback list</strong>, tried in order until one succeeds, and each entry is used with its own <code class="docutils literal notranslate"><span class="pre">operation</span></code> and its own <code class="docutils literal notranslate"><span class="pre">include</span></code>/<code class="docutils literal notranslate"><span class="pre">exclude</span></code>: a fallback that says <code class="docutils literal notranslate"><span class="pre">operation=&quot;copy&quot;</span></code> keeps the local archive even when the first entry asked to move it, and one that excludes a file does not receive it.</p>
+<p>The filters are per destination, in both directions: a file the first entry excludes is still offered to a later entry that accepts it. <code class="docutils literal notranslate"><span class="pre">exclude</span></code> says “this destination does not take that archive”, not “this archive stays on the machine” - to keep a file from leaving at all, it must be excluded from every entry.</p>
+<p>An entry that cannot be configured is skipped, as long as another entry remains usable.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An asynchronous BITS entry hands the files to BITS: its outcome is not known while DFIR-ORC runs, it is never retried and the entries after it are always tried. Put asynchronous entries last.</p>
+</div>
+<p>When a local configuration also has <code class="docutils literal notranslate"><span class="pre">upload</span></code> elements, they are added at the end of the list of the WolfLauncher configuration, as further fallbacks.</p>
+</section>
+<section id="several-destinations">
+<span id="upload-several-destinations"></span><h2>Several Destinations<a class="headerlink" href="#several-destinations" title="Permalink to this heading">¶</a></h2>
+<p>A list of <code class="docutils literal notranslate"><span class="pre">upload</span></code> elements reaches one destination. To send the collection to several destinations, each with its own fallback list, use an <code class="docutils literal notranslate"><span class="pre">uploads</span></code> element (added in 10.4.0).
+A configuration uses either <code class="docutils literal notranslate"><span class="pre">upload</span></code> elements or one <code class="docutils literal notranslate"><span class="pre">uploads</span></code> element, not both.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;uploads&gt;</span>
+<span class="w">    </span><span class="nt">&lt;destination</span><span class="w"> </span><span class="na">name=</span><span class="s">"hq"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://hq1.example.org"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/up/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/upload&gt;</span>
+<span class="w">        </span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"rest"</span><span class="w"> </span><span class="na">server=</span><span class="s">"https://hq2.example.org"</span><span class="w"> </span><span class="na">retry=</span><span class="s">"2"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;rest</span><span class="w"> </span><span class="na">http_method=</span><span class="s">"PUT"</span><span class="w"> </span><span class="na">path=</span><span class="s">"/up/{upload.filename}"</span><span class="w"> </span><span class="na">body=</span><span class="s">"{upload.local_path}"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/upload&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/destination&gt;</span>
+<span class="w">    </span><span class="nt">&lt;destination</span><span class="w"> </span><span class="na">name=</span><span class="s">"nas"</span><span class="w"> </span><span class="na">required=</span><span class="s">"no"</span><span class="w"> </span><span class="na">include=</span><span class="s">"*GetThis*"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">method=</span><span class="s">"filecopy"</span><span class="w"> </span><span class="na">server=</span><span class="s">"file://nas"</span><span class="w"> </span><span class="na">path=</span><span class="s">"\drop"</span>
+<span class="w">                </span><span class="na">user=</span><span class="s">"EXAMPLE\orc-upload"</span><span class="w"> </span><span class="na">password=</span><span class="s">"..."</span><span class="w"> </span><span class="na">authscheme=</span><span class="s">"Kerberos"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/destination&gt;</span>
+<span class="nt">&lt;/uploads&gt;</span>
+</pre></div>
+</div>
+<p>Destinations are served one after another, never in parallel, in the order of the configuration. Only the first one receives the archives while the collection runs; the others receive them after the collection ends.</p>
+<p><code class="docutils literal notranslate"><span class="pre">uploads</span></code> attributes:</p>
+<ul class="simple">
+<li><p><strong>include</strong>, <strong>exclude</strong> <em>(optional=yes)</em>: filters inherited by every destination that does not set its own.</p></li>
+<li><p><strong>delete_when_done</strong> <em>(optional=yes, default=no)</em>: delete each local file once every required destination that wanted it confirmed it. A file sent to a BITS destination is kept, since BITS cannot confirm each file.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">destination</span></code> attributes:</p>
+<ul class="simple">
+<li><p><strong>name</strong> <em>(optional=no)</em>: names the destination in the log. Two destinations cannot have the same name (case insensitive).</p></li>
+<li><p><strong>required</strong> <em>(optional=yes, default=yes)</em>: a required destination that receives nothing ends the run with a critical error; an optional one with an error.</p></li>
+<li><p><strong>artifacts</strong> <em>(optional=yes, default=yes)</em>: whether the outline, outcome, log and console output files are sent to this destination.</p></li>
+<li><p><strong>include</strong>, <strong>exclude</strong> <em>(optional=yes)</em>: filters inherited by the <code class="docutils literal notranslate"><span class="pre">upload</span></code> elements of this destination.</p></li>
+</ul>
+<p>A filter is taken from the nearest level that writes it (<code class="docutils literal notranslate"><span class="pre">upload</span></code>, then <code class="docutils literal notranslate"><span class="pre">destination</span></code>, then <code class="docutils literal notranslate"><span class="pre">uploads</span></code>). A level that writes <code class="docutils literal notranslate"><span class="pre">exclude</span></code> replaces the inherited one, it does not add to it.
+The outline, outcome, log and console output files ignore these filters.</p>
+<p><code class="docutils literal notranslate"><span class="pre">operation=&quot;move&quot;</span></code> is refused with more than one destination: use <code class="docutils literal notranslate"><span class="pre">delete_when_done</span></code>.</p>
+</section>
+<section id="upload-security">
+<span id="upload-identity"></span><h2>Upload security<a class="headerlink" href="#upload-security" title="Permalink to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>An upload makes the collected host sign in to a server. As for any Windows program that signs in to a server, what an attacker standing in for that server gets depends on the configuration. Most of the cases below come from NTLM: on a Windows share (<code class="docutils literal notranslate"><span class="pre">filecopy</span></code>, <code class="docutils literal notranslate"><span class="pre">bits</span></code> with <code class="docutils literal notranslate"><span class="pre">file://</span></code>), and over HTTP(S) only with <code class="docutils literal notranslate"><span class="pre">authscheme</span></code> set to <code class="docutils literal notranslate"><span class="pre">NTLM</span></code> or <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code>. ToolEmbed warns about most of them (see <a class="reference internal" href="ToolEmbed.html#toolembed-upload-checks"><span class="std std-ref">Upload Configuration Checks</span></a>).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A Windows share receiving uploads must be <strong>write only</strong>: the upload account, or everyone for an anonymous share, must be able to create files and must not be able to read or list them. Every collected host holds what is needed to connect to the share (nothing for an anonymous share, the <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code> of the configured binary otherwise). On a share that can be read, whoever has that access reads the archives of every other host.</p>
+</div>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration</p></th>
+<th class="head"><p>Threat</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No <code class="docutils literal notranslate"><span class="pre">recipient</span></code> (or <code class="docutils literal notranslate"><span class="pre">encrypt=&quot;no&quot;</span></code>)</p></td>
+<td><p>The archives, and the outline, outcome, log and console files, leave the host in clear text: whoever receives or intercepts them reads them.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows share without <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code></p></td>
+<td><p>Anonymous connection (null session): the share must accept anonymous writes, so anyone on that network can write to it, and can read every archive on it unless the share is write only. Nothing proves the server is the expected one.</p></td>
+</tr>
+<tr class="row-even"><td><p>Windows share with <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code>, <code class="docutils literal notranslate"><span class="pre">authscheme</span></code> other than <code class="docutils literal notranslate"><span class="pre">Kerberos</span></code> (<code class="docutils literal notranslate"><span class="pre">Negotiate</span></code> by default)</p></td>
+<td><p>Windows falls back to NTLM when Kerberos cannot be used: a fake server gets an NTLM response for the configured account, which it can crack offline or relay to another server.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows share with <code class="docutils literal notranslate"><span class="pre">authscheme=&quot;Kerberos&quot;</span></code>, host older than Windows 11 24H2 / Server 2025</p></td>
+<td><p>NTLM cannot be blocked on a share by these versions: same exposure as above, with a warning.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NTLM</span></code> or <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code> over HTTP(S) (with BITS, <code class="docutils literal notranslate"><span class="pre">Kerberos</span></code> means <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code>)</p></td>
+<td><p>An NTLM response for the configured account is sent to the server: always with <code class="docutils literal notranslate"><span class="pre">NTLM</span></code>, with <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code> when no Kerberos ticket is obtained for it. A fake server can crack it offline or relay it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Plain HTTP, <code class="docutils literal notranslate"><span class="pre">insecure=&quot;true&quot;</span></code></p></td>
+<td><p>The files and the credentials can be read or altered on the network; the server is not authenticated.</p></td>
+</tr>
+<tr class="row-even"><td><p>Any <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code></p></td>
+<td><p>The password can be read from the configured binary, and used by whoever gets a copy of it: to write to the upload location, and to read every archive on it unless it is write only.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The account an upload signs in with depends on the method and on <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code>. In the cases of the table below, it is not the account running DFIR-ORC (the <strong>computer account</strong> when it runs as SYSTEM on a domain-joined host):</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Without user and password</p></th>
+<th class="head"><p>With user and password</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filecopy</span></code>, <code class="docutils literal notranslate"><span class="pre">bits</span></code> with <code class="docutils literal notranslate"><span class="pre">file://</span></code></p></td>
+<td><p>Anonymous connection (null session). The share must allow anonymous writes.</p></td>
+<td><p>The configured account.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bits</span></code> with <code class="docutils literal notranslate"><span class="pre">http(s)://</span></code></p></td>
+<td><p>Anonymous. Another <code class="docutils literal notranslate"><span class="pre">authscheme</span></code> is refused without an account.</p></td>
+<td><p>The configured account, with the configured scheme only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rest</span></code></p></td>
+<td><p>Anonymous. <code class="docutils literal notranslate"><span class="pre">Basic</span></code>, <code class="docutils literal notranslate"><span class="pre">NTLM</span></code>, <code class="docutils literal notranslate"><span class="pre">Kerberos</span></code> and <code class="docutils literal notranslate"><span class="pre">Negotiate</span></code> are refused without an account.</p></td>
+<td><p>The configured account. <code class="docutils literal notranslate"><span class="pre">authscheme</span></code> must be set: it is not guessed.</p></td>
+</tr>
+</tbody>
+</table>
+<p>One case is outside this table: when the session running DFIR-ORC already has a connection to the server of a Windows share, the upload goes through it, as the account of that connection.</p>
+<p>Recommendations:</p>
+<ul class="simple">
+<li><p>Encrypt what is uploaded: configure at least one <code class="docutils literal notranslate"><span class="pre">recipient</span></code> in the <a class="reference internal" href="wolf_config.html"><span class="doc">WolfLauncher configuration</span></a>, so that the archives and the log, console, outline and outcome files are encrypted before they leave the host. Encryption will be required for an upload in a future version.</p></li>
+<li><p>Use a dedicated account with write access only to the upload location, and a long random password. The password can be read from the configured binary.</p></li>
+<li><p>For a share, prefer <code class="docutils literal notranslate"><span class="pre">authscheme=&quot;Kerberos&quot;</span></code> and name the server by its DNS name.</p></li>
+<li><p>Prefer HTTPS, and <code class="docutils literal notranslate"><span class="pre">server_cert_pin</span></code> for a self-signed server.</p></li>
+</ul>
+<section id="bits-jobs-of-former-runs">
+<span id="upload-bits-former-jobs"></span><h3>BITS: Jobs of Former Runs<a class="headerlink" href="#bits-jobs-of-former-runs" title="Permalink to this heading">¶</a></h3>
+<p>If a former job cannot be cancelled, or is still known after the wait, the upload is refused and the stored credentials are kept; the next run tries again.
+A job is cancelled with a no-progress timeout of 0: if its server cannot be reached, BITS makes one attempt to delete the temporary file (<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-{guid}BITS.tmp</span></code>), which may then stay on the server.
+A BITS job that fails while DFIR-ORC runs is cancelled and reported as a failed upload.</p>
+<p><code class="docutils literal notranslate"><span class="pre">keep_former_jobs=&quot;true&quot;</span></code> skips this cleanup. Consequences to weigh before turning it on:</p>
+<ul class="simple">
+<li><p>Former jobs keep running and retrying with the credential stored for their server, until they finish or BITS gives up (14 days by default).</p></li>
+<li><p>Without the option, a second DFIR-ORC instance started while a first one is still uploading with BITS cancels the jobs of the first one. Set <code class="docutils literal notranslate"><span class="pre">keep_former_jobs</span></code> on the second one if overlapping uploads are intended.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        
+        
+        <li class="right" >
+          <a href="ToolEmbed.html" title="ToolEmbed"
+             >next</a>
+          
+        
+        
+        <li class="right" >
+          <a href="wolf_config.html" title="WolfLauncher Configuration File"
+             >previous</a>
+           |</li>
+          
+        
+        <li class="nav-item nav-item-0"><a href="index.html">DFIR ORC  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="configuration.html" >Configuration</a> &#187;</li> 
+      </ul>
+    </div>
+ 
+    <div class="footer">
+        &copy; Copyright 2019, ANSSI. The contents of this documentation is available under the Open License version 2.0 as published by Etalab (French task force for Open Data). The name DFIR ORC and the associated logo belong to ANSSI, no use is permitted without its express approval. Le contenu de cette documentation est disponible sous license Open License version 2.0 telle que publiée par Etalab (organisation francaise pour Open Data). Le nom DFIR ORC et le logo associé appartiennent à l&#39;ANSSI, tout usage doit être expressément autorisé par l&#39;ANSSI..
+    Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 6.2.1.Theme is <a href="http://github.com/vimalkvn/solar-theme">Solar</a>
+    </div>
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+  </body>
+</html>

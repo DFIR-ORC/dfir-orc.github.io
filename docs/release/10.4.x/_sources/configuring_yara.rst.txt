@@ -2,7 +2,7 @@
 Configuring the Yara Scanner
 ============================
 
-FastFind, RegInfo and GetThis can use libyara to scan for matches on a disk.
+FastFind, RegInfo and GetThis can use libyara to scan for matches on a disk. Since 10.4.1, DFIR-ORC embeds Yara 4.6.0.
 
 This scan can be configured with a ``<yara />`` element:
     | <yara

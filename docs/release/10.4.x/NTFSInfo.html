@@ -179,9 +179,9 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 <section id="fileinfo">
 <span id="ntfsinfo-fileinfo"></span><h3>FileInfo<a class="headerlink" href="#fileinfo" title="Permalink to this heading">¶</a></h3>
 <p>This file contains the following information on files and folders:</p>
-<ul class="simple">
+<ul>
 <li><dl class="simple">
-<dt><strong>Volume Identification:</strong></dt><dd><ul>
+<dt><strong>Volume Identification:</strong></dt><dd><ul class="simple">
 <li><p><strong>ComputerName:</strong> Name of the computer</p></li>
 <li><p><strong>VolumeID:</strong> Id of the volume</p></li>
 </ul>
@@ -189,7 +189,7 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Standard Information:</strong></dt><dd><ul>
+<dt><strong>Standard Information:</strong></dt><dd><ul class="simple">
 <li><p><strong>FullName:</strong> Full-path name</p></li>
 <li><p><strong>File:</strong> Name of the file</p></li>
 <li><p><strong>ParentName:</strong> Name of the parent folder</p></li>
@@ -201,7 +201,7 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Date Information:</strong></dt><dd><ul>
+<dt><strong>Date Information:</strong></dt><dd><ul class="simple">
 <li><p><strong>CreationDate:</strong> File creation date <em>“mm/dd/yyyy hh:mm:ss.000”</em></p></li>
 <li><p><strong>LastModificationDate:</strong> File last write date <em>“mm/dd/yyyy hh:mm:ss.000”</em></p></li>
 <li><p><strong>LastAccessDate:</strong> File last read access date</p></li>
@@ -216,7 +216,7 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </li>
 <li><p><strong>FirstBytes:</strong> First 16 bytes (in hex) of the <code class="docutils literal notranslate"><span class="pre">$DATA</span></code> attribute content.</p></li>
 <li><dl class="simple">
-<dt><strong>Security:</strong></dt><dd><ul>
+<dt><strong>Security:</strong></dt><dd><ul class="simple">
 <li><p><strong>OwnerSID:</strong> SID of the owner for this entry</p></li>
 <li><p><strong>Owner:</strong> Name of the owner for this entry</p></li>
 <li><p><strong>SecDescrID</strong> ID of security descriptor for the file</p></li>
@@ -225,7 +225,7 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>PE Header related information:</strong></dt><dd><ul>
+<dt><strong>PE Header related information:</strong></dt><dd><ul class="simple">
 <li><p><strong>Platform:</strong> PE Header platform</p></li>
 <li><p><strong>TimeStamp:</strong> PE Header timestamp</p></li>
 <li><p><strong>SubSystem:</strong> PE Header SubSystem</p></li>
@@ -234,7 +234,7 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Version Information:</strong></dt><dd><ul>
+<dt><strong>Version Information:</strong></dt><dd><ul class="simple">
 <li><p><strong>FileOS:</strong> VersionInfo OS tag</p></li>
 <li><p><strong>FileType:</strong> VersionInfo type</p></li>
 <li><p><strong>Version:</strong> VersionInfo file version</p></li>
@@ -246,13 +246,13 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>ShortName:</strong></dt><dd><ul>
+<dt><strong>ShortName:</strong></dt><dd><ul class="simple">
 <li><p><strong>Short Name</strong> (8.3) if any</p></li>
 </ul>
 </dd>
 </dl>
 </li>
-<li><dl class="simple">
+<li><dl>
 <dt><strong>Cryptographic/Authenticode Information:</strong></dt><dd><ul>
 <li><p><strong>MD5:</strong> Cryptographic MD5 hash (in hex)</p></li>
 <li><p><strong>SHA1:</strong> Cryptographic SHA1 hash (in hex)</p></li>
@@ -261,7 +261,7 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 <li><p><strong>PeSHA1:</strong> Authenticode (PE) file SHA1 hash</p></li>
 <li><p><strong>PeSHA256:</strong> Authenticode (PE) file SHA256 hash</p></li>
 <li><dl class="simple">
-<dt><strong>AuthenticodeStatus:</strong> Status of the authenticode signature for the file. Possible values are:</dt><dd><ul>
+<dt><strong>AuthenticodeStatus:</strong> Status of the authenticode signature for the file. Possible values are:</dt><dd><ul class="simple">
 <li><p><strong>Unknown:</strong> Status failed to be determined</p></li>
 <li><p><strong>Empty string:</strong> File is not a PE</p></li>
 <li><p><strong>SignedVerified:</strong> File is signed and the signature verified</p></li>
@@ -271,6 +271,8 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </ul>
 </dd>
 </dl>
+<p>Revocation is not checked. The certificate chain used for the signer and CA columns is built from local data only, without download.
+A catalog named by the <code class="docutils literal notranslate"><span class="pre">$CI.CATALOGHINT</span></code> extended attribute of a file is used only when its own signature chains, offline, to a root trusted by the host (since 10.4.0).</p>
 </li>
 <li><p><strong>AuthenticodeSigner:</strong> Signer’s certificate (value of the first occurrence of the attributes szOID_COMMON_NAME, szOID_ORGANIZATIONAL_UNIT_NAME, szOID_ORGANIZATION_NAME, or szOID_RSA_emailAddr)</p></li>
 <li><p><strong>AuthenticodeSignerThumbprint:</strong> Signer’s certificate hash</p></li>
@@ -282,7 +284,7 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Alternate Storage areas:</strong></dt><dd><ul>
+<dt><strong>Alternate Storage areas:</strong></dt><dd><ul class="simple">
 <li><p><strong>ADS:</strong> Alternate Data Stream Information</p></li>
 <li><p><strong>ExtendedAttribute:</strong> Colon separated names of the extended attributes (<code class="docutils literal notranslate"><span class="pre">$EA</span></code> attribute content)</p></li>
 </ul>
@@ -290,7 +292,7 @@ In particular, the <code class="docutils literal notranslate"><span class="pre">
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Reference Numbers</strong></dt><dd><ul>
+<dt><strong>Reference Numbers</strong></dt><dd><ul class="simple">
 <li><p><strong>USN:</strong> Update Sequence Number (last USN added in the journal for this entry)</p></li>
 <li><p><strong>FRN:</strong> File Reference Number (version index of the entry in the MFT)</p></li>
 </ul>

@@ -16,7 +16,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="DFIR ORC Local Configuration File" href="orc_local_config.html" />
-    <link rel="prev" title="WolfLauncher Configuration File" href="wolf_config.html" /><link href='http://fonts.googleapis.com/css?family=Source+Code+Pro|Open+Sans:300italic,400italic,700italic,400,300,700' rel='stylesheet' type='text/css'>
+    <link rel="prev" title="Upload Configuration" href="upload.html" /><link href='http://fonts.googleapis.com/css?family=Source+Code+Pro|Open+Sans:300italic,400italic,700italic,400,300,700' rel='stylesheet' type='text/css'>
 <link href="_static/solarized-dark.css" rel="stylesheet">
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -31,7 +31,7 @@
         
         
         <li class="right" >
-          <a href="wolf_config.html" title="WolfLauncher Configuration File"
+          <a href="upload.html" title="Upload Configuration"
              accesskey="P">previous</a>
            |</li>
           
@@ -83,8 +83,11 @@
 <li class="toctree-l2"><a class="reference internal" href="resources.html">Referencing Resources in Configurations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli_options.html">DFIR ORC Command-line Options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="wolf_config.html">WolfLauncher Configuration File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upload.html">Upload Configuration</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">ToolEmbed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="orc_local_config.html">DFIR ORC Local Configuration File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outline.html">DFIR-ORC Execution Outline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome.html">DFIR-ORC Execution Outcome</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="embedded_tool_suite.html">Embedded Tool Suite</a></li>
@@ -123,6 +126,15 @@ To understand why this is needed and what happens when <code class="docutils lit
 </pre></div>
 </div>
 </div>
+<div class="note admonition">
+<p class="admonition-title">Changes in 10.3 and 10.4</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">input</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">run32</span></code> and <code class="docutils literal notranslate"><span class="pre">run64</span></code> elements and options are deprecated: they are ignored, with a warning. The capsule selects the binary to run by itself.</p></li>
+<li><p>Relative paths in the configuration file are relative to the directory of the configuration file, no longer to the current directory. A relative <code class="docutils literal notranslate"><span class="pre">input</span></code> path found only from the current directory is still accepted, with a deprecation warning.</p></li>
+<li><p>New options <code class="docutils literal notranslate"><span class="pre">/embed</span></code> and <code class="docutils literal notranslate"><span class="pre">/force</span></code> (see below).</p></li>
+<li><p>Since 10.4.0, ToolEmbed checks the upload configuration of the WolfLauncher configuration it embeds, see <a class="reference internal" href="#upload-configuration-checks">Upload Configuration Checks</a>.</p></li>
+</ul>
+</div>
 <p>The layout of the XML configuration file is as follows:</p>
 <div class="line-block">
 <div class="line">&lt;<a class="reference external" href="#toolembed-toolembed-element">toolembed</a> attributes=”…” &gt;</div>
@@ -142,7 +154,7 @@ To understand why this is needed and what happens when <code class="docutils lit
 </div>
 <div class="line">&lt;<a class="reference external" href="#toolembed-toolembed-element">/toolembed</a>&gt;</div>
 </div>
-<p>Here is a typical ToolEmbed configuration file.</p>
+<p>Here is a typical ToolEmbed configuration file (<code class="docutils literal notranslate"><span class="pre">embed.xml</span></code>).</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;toolembed&gt;</span>
 <span class="w">    </span><span class="nt">&lt;output&gt;</span>.\output\DFIR-Orc.exe<span class="nt">&lt;/output&gt;</span>
 
@@ -164,7 +176,6 @@ To understand why this is needed and what happens when <code class="docutils lit
 <span class="w">    </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"ruleset.yara"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\config\ruleset.yara"</span><span class="nt">/&gt;</span>
 
 <span class="w">    </span><span class="nt">&lt;archive</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tools"</span><span class="w"> </span><span class="na">format=</span><span class="s">"7z"</span><span class="w"> </span><span class="na">compression=</span><span class="s">"Ultra"</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"DFIR-Orc_x64.exe"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\tools\DFIR-Orc_x64.exe"</span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">name=</span><span class="s">"autorunsc.exe"</span><span class="w"> </span><span class="na">path=</span><span class="s">".\tools\autorunsc.exe"</span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/archive&gt;</span>
 <span class="nt">&lt;/toolembed&gt;</span>
@@ -174,9 +185,11 @@ To understand why this is needed and what happens when <code class="docutils lit
 <h2>Usage<a class="headerlink" href="#usage" title="Permalink to this heading">¶</a></h2>
 <p>There are two  most classical ways to use ToolEmbed:</p>
 <ul class="simple">
-<li><p>The following command allows to obtain a configured binary, using an XML configuration file specifying all necessary elements.</p></li>
+<li><p>The following commands allow to obtain a configured binary, using an XML configuration file specifying all necessary elements.</p></li>
 </ul>
 <div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>DFIR-Orc.exe ToolEmbed /config=DFIR-Orc_embed.xml
+
+DFIR-ORC.exe ToolEmbed /embed=<span class="p">&lt;</span>ConfigDirectory<span class="p">&gt;</span> /out=DFIR-ORC-ready.exe /force
 </pre></div>
 </div>
 <p>Alternatively, the <code class="docutils literal notranslate"><span class="pre">/embed</span></code> option can be used as a more flexible replacement:</p>
@@ -197,7 +210,7 @@ DFIR-Orc.exe ToolEmbed /embed=c:\path\to\your\config\ /out=DFIR-Orc.exe
 <p>It warns when:</p>
 <ul class="simple">
 <li><p>collected data is uploaded unencrypted: an <code class="docutils literal notranslate"><span class="pre">archive</span></code> no <a class="reference external" href="wolf_config.html#recipient-element">recipient</a> covers, or a <code class="docutils literal notranslate"><span class="pre">log</span></code>, <code class="docutils literal notranslate"><span class="pre">console</span></code>, <code class="docutils literal notranslate"><span class="pre">outline</span></code> or <code class="docutils literal notranslate"><span class="pre">outcome</span></code> without encryption;</p></li>
-<li><p>the <a class="reference external" href="orc_local_config.html#upload-element">upload</a> entries do not have the same <code class="docutils literal notranslate"><span class="pre">include</span></code>/<code class="docutils literal notranslate"><span class="pre">exclude</span></code>;</p></li>
+<li><p>the <a class="reference external" href="upload.html#upload-element">upload</a> entries do not have the same <code class="docutils literal notranslate"><span class="pre">include</span></code>/<code class="docutils literal notranslate"><span class="pre">exclude</span></code>;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">retry</span></code> is used with <code class="docutils literal notranslate"><span class="pre">mode=&quot;async&quot;</span></code>, where it has no effect.</p></li>
 </ul>
 <section id="toolembed-element">
@@ -333,6 +346,11 @@ Notation <code class="docutils literal notranslate"><span class="pre">7z:#Tools<
 </dd>
 </dl>
 </li>
+<li><dl class="simple">
+<dt><strong>url</strong> <em>(optional=yes, default=N/A)</em></dt><dd><p>Written by the configuration editor dfir-orc-forge (where the tool is downloaded from). ToolEmbed ignores it.</p>
+</dd>
+</dl>
+</li>
 </ul>
 </section>
 <section id="id16">
@@ -439,6 +457,11 @@ This should not be necessary in a user-created configuration.</p>
 </dd>
 </dl>
 </li>
+<li><dl class="simple">
+<dt><strong>url</strong> <em>(optional=yes, default=N/A)</em></dt><dd><p>Written by the configuration editor dfir-orc-forge (where the tool is downloaded from). ToolEmbed ignores it.</p>
+</dd>
+</dl>
+</li>
 </ul>
 </section>
 <section id="id25">
@@ -454,7 +477,7 @@ This should not be necessary in a user-created configuration.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">DFIR-Orc_x64.exe</span></code> copied from <code class="docutils literal notranslate"><span class="pre">.\tools\DFIR-Orc_x64.exe</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">autorunsc.exe</span></code> copied from <code class="docutils literal notranslate"><span class="pre">.\tools\autorunsc.exe</span></code></p></li>
 </ul>
-<p>These paths are relative to the directory where <code class="docutils literal notranslate"><span class="pre">DFIR-Orc.exe</span> <span class="pre">toolembed</span></code> is launched.</p>
+<p>These paths are relative to the directory of the configuration file (before 10.3.0, they were relative to the directory where ToolEmbed was launched).</p>
 <p><a class="reference external" href="#anchor-root-toolembed">Back to Root</a></p>
 <section id="dump-path-option">
 <h4><code class="docutils literal notranslate"><span class="pre">/dump[=&lt;Path&gt;]</span></code> Option<a class="headerlink" href="#dump-path-option" title="Permalink to this heading">¶</a></h4>
@@ -492,6 +515,20 @@ This option can be executed from any directory.</p>
 </pre></div>
 </div>
 </section>
+<section id="upload-configuration-checks">
+<span id="toolembed-upload-checks"></span><h4>Upload Configuration Checks<a class="headerlink" href="#upload-configuration-checks" title="Permalink to this heading">¶</a></h4>
+<p>Since 10.4.0, when ToolEmbed embeds a WolfLauncher configuration (the <code class="docutils literal notranslate"><span class="pre">WOLFLAUNCHER_CONFIG</span></code> resource, whatever the file name), it reads its <code class="docutils literal notranslate"><span class="pre">upload</span></code> and <code class="docutils literal notranslate"><span class="pre">uploads</span></code> elements:</p>
+<ul class="simple">
+<li><p>a WolfLauncher configuration that cannot be read is refused,</p></li>
+<li><p>an upload configuration that cannot work, or that is insecure without the attribute that allows it, is refused and no binary is produced,</p></li>
+<li><p>other risky configurations produce a warning, for instance each upload to a Windows share (where a fake or intercepted server can obtain an NTLM response, or an anonymous connection is made), or outline, outcome, log and console files left in clear text.</p></li>
+</ul>
+<p>The same rules are applied again when the upload starts.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>In 10.4.1, these checks are run when embedding with <code class="docutils literal notranslate"><span class="pre">/config</span></code>, not with <code class="docutils literal notranslate"><span class="pre">/embed</span></code> or <code class="docutils literal notranslate"><span class="pre">/fromdump</span></code>. A configuration embedded with <code class="docutils literal notranslate"><span class="pre">/embed</span></code> is still checked when the upload starts.</p>
+</div>
+</section>
 </section>
 </section>
 </section>
@@ -515,7 +552,7 @@ This option can be executed from any directory.</p>
         
         
         <li class="right" >
-          <a href="wolf_config.html" title="WolfLauncher Configuration File"
+          <a href="upload.html" title="Upload Configuration"
              >previous</a>
            |</li>
           

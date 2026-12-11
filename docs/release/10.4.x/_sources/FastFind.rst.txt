@@ -87,6 +87,10 @@ Here is a sample XML output from the tool:
 
 The output XML file is separated in three sections: ``filesystem``, ``registry`` and ``object``.
 
+The computer name written in the outputs is the DFIR-ORC computer name: the one given by ``/Computer`` or configured, else the host name. Since 10.4.1, the file system CSV table uses it too (it wrote the host name before).
+
+FastFind also writes ``statistics.json``. Since 10.4.1, it is written next to the first output given (XML, then file system, registry and object tables), and not at all when no output is given (it was written to the current directory before).
+
 File System Match
 -----------------
 

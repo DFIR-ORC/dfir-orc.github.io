@@ -115,7 +115,7 @@
 <p>In a second step, architecture specific binaries are embedded into <code class="docutils literal notranslate"><span class="pre">OrcCapsule.exe</span></code> which is then renamed as <code class="docutils literal notranslate"><span class="pre">DFIR-ORC.exe</span></code>. At runrime, <code class="docutils literal notranslate"><span class="pre">DFIR-ORC.exe</span></code> detect the host environment and automatically execute the appropriate version.</p>
 <p>The binary <code class="docutils literal notranslate"><span class="pre">DFIR-ORC.exe</span></code> is still an <strong>unconfigured binary</strong>. It contains the <a class="reference internal" href="embedded_tool_suite.html"><span class="doc">embedded specific tools</span></a> developed as part of this project.
 However, as explained in <a class="reference internal" href="design_principles.html"><span class="doc">Design Principles</span></a>, the framework is meant to build a single binary, embedding <strong>external</strong> tools and the whole
-list of data to collect. The process of creating such a binary is called <strong>configuring DFIR ORC</strong>. It results in a <strong>configured binary</strong>, typically called <code class="docutils literal notranslate"><span class="pre">DFIR-Orc.exe</span></code>.</p>
+list of data to collect. The process of creating such a binary is called <strong>configuring DFIR-ORC</strong>. It results in a <strong>configured binary</strong>.</p>
 <p>The configuration process takes as inputs:</p>
 <ul class="simple">
 <li><p>optionally, a set of external tools (from your own toolset, from Sysinternals, etc.),</p></li>
@@ -129,6 +129,71 @@ list of data to collect. The process of creating such a binary is called <strong
 </div>
 <p>Once the configured binary is created, it is ready for testing and, then, deployment.</p>
 <p>To try it on a relevant set of configurations, please refer to the GitHub repository dedicated to configurations: <a class="reference external" href="https://github.com/dfir-orc/dfir-orc-config/">https://github.com/dfir-orc/dfir-orc-config/</a>.</p>
+<section id="the-capsule">
+<span id="architecture-capsule"></span><h3>The Capsule<a class="headerlink" href="#the-capsule" title="Permalink to this heading">¶</a></h3>
+<p>OrcCapsule is a small loader with minimal runtime dependencies. It holds the per-platform DFIR-ORC binaries as resources and, when run, starts the most capable one for the host:</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Host</p></th>
+<th class="head"><p>Binary started</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Windows 7 / Server 2008 R2 and later, 64-bit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x64</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows 7 / Server 2008 R2 and later, 32-bit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x86</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Windows 7 / Server 2008 R2 and later, ARM64</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">arm64</span></code> (experimental)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows XP, Server 2003, Vista, Server 2008, 64-bit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x64-xp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Windows XP, Server 2003, Vista, Server 2008, 32-bit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x86-xp</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>When the capsule does not hold the binary for the host, it falls back on the next one of the list <code class="docutils literal notranslate"><span class="pre">arm64</span></code>, <code class="docutils literal notranslate"><span class="pre">x64</span></code>, <code class="docutils literal notranslate"><span class="pre">x64-xp</span></code>, <code class="docutils literal notranslate"><span class="pre">x86</span></code>, <code class="docutils literal notranslate"><span class="pre">x86-xp</span></code>.
+The default build packages <code class="docutils literal notranslate"><span class="pre">x64-xp</span></code> and <code class="docutils literal notranslate"><span class="pre">x86-xp</span></code> only.</p>
+<p>The selected binary is extracted to a working directory whose access is restricted to the current user, Administrators and SYSTEM, and is deleted when it exits.
+When the capsule embeds a WolfLauncher configuration and the command line does not name a tool, the binary runs <code class="docutils literal notranslate"><span class="pre">WolfLauncher</span></code>.
+The capsule options are described in <a class="reference internal" href="cli_options.html"><span class="doc">DFIR ORC Command-line Options</span></a>.</p>
+<p>The capsule also manages its own content with <code class="docutils literal notranslate"><span class="pre">DFIR-ORC.exe</span> <span class="pre">capsule</span> <span class="pre">&lt;command&gt;</span></code>:</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add</span> <span class="pre">&lt;path&gt;[:&lt;arch&gt;]</span> <span class="pre">...</span> <span class="pre">[--output</span> <span class="pre">&lt;path&gt;]</span> <span class="pre">[--force]</span></code></p></td>
+<td><p>Add binaries, one per platform slot (<code class="docutils literal notranslate"><span class="pre">x64</span></code>, <code class="docutils literal notranslate"><span class="pre">x86</span></code>, <code class="docutils literal notranslate"><span class="pre">x64-xp</span></code>, <code class="docutils literal notranslate"><span class="pre">x86-xp</span></code>, <code class="docutils literal notranslate"><span class="pre">arm64</span></code>; detected when omitted)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get</span> <span class="pre">&lt;arch&gt;</span> <span class="pre">--output</span> <span class="pre">&lt;path&gt;</span></code></p></td>
+<td><p>Extract the binary of a platform</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">info</span></code></p></td>
+<td><p>List the platforms present</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remove</span> <span class="pre">&lt;arch&gt;</span> <span class="pre">[--output</span> <span class="pre">&lt;path&gt;]</span></code></p></td>
+<td><p>Remove the binary of a platform</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">execute</span> <span class="pre">[&lt;arch&gt;]</span></code></p></td>
+<td><p>Extract and run the binary of a platform</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resource</span> <span class="pre">list|get|set</span> <span class="pre">...</span></code></p></td>
+<td><p>Manage other Win32 resources</p></td>
+</tr>
+</tbody>
+</table>
+<p>For instance, the build script packages the binaries with:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>OrcCapsule.exe capsule add DFIR-ORC_x64.exe:x64 DFIR-ORC_x86.exe:x86 --output DFIR-ORC.exe --force
+</pre></div>
+</div>
+</section>
 </section>
 <section id="tools-invoked-directly-from-command-line">
 <span id="architecture-tools-cli"></span><h2>Tools Invoked Directly From Command-line<a class="headerlink" href="#tools-invoked-directly-from-command-line" title="Permalink to this heading">¶</a></h2>

@@ -194,6 +194,8 @@ It can also output up to two CSV files: one for the file system matches and one 
 </pre></div>
 </div>
 <p>The output XML file is separated in three sections: <code class="docutils literal notranslate"><span class="pre">filesystem</span></code>, <code class="docutils literal notranslate"><span class="pre">registry</span></code> and <code class="docutils literal notranslate"><span class="pre">object</span></code>.</p>
+<p>The computer name written in the outputs is the DFIR-ORC computer name: the one given by <code class="docutils literal notranslate"><span class="pre">/Computer</span></code> or configured, else the host name. Since 10.4.1, the file system CSV table uses it too (it wrote the host name before).</p>
+<p>FastFind also writes <code class="docutils literal notranslate"><span class="pre">statistics.json</span></code>. Since 10.4.1, it is written next to the first output given (XML, then file system, registry and object tables), and not at all when no output is given (it was written to the current directory before).</p>
 <section id="file-system-match">
 <h3>File System Match<a class="headerlink" href="#file-system-match" title="Permalink to this heading">¶</a></h3>
 <p>In the XML file, each file system match is enclosed inside a <code class="docutils literal notranslate"><span class="pre">filefind_match</span></code> element. This element has an attribute <code class="docutils literal notranslate"><span class="pre">description</span></code> that reports the rule which matched.</p>

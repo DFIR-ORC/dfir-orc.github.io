@@ -15,7 +15,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="ToolEmbed" href="ToolEmbed.html" />
+    <link rel="next" title="Upload Configuration" href="upload.html" />
     <link rel="prev" title="DFIR ORC Command-line Options" href="cli_options.html" /><link href='http://fonts.googleapis.com/css?family=Source+Code+Pro|Open+Sans:300italic,400italic,700italic,400,300,700' rel='stylesheet' type='text/css'>
 <link href="_static/solarized-dark.css" rel="stylesheet">
   </head><body>
@@ -25,7 +25,7 @@
         
         
         <li class="right" >
-          <a href="ToolEmbed.html" title="ToolEmbed"
+          <a href="upload.html" title="Upload Configuration"
              accesskey="N">next</a>
           
         
@@ -83,8 +83,11 @@
 <li class="toctree-l2"><a class="reference internal" href="resources.html">Referencing Resources in Configurations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli_options.html">DFIR ORC Command-line Options</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">WolfLauncher Configuration File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upload.html">Upload Configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ToolEmbed.html">ToolEmbed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="orc_local_config.html">DFIR ORC Local Configuration File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outline.html">DFIR-ORC Execution Outline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome.html">DFIR-ORC Execution Outcome</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="embedded_tool_suite.html">Embedded Tool Suite</a></li>
@@ -123,6 +126,7 @@ Its point is to be exhaustive from the point of view of existing usable elements
 <div class="line">&lt;<a class="reference external" href="#outcome-element">outcome</a> attributes=”…” &gt; &gt; <em>value</em> &lt;/outcome&gt;</div>
 <div class="line">&lt;<a class="reference external" href="#recipient-element">recipient</a> attributes=”…”&gt; <em>value</em> &lt;/recipient&gt;</div>
 <div class="line">&lt;<a class="reference external" href="#upload-element">upload</a> <em>attributes=”…”</em> /&gt;</div>
+<div class="line">&lt;<a class="reference external" href="#upload-element">uploads</a> <em>attributes=”…”</em> &gt; … &lt;/uploads&gt;</div>
 <div class="line">&lt;<a class="reference external" href="#the-archive-element">archive</a> attributes=”…”&gt;</div>
 <div class="line-block">
 <div class="line">&lt;<a class="reference external" href="#restrictions-element">restrictions</a> attributes=”…” /&gt;</div>
@@ -166,6 +170,16 @@ Its point is to be exhaustive from the point of view of existing usable elements
 </dd>
 </dl>
 </li>
+<li><dl class="simple">
+<dt><strong>MultipleInstance</strong> <em>(optional=yes, default=false)</em></dt><dd><p>By default, DFIR-ORC refuses to start while another instance is running on the host (a critical error is logged). <code class="docutils literal notranslate"><span class="pre">true</span></code> allows it. An offline collection (<code class="docutils literal notranslate"><span class="pre">/offline</span></code>) is always allowed to run beside another instance. Added in 10.3.0. See also the <code class="docutils literal notranslate"><span class="pre">/MultipleInstance</span></code> <a class="reference internal" href="cli_options.html"><span class="doc">command-line option</span></a>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>InstanceId</strong> <em>(optional=yes, default=dfir-orc-instance)</em></dt><dd><p>Name of the system object used to detect another running instance. Instances with different identifiers do not see each other.</p>
+</dd>
+</dl>
+</li>
 </ul>
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
 </section>
@@ -173,7 +187,7 @@ Its point is to be exhaustive from the point of view of existing usable elements
 <section id="log-element">
 <span id="wolf-config-log-element"></span><h2><code class="docutils literal notranslate"><span class="pre">log</span></code> Element<a class="headerlink" href="#log-element" title="Permalink to this heading">¶</a></h2>
 <p><em>optional=yes, default=N/A</em>, <a class="reference external" href="#wolf-element">parent element: wolf</a></p>
-<p>The log element can be used to create an optional log file of DFIR ORC execution. This file will be uploaded if an &lt;upload/&gt; element is specified in a <a class="reference internal" href="orc_local_config.html"><span class="doc">DFIR ORC local configuration file</span></a>.</p>
+<p>The log element can be used to create an optional log file of DFIR-ORC execution. This file is uploaded when an upload is configured, and encrypted when a <code class="docutils literal notranslate"><span class="pre">recipient</span></code> is configured, unless the element carries <code class="docutils literal notranslate"><span class="pre">upload=&quot;no&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">encrypt=&quot;no&quot;</span></code> (see <a class="reference internal" href="#wolf-config-run-artifacts"><span class="std std-ref">Encryption and Upload of the Log, Console, Outline and Outcome Files</span></a>).</p>
 <p>The log message are passing through “sinks” like ‘console’ or ‘file’. To configure log output a sink must be specified.</p>
 <section id="id4">
 <h3>Attributes<a class="headerlink" href="#id4" title="Permalink to this heading">¶</a></h3>
@@ -288,7 +302,7 @@ Its point is to be exhaustive from the point of view of existing usable elements
 <h2><code class="docutils literal notranslate"><span class="pre">outline</span></code> Element<a class="headerlink" href="#outline-element" title="Permalink to this heading">¶</a></h2>
 <p><em>optional=yes, default=no outline file</em>, <a class="reference external" href="#wolf-element">parent element: wolf</a></p>
 <p>The <a class="reference internal" href="outline.html"><span class="doc">outline</span></a> element can be used to create an optional json file of DFIR ORC execution’s context.
-This file will also be uploaded if an &lt;upload/&gt; element is specified in a <a class="reference internal" href="orc_local_config.html"><span class="doc">DFIR ORC local configuration file</span></a>.</p>
+This file is uploaded when an upload is configured, and encrypted when a <code class="docutils literal notranslate"><span class="pre">recipient</span></code> is configured (see <a class="reference internal" href="#wolf-config-run-artifacts"><span class="std std-ref">Encryption and Upload of the Log, Console, Outline and Outcome Files</span></a>).</p>
 <section id="id20">
 <h3>Attributes<a class="headerlink" href="#id20" title="Permalink to this heading">¶</a></h3>
 <ul>
@@ -353,7 +367,7 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 <h2><code class="docutils literal notranslate"><span class="pre">outcome</span></code> Element<a class="headerlink" href="#outcome-element" title="Permalink to this heading">¶</a></h2>
 <p><em>optional=yes, default=no outcome file</em>, <a class="reference external" href="#wolf-element">parent element: wolf</a></p>
 <p>The <a class="reference internal" href="outcome.html"><span class="doc">outcome</span></a> element can be used to create an optional json file of DFIR ORC execution’s summary.
-This file will also be uploaded if an &lt;upload/&gt; element is specified in a <a class="reference internal" href="orc_local_config.html"><span class="doc">DFIR ORC local configuration file</span></a>.</p>
+This file is uploaded when an upload is configured, and encrypted when a <code class="docutils literal notranslate"><span class="pre">recipient</span></code> is configured (see <a class="reference internal" href="#wolf-config-run-artifacts"><span class="std std-ref">Encryption and Upload of the Log, Console, Outline and Outcome Files</span></a>).</p>
 <section id="id27">
 <h3>Attributes<a class="headerlink" href="#id27" title="Permalink to this heading">¶</a></h3>
 <ul>
@@ -414,12 +428,42 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 <p><a class="reference external" href="#anchor-root">Back to Root</a></p>
 </section>
 </section>
+<section id="encryption-and-upload-of-the-log-console-outline-and-outcome-files">
+<span id="wolf-config-run-artifacts"></span><h2>Encryption and Upload of the Log, Console, Outline and Outcome Files<a class="headerlink" href="#encryption-and-upload-of-the-log-console-outline-and-outcome-files" title="Permalink to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">log</span></code>, <code class="docutils literal notranslate"><span class="pre">console</span></code>, <code class="docutils literal notranslate"><span class="pre">outline</span></code> and <code class="docutils literal notranslate"><span class="pre">outcome</span></code> elements accept two attributes, both <code class="docutils literal notranslate"><span class="pre">yes</span></code> by default. Only <code class="docutils literal notranslate"><span class="pre">no</span></code> (or <code class="docutils literal notranslate"><span class="pre">false</span></code>, or <code class="docutils literal notranslate"><span class="pre">0</span></code>) changes them.</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>encrypt</strong> <em>(optional=yes, default=yes)</em></dt><dd><p>Since 10.4.0, when at least one <code class="docutils literal notranslate"><span class="pre">recipient</span></code> is configured, these files are encrypted like a command archive: the file is put in a 7z archive inside a CMS message, and its name gains <code class="docutils literal notranslate"><span class="pre">.7z.p7b</span></code> (for instance <code class="docutils literal notranslate"><span class="pre">Outcome.json.7z.p7b</span></code>). They are encrypted for every configured recipient, whatever its <code class="docutils literal notranslate"><span class="pre">archive</span></code> attribute. <code class="docutils literal notranslate"><span class="pre">encrypt=&quot;no&quot;</span></code> keeps the file in clear text.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>upload</strong> <em>(optional=yes, default=yes)</em></dt><dd><p><code class="docutils literal notranslate"><span class="pre">upload=&quot;no&quot;</span></code> keeps the file out of the upload. Added in 10.4.0.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When a recipient is configured, a tool reading the outcome or the outline after a collection must first decrypt it (for instance with orc-decrypt).</p>
+</div>
+<p>The log file and the console output file are encrypted once they are closed, so they stay readable on the host while the collection runs.</p>
+<p>A <a class="reference internal" href="orc_local_config.html"><span class="doc">local configuration file</span></a> can turn <code class="docutils literal notranslate"><span class="pre">encrypt</span></code> and <code class="docutils literal notranslate"><span class="pre">upload</span></code> off for these files, never on. A warning is logged when it leaves a file in clear text.</p>
+<section id="id33">
+<h3>Example<a class="headerlink" href="#id33" title="Permalink to this heading">¶</a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;outcome</span><span class="w"> </span><span class="na">encrypt=</span><span class="s">"no"</span><span class="w"> </span><span class="na">upload=</span><span class="s">"no"</span><span class="nt">&gt;</span>DFIR-ORC_{SystemType}_{ComputerName}_Outcome.json<span class="nt">&lt;/outcome&gt;</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="#anchor-root">Back to Root</a></p>
+</section>
+</section>
 <section id="recipient-element">
 <span id="wolf-config-recipient-element"></span><h2><code class="docutils literal notranslate"><span class="pre">recipient</span></code> Element<a class="headerlink" href="#recipient-element" title="Permalink to this heading">¶</a></h2>
 <p><em>optional=yes, default=N/A,</em> <a class="reference external" href="#wolf-element">parent element: wolf</a></p>
 <p>The recipient element is used to create the list of recipients able to open the CMS enveloped archives. It basically consists of a list of encoded certificates.</p>
-<section id="id34">
-<h3>Attributes<a class="headerlink" href="#id34" title="Permalink to this heading">¶</a></h3>
+<p>Since 10.4.0, any recipient also encrypts the log, console, outline and outcome files (see <a class="reference internal" href="#wolf-config-run-artifacts"><span class="std std-ref">Encryption and Upload of the Log, Console, Outline and Outcome Files</span></a>).</p>
+<section id="id36">
+<h3>Attributes<a class="headerlink" href="#id36" title="Permalink to this heading">¶</a></h3>
 <ul>
 <li><dl class="simple">
 <dt><strong>name</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>Name of the recipient</p>
@@ -434,8 +478,8 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 </li>
 </ul>
 </section>
-<section id="id35">
-<h3>Example<a class="headerlink" href="#id35" title="Permalink to this heading">¶</a></h3>
+<section id="id37">
+<h3>Example<a class="headerlink" href="#id37" title="Permalink to this heading">¶</a></h3>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">name=</span><span class="s">'certfr'</span><span class="w"> </span><span class="na">archive=</span><span class="s">'*'</span><span class="w"> </span><span class="nt">&gt;</span>
 <span class="w">  </span>-----BEGIN<span class="w"> </span>CERTIFICATE-----
 <span class="w">    </span>...<span class="w"> </span>value<span class="w"> </span>...
@@ -487,87 +531,17 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 <section id="upload-element">
 <span id="wolf-config-upload-element"></span><h2><code class="docutils literal notranslate"><span class="pre">upload</span></code> Element<a class="headerlink" href="#upload-element" title="Permalink to this heading">¶</a></h2>
 <p><em>optional=yes, default=N/A,</em> <a class="reference external" href="#wolf-element">parent element: wolf</a></p>
-<p>The upload element is used to configure an optional upload operation when an archive is created.</p>
-<section id="id38">
-<h3>Attributes<a class="headerlink" href="#id38" title="Permalink to this heading">¶</a></h3>
-<ul>
-<li><dl class="simple">
-<dt><strong>job</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Describes the upload operation.</p>
-</dd>
-</dl>
-</li>
-<li><dl>
-<dt><strong>method</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>Describes the method to upload the files: “filecopy” (uses SMB), “BITS”, or “rest” (HTTP/HTTPS).</p>
-<p>The “rest” method takes its own attributes - the <code class="docutils literal notranslate"><span class="pre">rest</span></code> dialog, authentication including <a class="reference external" href="orc_local_config.html#aws-sigv4">AWS SigV4</a>, TLS and pinning, proxy - which are documented once, with the <a class="reference internal" href="orc_local_config.html"><span class="doc">local configuration file</span></a>. It is <strong>new and has only been lightly tested</strong>: see the warning there before deploying it.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>server</strong> <em>(optional=no, default=N/A)</em></dt><dd><p>Specifies the server name (e.g. <cite>file://servername</cite> or <cite>http://servername</cite>, or <cite>https://servername</cite>) when using BITS or SMB. For “rest” the value names a bare host, optionally with a port; a path is refused.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>path</strong> <em>(optional=no, default= / or \ depending on the method)</em></dt><dd><p>Specifies the file share or folder for the upload</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>user</strong> <em>(optional=yes, default=the current user (executing DFIR ORC))</em></dt><dd><p>Specifies the user name to be used to connect to the remote server.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>password</strong> <em>(optional=yes, default=N/A)</em></dt><dd><p>Specifies the password to use (for the user defined above)</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>authscheme</strong> <em>(optional=yes, default=Negotiate (if a user name is specified, anonymous otherwise))</em></dt><dd><p>Specifies the authentication scheme for the connection. Possible scheme values are:</p>
+<p>The upload element is used to configure an optional upload of the archives and of the log, console, outline and outcome files.
+It is fully described in <a class="reference internal" href="upload.html"><span class="doc">Upload Configuration</span></a>. In short:</p>
 <ul class="simple">
-<li><p>Anonymous</p></li>
-<li><p>Basic</p></li>
-<li><p>NTLM</p></li>
-<li><p>Kerberos</p></li>
-<li><p>Negotiate</p></li>
-<li><p>AWSv4 (<code class="docutils literal notranslate"><span class="pre">method=&quot;rest&quot;</span></code> only, for an S3 endpoint; see <a class="reference external" href="orc_local_config.html#aws-sigv4">AWS SigV4</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">method</span></code> is <code class="docutils literal notranslate"><span class="pre">filecopy</span></code> (Windows share), <code class="docutils literal notranslate"><span class="pre">bits</span></code> (BITS, to a share or to an HTTP(S) server) or <code class="docutils literal notranslate"><span class="pre">rest</span></code> (HTTP(S) requests described by <code class="docutils literal notranslate"><span class="pre">rest</span></code> elements, added in 10.4.0).</p></li>
+<li><p>Since 10.4.0, the element can be repeated: the first entry is the primary destination and each later one a fallback. An <code class="docutils literal notranslate"><span class="pre">uploads</span></code> element sends the collection to several destinations.</p></li>
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">user</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span></code>, an upload to a share or a BITS upload over HTTP(S) is anonymous (see <a class="reference internal" href="upload.html#upload-identity"><span class="std std-ref">Upload security</span></a>).</p></li>
 </ul>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>operation</strong> <em>(optional=yes, default=copy)</em></dt><dd><p>“copy” or “move” the archives to the upload server.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>retry</strong>, <strong>retry_delay</strong> <em>(optional=yes, default=0 and 30)</em></dt><dd><p>Extra attempts at this entry before trying the next one, and seconds between attempts. See the <a class="reference external" href="orc_local_config.html#upload-element">local configuration upload element</a>.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>mode</strong> <em>(optional=yes, default=sync)</em></dt><dd><p>“sync” or “async”: upload can be synchronous or asynchronous (asynchronous allows DFIR ORC to exit prior to BITS jobs completes). “async” is <strong>not</strong> supported for “filecopy” method.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>include</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Specifies a comma (or semicolon) separated list of patterns, matching the file name of archives, that determine whether an output archive from <code class="docutils literal notranslate"><span class="pre">DFIR-Orc.exe</span></code> will be uploaded to the specified location. When missing, all archives are uploaded (if not explicitly excluded, see below). When specified, only archives whose name matches one of the patterns will be uploaded.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt><strong>exclude</strong> <em>(optional=yes, default=none)</em></dt><dd><p>Specifies a comma (or semicolon) separated list of patterns, matching the file name of archives, that determine whether an output archive should not be uploaded. When excluded, an output archive is left intact in the output directory (i.e. regardless of the <code class="docutils literal notranslate"><span class="pre">operation</span></code> attribute). The <code class="docutils literal notranslate"><span class="pre">exclude</span></code> attribute takes precedence over the <code class="docutils literal notranslate"><span class="pre">include</span></code> attribute, meaning an archive whose name matches both <code class="docutils literal notranslate"><span class="pre">include</span></code> and <code class="docutils literal notranslate"><span class="pre">exclude</span></code> patterns will be excluded.</p>
-</dd>
-</dl>
-</li>
-</ul>
-<p>Both filters select <strong>collected data</strong>, that is the archives. The files the collection produces about itself - the log, the console output, the outline and the outcome - are uploaded whatever the filters say, unless their own element sets <code class="docutils literal notranslate"><span class="pre">upload=&quot;no&quot;</span></code>.</p>
-<p>Several <code class="docutils literal notranslate"><span class="pre">upload</span></code> elements may be declared. They are tried in order until one succeeds, and each is used with its own <code class="docutils literal notranslate"><span class="pre">operation</span></code> and its own <code class="docutils literal notranslate"><span class="pre">include</span></code>/<code class="docutils literal notranslate"><span class="pre">exclude</span></code>. Entries of a <a class="reference internal" href="orc_local_config.html"><span class="doc">local configuration</span></a> are added after these.</p>
-</section>
 <section id="id40">
 <h3>Example<a class="headerlink" href="#id40" title="Permalink to this heading">¶</a></h3>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;upload</span><span class="w"> </span><span class="na">job=</span><span class="s">"DFIR-ORC"</span><span class="w"> </span><span class="na">method=</span><span class="s">"BITS"</span>
-<span class="w">  </span><span class="na">server=</span><span class="s">"http://MyBits.MyOrg.com"</span>
+<span class="w">  </span><span class="na">server=</span><span class="s">"https://MyBits.MyOrg.com"</span>
 <span class="w">  </span><span class="na">path=</span><span class="s">"upload"</span>
 <span class="w">  </span><span class="na">user=</span><span class="s">"MyORG\BITSUploadClient"</span><span class="w"> </span><span class="na">password=</span><span class="s">"P@ssw0rd!"</span>
 <span class="w">  </span><span class="na">operation=</span><span class="s">"move"</span>
@@ -608,6 +582,7 @@ This file will also be uploaded if an &lt;upload/&gt; element is specified in a 
 </tr>
 </tbody>
 </table>
+<p>The computer names can be set by the <code class="docutils literal notranslate"><span class="pre">/Computer</span></code> and <code class="docutils literal notranslate"><span class="pre">/FullComputer</span></code> options, or inherited from the <code class="docutils literal notranslate"><span class="pre">DFIR-OrcComputer</span></code> and <code class="docutils literal notranslate"><span class="pre">DFIR-OrcFullComputer</span></code> environment variables. Since 10.4.1, a character invalid in a file name (a path separator, for instance) is replaced by <code class="docutils literal notranslate"><span class="pre">_</span></code>, and a name made of dots only is replaced by the real computer name, so that an archive cannot be placed outside its directory.</p>
 </dd>
 </dl>
 </li>
@@ -856,6 +831,7 @@ Attributes named run, run32 and run64 can use the <a class="reference internal" 
 <p><em>optional=yes, default=N/A,</em> <a class="reference external" href="#command-element">parent element: command</a></p>
 <p>Configures the files on which the execution depends (typically a configuration file or input file).
 Command-line arguments can be passed to a tool using the argument attribute.</p>
+<p>Since 10.2.8, a file given as <code class="docutils literal notranslate"><span class="pre">source</span></code> does not need to exist when the configuration is read (the command was discarded before).</p>
 <section id="id58">
 <h3>Attributes<a class="headerlink" href="#id58" title="Permalink to this heading">¶</a></h3>
 <ul class="simple">
@@ -966,7 +942,7 @@ Command-line arguments to further specify the output can be passed to a tool usi
         
         
         <li class="right" >
-          <a href="ToolEmbed.html" title="ToolEmbed"
+          <a href="upload.html" title="Upload Configuration"
              >next</a>
           
         

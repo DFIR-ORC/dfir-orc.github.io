@@ -76,7 +76,11 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tuto.html">Tutorial</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Requirements</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#binaries-and-platforms">Binaries and Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#job-objects">Job Objects</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="intro_to_data_collection.html">Design and Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="embedded_tool_suite.html">Embedded Tool Suite</a></li>
@@ -125,6 +129,39 @@ This enables to collect critical artefacts, such as hives, event logs and pagefi
 <li><p>Microsoft Windows Server 2016 (64 bits)</p></li>
 <li><p>Microsoft Windows Server 2019 (64 bits)</p></li>
 </ul>
+<section id="binaries-and-platforms">
+<h2>Binaries and Platforms<a class="headerlink" href="#binaries-and-platforms" title="Permalink to this heading">¶</a></h2>
+<p>DFIR-ORC is built for the following platforms:</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Windows versions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x64</span></code></p></td>
+<td><p>Windows 7 / Server 2008 R2 and later, 64-bit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x86</span></code></p></td>
+<td><p>Windows 7 and later, 32-bit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x64-xp</span></code></p></td>
+<td><p>Windows XP x64 / Server 2003 and later, 64-bit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x86-xp</span></code></p></td>
+<td><p>Windows XP SP2 and later, 32-bit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arm64</span></code></p></td>
+<td><p>Windows on ARM64 (experimental)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Since 10.3.0, these binaries are packaged in a single <code class="docutils literal notranslate"><span class="pre">DFIR-ORC.exe</span></code> by OrcCapsule. At run time, the capsule starts the most capable binary it holds for the host: the <code class="docutils literal notranslate"><span class="pre">-xp</span></code> builds on Windows XP, Server 2003, Vista and Server 2008, the native architecture on later versions (see <a class="reference internal" href="architecture.html#architecture-capsule"><span class="std std-ref">The Capsule</span></a>).
+The default build packages <code class="docutils literal notranslate"><span class="pre">x64-xp</span></code> and <code class="docutils literal notranslate"><span class="pre">x86-xp</span></code>, which run on every version listed above. The <code class="docutils literal notranslate"><span class="pre">x64</span></code>, <code class="docutils literal notranslate"><span class="pre">x86</span></code> and <code class="docutils literal notranslate"><span class="pre">arm64</span></code> builds are optional.</p>
+<p>The capsule prepares the future freeze of DFIR-ORC for Windows XP / Server 2003 to Windows 7 / Server 2008 R1.</p>
+</section>
+<section id="job-objects">
+<h2>Job Objects<a class="headerlink" href="#job-objects" title="Permalink to this heading">¶</a></h2>
 <p>DFIR ORC creates processes for data collection and assigns them to run within a Windows Job Object.
 This job object allows to control and monitor resources used by the tools (memory, IO, UI, …).
 DFIR ORC needs to create this job object <em>and</em> be able to assign processes to it.</p>
@@ -138,6 +175,7 @@ The ability to nest jobs was added in Windows 8 and Windows Server 2012.
 If <code class="docutils literal notranslate"><span class="pre">DFIR-Orc.exe</span></code> is running inside a job object that does not have the permission “break way from job”, and nested jobs are not available, then DFIR ORC will attempt to temporarily modify the job to allow its children to break away. If that attempt fails, DFIR ORC will be unable to launch processes and will fail. At this time, there is no known configuration where DFIR ORC fails for this reason but this corner case could still occur. In such a case, an appropriate error message is displayed.</p>
 </div>
 <p>More information on <a class="reference external" href="https://docs.microsoft.com/en-us/windows/win32/procthread/job-objects">job objects on MSDN</a>.</p>
+</section>
 </section>
 
 

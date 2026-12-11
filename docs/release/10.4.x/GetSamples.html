@@ -145,6 +145,13 @@
 </li>
 <li><p>Generate a <a class="reference internal" href="GetThis.html"><span class="doc">GetThis</span></a> configuration file and run the tool.</p></li>
 </ol>
+<div class="warning admonition">
+<p class="admonition-title">Samples on a remote path (10.4.1)</p>
+<p>A sample path is opened, to check its signature and to collect it, only when it is on a drive of the host (fixed, removable, CD-ROM or RAM disk).
+A path naming another machine, in any form (<code class="docutils literal notranslate"><span class="pre">\\server\share</span></code>, <code class="docutils literal notranslate"><span class="pre">\\?\UNC\</span></code>, <code class="docutils literal notranslate"><span class="pre">\\.\UNC\</span></code>, <code class="docutils literal notranslate"><span class="pre">\??\UNC\</span></code>, <code class="docutils literal notranslate"><span class="pre">\Device\Mup\</span></code>, WebDAV <code class="docutils literal notranslate"><span class="pre">\\server&#64;SSL\...</span></code> or <code class="docutils literal notranslate"><span class="pre">\\server&#64;80\...</span></code>), a mapped network drive or a drive of unknown type is neither opened, checked nor collected, and a warning is logged.
+Such a sample is reported in <code class="docutils literal notranslate"><span class="pre">SampleInfo</span></code> with the <code class="docutils literal notranslate"><span class="pre">Authenticode</span></code> value <code class="docutils literal notranslate"><span class="pre">NotCheckedRemotePath</span></code>.</p>
+<p>Before 10.4.1, a running module or an autostart entry pointing to a share made DFIR-ORC, running as SYSTEM, sign in to that server with the computer account, even with <code class="docutils literal notranslate"><span class="pre">/NoSigCheck</span></code>.</p>
+</div>
 </section>
 <section id="output">
 <h2>Output<a class="headerlink" href="#output" title="Permalink to this heading">¶</a></h2>
@@ -222,6 +229,34 @@
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sampleinfo</span><span class="w"> </span><span class="na">encoding=</span><span class="s">"utf16"</span><span class="nt">&gt;</span>Output.csv<span class="nt">&lt;/sampleinfo&gt;</span>
 </pre></div>
 </div>
+<p>The <code class="docutils literal notranslate"><span class="pre">Authenticode</span></code> column takes the following values:</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ASUndetermined</p></td>
+<td><p>The status could not be determined</p></td>
+</tr>
+<tr class="row-odd"><td><p>NotSigned</p></td>
+<td><p>No signature or catalog was found</p></td>
+</tr>
+<tr class="row-even"><td><p>SignedVerified</p></td>
+<td><p>The signature (or the catalog) verifies</p></td>
+</tr>
+<tr class="row-odd"><td><p>SignedNotVerified</p></td>
+<td><p>The signature does not verify</p></td>
+</tr>
+<tr class="row-even"><td><p>SignedTampered</p></td>
+<td><p>The file does not match its signature</p></td>
+</tr>
+<tr class="row-odd"><td><p>NotCheckedRemotePath</p></td>
+<td><p>The path is not on a drive of the host: the file was not opened, checked nor collected (10.4.1)</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="timeline-element-timeline-path-option">
 <h3><code class="docutils literal notranslate"><span class="pre">TimeLine</span></code> Element, <code class="docutils literal notranslate"><span class="pre">/TimeLine=&lt;Path&gt;</span></code> Option<a class="headerlink" href="#timeline-element-timeline-path-option" title="Permalink to this heading">¶</a></h3>
@@ -260,6 +295,11 @@
 </li>
 <li><dl class="simple">
 <dt><strong>MaxTotalBytes</strong> <em>(optional=see warning, default=N/A)</em>, <code class="docutils literal notranslate"><span class="pre">/MaxTotalBytes=&quot;&lt;Integer&gt;&quot;</span></code> Option:</dt><dd><p>Matching files are collected until their uncompressed cumulated file size reaches the specified value. The expected value is an integer that can be followed by one of these units: <em>B, KB, MB, GB</em>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>SampleNameFormat</strong> <em>(optional=yes, default=Default)</em>, <code class="docutils literal notranslate"><span class="pre">/SampleNameFormat=&lt;Default|QualifierThenFrn&gt;</span></code> Option:</dt><dd><p>The sample name format forwarded to GetThis (see <a class="reference internal" href="GetThis.html#getthis-sample-name-format"><span class="std std-ref">GetThis</span></a>). Added in 10.4.1.</p>
 </dd>
 </dl>
 </li>

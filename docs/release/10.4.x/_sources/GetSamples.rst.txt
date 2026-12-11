@@ -29,6 +29,15 @@ GetSamples goes through 3 distinct steps.
 
 #. Generate a :doc:`GetThis <GetThis>` configuration file and run the tool.
 
+.. admonition:: Samples on a remote path (10.4.1)
+   :class: warning
+
+   A sample path is opened, to check its signature and to collect it, only when it is on a drive of the host (fixed, removable, CD-ROM or RAM disk).
+   A path naming another machine, in any form (``\\server\share``, ``\\?\UNC\``, ``\\.\UNC\``, ``\??\UNC\``, ``\Device\Mup\``, WebDAV ``\\server@SSL\...`` or ``\\server@80\...``), a mapped network drive or a drive of unknown type is neither opened, checked nor collected, and a warning is logged.
+   Such a sample is reported in ``SampleInfo`` with the ``Authenticode`` value ``NotCheckedRemotePath``.
+
+   Before 10.4.1, a running module or an autostart entry pointing to a share made DFIR-ORC, running as SYSTEM, sign in to that server with the computer account, even with ``/NoSigCheck``.
+
 
 Output
 ======
@@ -115,6 +124,20 @@ Example:
     
     <sampleinfo encoding="utf16">Output.csv</sampleinfo>
 
+The ``Authenticode`` column takes the following values:
+
+.. csv-table::
+    :header: Value, Description
+    :align: left
+    :widths: auto
+
+    ASUndetermined, The status could not be determined
+    NotSigned, No signature or catalog was found
+    SignedVerified, The signature (or the catalog) verifies
+    SignedNotVerified, The signature does not verify
+    SignedTampered, The file does not match its signature
+    NotCheckedRemotePath, "The path is not on a drive of the host: the file was not opened, checked nor collected (10.4.1)"
+
 
 ``TimeLine`` Element, ``/TimeLine=<Path>`` Option
 -------------------------------------------------
@@ -155,6 +178,9 @@ Attributes
 
 * **MaxTotalBytes** *(optional=see warning, default=N/A)*, ``/MaxTotalBytes="<Integer>"`` Option:
     Matching files are collected until their uncompressed cumulated file size reaches the specified value. The expected value is an integer that can be followed by one of these units: *B, KB, MB, GB*.
+
+* **SampleNameFormat** *(optional=yes, default=Default)*, ``/SampleNameFormat=<Default|QualifierThenFrn>`` Option:
+    The sample name format forwarded to GetThis (see :ref:`GetThis <getthis-sample-name-format>`). Added in 10.4.1.
 
 .. warning::
     Limits must be explicitly set, either by using ``nolimits`` or by using a meaningful combination of attributes of ``samples``. 

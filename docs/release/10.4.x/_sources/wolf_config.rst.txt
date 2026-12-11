@@ -20,6 +20,7 @@ Its point is to be exhaustive from the point of view of existing usable elements
 |    <`outcome <#outcome-element>`_ attributes="..." > > *value* </outcome>
 |    <`recipient <#recipient-element>`_ attributes="..."> *value* </recipient>
 |    <`upload <#upload-element>`_ *attributes="..."* />
+|    <`uploads <#upload-element>`_ *attributes="..."* > ... </uploads>
 |    <`archive <#the-archive-element>`_ attributes="...">
 |        <`restrictions <#restrictions-element>`_ attributes="..." />
 |        <`command <#command-element>`_ attributes="..." >
@@ -51,6 +52,10 @@ Attributes
         Configures the time (in minutes) the engine will wait for the archive to complete. Upon timeout, this archive will be canceled.
 * **werdontshowui** *(optional=yes, default=WER UI will appear)*
         Configures Windows Error Reporting to prevent blocking UI in case of a crash during DFIR ORC execution. WER previous configuration is restored at the end of DFIR ORC execution.
+* **MultipleInstance** *(optional=yes, default=false)*
+        By default, DFIR-ORC refuses to start while another instance is running on the host (a critical error is logged). ``true`` allows it. An offline collection (``/offline``) is always allowed to run beside another instance. Added in 10.3.0. See also the ``/MultipleInstance`` :doc:`command-line option <cli_options>`.
+* **InstanceId** *(optional=yes, default=dfir-orc-instance)*
+        Name of the system object used to detect another running instance. Instances with different identifiers do not see each other.
 
 `Back to Root <#anchor-root>`_
 
@@ -61,7 +66,7 @@ Attributes
 
 *optional=yes, default=N/A*, `parent element: wolf <#wolf-element>`_
 
-The log element can be used to create an optional log file of DFIR ORC execution. This file will be uploaded if an <upload/> element is specified in a :doc:`DFIR ORC local configuration file <orc_local_config>`.
+The log element can be used to create an optional log file of DFIR-ORC execution. This file is uploaded when an upload is configured, and encrypted when a ``recipient`` is configured, unless the element carries ``upload="no"`` or ``encrypt="no"`` (see :ref:`wolf_config-run-artifacts`).
 
 The log message are passing through "sinks" like 'console' or 'file'. To configure log output a sink must be specified.
 
@@ -172,7 +177,7 @@ Example
 *optional=yes, default=no outline file*, `parent element: wolf <#wolf-element>`_
 
 The :doc:`outline <outline>` element can be used to create an optional json file of DFIR ORC execution's context.
-This file will also be uploaded if an <upload/> element is specified in a :doc:`DFIR ORC local configuration file <orc_local_config>`.
+This file is uploaded when an upload is configured, and encrypted when a ``recipient`` is configured (see :ref:`wolf_config-run-artifacts`).
 
 Attributes
 ----------
@@ -219,7 +224,7 @@ Example
 *optional=yes, default=no outcome file*, `parent element: wolf <#wolf-element>`_
 
 The :doc:`outcome <outcome>` element can be used to create an optional json file of DFIR ORC execution's summary.
-This file will also be uploaded if an <upload/> element is specified in a :doc:`DFIR ORC local configuration file <orc_local_config>`.
+This file is uploaded when an upload is configured, and encrypted when a ``recipient`` is configured (see :ref:`wolf_config-run-artifacts`).
 
 Attributes
 ----------
@@ -259,6 +264,33 @@ Example
 
 `Back to Root <#anchor-root>`_
 
+.. _wolf_config-run-artifacts:
+
+Encryption and Upload of the Log, Console, Outline and Outcome Files
+====================================================================
+
+The ``log``, ``console``, ``outline`` and ``outcome`` elements accept two attributes, both ``yes`` by default. Only ``no`` (or ``false``, or ``0``) changes them.
+
+* **encrypt** *(optional=yes, default=yes)*
+        Since 10.4.0, when at least one ``recipient`` is configured, these files are encrypted like a command archive: the file is put in a 7z archive inside a CMS message, and its name gains ``.7z.p7b`` (for instance ``Outcome.json.7z.p7b``). They are encrypted for every configured recipient, whatever its ``archive`` attribute. ``encrypt="no"`` keeps the file in clear text.
+* **upload** *(optional=yes, default=yes)*
+        ``upload="no"`` keeps the file out of the upload. Added in 10.4.0.
+
+.. note:: When a recipient is configured, a tool reading the outcome or the outline after a collection must first decrypt it (for instance with orc-decrypt).
+
+The log file and the console output file are encrypted once they are closed, so they stay readable on the host while the collection runs.
+
+A :doc:`local configuration file <orc_local_config>` can turn ``encrypt`` and ``upload`` off for these files, never on. A warning is logged when it leaves a file in clear text.
+
+Example
+-------
+
+.. code:: xml
+
+  <outcome encrypt="no" upload="no">DFIR-ORC_{SystemType}_{ComputerName}_Outcome.json</outcome>
+
+`Back to Root <#anchor-root>`_
+
 .. _wolf_config-recipient-element:
 
 
@@ -268,6 +300,8 @@ Example
 *optional=yes, default=N/A,* `parent element: wolf <#wolf-element>`_
 
 The recipient element is used to create the list of recipients able to open the CMS enveloped archives. It basically consists of a list of encoded certificates.
+
+Since 10.4.0, any recipient also encrypts the log, console, outline and outcome files (see :ref:`wolf_config-run-artifacts`).
 
 Attributes
 -----------
@@ -352,48 +386,12 @@ The host keeps ``outline.json.7z.p7b``, ``outcome.json``, ``wolf.log.7z.p7b``, `
 
 *optional=yes, default=N/A,* `parent element: wolf <#wolf-element>`_
 
-The upload element is used to configure an optional upload operation when an archive is created.
+The upload element is used to configure an optional upload of the archives and of the log, console, outline and outcome files.
+It is fully described in :doc:`upload`. In short:
 
-Attributes
-----------
-
-* **job** *(optional=yes, default=none)*
-        Describes the upload operation.
-* **method** *(optional=no, default=N/A)*
-        Describes the method to upload the files: "filecopy" (uses SMB), "BITS", or "rest" (HTTP/HTTPS).
-
-        The "rest" method takes its own attributes - the ``rest`` dialog, authentication including `AWS SigV4 <orc_local_config.html#aws-sigv4>`_, TLS and pinning, proxy - which are documented once, with the :doc:`local configuration file <orc_local_config>`. It is **new and has only been lightly tested**: see the warning there before deploying it.
-* **server** *(optional=no, default=N/A)*
-        Specifies the server name (e.g. `file://servername` or `http://servername`, or `https://servername`) when using BITS or SMB. For "rest" the value names a bare host, optionally with a port; a path is refused.
-* **path** *(optional=no, default= / or \\ depending on the method)*
-        Specifies the file share or folder for the upload
-* **user** *(optional=yes, default=the current user (executing DFIR ORC))*
-        Specifies the user name to be used to connect to the remote server.
-* **password** *(optional=yes, default=N/A)*
-        Specifies the password to use (for the user defined above)
-* **authscheme** *(optional=yes, default=Negotiate (if a user name is specified, anonymous otherwise))*
-        Specifies the authentication scheme for the connection. Possible scheme values are:
-
-        * Anonymous
-        * Basic
-        * NTLM
-        * Kerberos
-        * Negotiate
-        * AWSv4 (``method="rest"`` only, for an S3 endpoint; see `AWS SigV4 <orc_local_config.html#aws-sigv4>`_)
-* **operation** *(optional=yes, default=copy)*
-        "copy" or "move" the archives to the upload server.
-* **retry**, **retry_delay** *(optional=yes, default=0 and 30)*
-        Extra attempts at this entry before trying the next one, and seconds between attempts. See the `local configuration upload element <orc_local_config.html#upload-element>`_.
-* **mode** *(optional=yes, default=sync)*
-        "sync" or "async": upload can be synchronous or asynchronous (asynchronous allows DFIR ORC to exit prior to BITS jobs completes). "async" is **not** supported for "filecopy" method.
-* **include** *(optional=yes, default=none)*
-        Specifies a comma (or semicolon) separated list of patterns, matching the file name of archives, that determine whether an output archive from ``DFIR-Orc.exe`` will be uploaded to the specified location. When missing, all archives are uploaded (if not explicitly excluded, see below). When specified, only archives whose name matches one of the patterns will be uploaded.
-* **exclude** *(optional=yes, default=none)*
-        Specifies a comma (or semicolon) separated list of patterns, matching the file name of archives, that determine whether an output archive should not be uploaded. When excluded, an output archive is left intact in the output directory (i.e. regardless of the ``operation`` attribute). The ``exclude`` attribute takes precedence over the ``include`` attribute, meaning an archive whose name matches both ``include`` and ``exclude`` patterns will be excluded.
-
-Both filters select **collected data**, that is the archives. The files the collection produces about itself - the log, the console output, the outline and the outcome - are uploaded whatever the filters say, unless their own element sets ``upload="no"``.
-
-Several ``upload`` elements may be declared. They are tried in order until one succeeds, and each is used with its own ``operation`` and its own ``include``/``exclude``. Entries of a :doc:`local configuration <orc_local_config>` are added after these.
+* ``method`` is ``filecopy`` (Windows share), ``bits`` (BITS, to a share or to an HTTP(S) server) or ``rest`` (HTTP(S) requests described by ``rest`` elements, added in 10.4.0).
+* Since 10.4.0, the element can be repeated: the first entry is the primary destination and each later one a fallback. An ``uploads`` element sends the collection to several destinations.
+* Without ``user`` and ``password``, an upload to a share or a BITS upload over HTTP(S) is anonymous (see :ref:`upload-identity`).
 
 Example
 -------
@@ -401,7 +399,7 @@ Example
 .. code:: xml
 
     <upload job="DFIR-ORC" method="BITS"
-      server="http://MyBits.MyOrg.com"
+      server="https://MyBits.MyOrg.com"
       path="upload"
       user="MyORG\BITSUploadClient" password="P@ssw0rd!"
       operation="move"
@@ -437,6 +435,8 @@ Attributes
             {FullComputerName},Fully qualified DNS name of physical computer (per GetComputerNameEx())
             {TimeStamp}, The current date and time in the following form: YYYYMMDD_HHMMSS
             {SystemType},"The Windows edition type running on this computer: WorkStation, Server, DomainController"
+
+        The computer names can be set by the ``/Computer`` and ``/FullComputer`` options, or inherited from the ``DFIR-OrcComputer`` and ``DFIR-OrcFullComputer`` environment variables. Since 10.4.1, a character invalid in a file name (a path separator, for instance) is replaced by ``_``, and a name made of dots only is replaced by the real computer name, so that an archive cannot be placed outside its directory.
 
 * **keyword** *(optional=no, default=N/A)*
         Uniquely identifies this archive
@@ -615,6 +615,8 @@ Example
 
 Configures the files on which the execution depends (typically a configuration file or input file).
 Command-line arguments can be passed to a tool using the argument attribute.
+
+Since 10.2.8, a file given as ``source`` does not need to exist when the configuration is read (the command was discarded before).
 
 Attributes
 -----------

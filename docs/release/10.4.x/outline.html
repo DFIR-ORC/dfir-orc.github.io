@@ -14,14 +14,30 @@
     <script src="_static/sphinx_highlight.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" /><link href='http://fonts.googleapis.com/css?family=Source+Code+Pro|Open+Sans:300italic,400italic,700italic,400,300,700' rel='stylesheet' type='text/css'>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="DFIR-ORC Execution Outcome" href="outcome.html" />
+    <link rel="prev" title="DFIR ORC Local Configuration File" href="orc_local_config.html" /><link href='http://fonts.googleapis.com/css?family=Source+Code+Pro|Open+Sans:300italic,400italic,700italic,400,300,700' rel='stylesheet' type='text/css'>
 <link href="_static/solarized-dark.css" rel="stylesheet">
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
       <h3>Navigation</h3>
       <ul>
         
-        <li class="nav-item nav-item-0"><a href="index.html">DFIR ORC  documentation</a> &#187;</li> 
+        
+        <li class="right" >
+          <a href="outcome.html" title="DFIR-ORC Execution Outcome"
+             accesskey="N">next</a>
+          
+        
+        
+        <li class="right" >
+          <a href="orc_local_config.html" title="DFIR ORC Local Configuration File"
+             accesskey="P">previous</a>
+           |</li>
+          
+        
+        <li class="nav-item nav-item-0"><a href="index.html">DFIR ORC  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="configuration.html" accesskey="U">Configuration</a> &#187;</li> 
       </ul>
     </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
@@ -58,12 +74,22 @@
 </div>
 
 <h3><a href="index.html">Table of Contents</a></h3>
-<ul>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tuto.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="platforms.html">Requirements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro_to_data_collection.html">Design and Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="configuration.html">Configuration</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="resources.html">Referencing Resources in Configurations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli_options.html">DFIR ORC Command-line Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wolf_config.html">WolfLauncher Configuration File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upload.html">Upload Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ToolEmbed.html">ToolEmbed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="orc_local_config.html">DFIR ORC Local Configuration File</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">DFIR-ORC Execution Outline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome.html">DFIR-ORC Execution Outcome</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="embedded_tool_suite.html">Embedded Tool Suite</a></li>
 <li class="toctree-l1"><a class="reference internal" href="licenses.html">Licenses</a></li>
 </ul>
@@ -88,75 +114,61 @@
             
   <section id="dfir-orc-execution-outline">
 <h1>DFIR-ORC Execution Outline<a class="headerlink" href="#dfir-orc-execution-outline" title="Permalink to this heading">¶</a></h1>
-<p>The DFIR-ORC Execution Outline (introduced in dfir-orc v10.0.14) is a json file to summarize the dfir-orc execution context.</p>
+<p>The DFIR-ORC Execution Outline (introduced in dfir-orc v10.0.14) is a json file to summarize the dfir-orc execution context.
+It is written at the start of the collection when an <code class="docutils literal notranslate"><span class="pre">outline</span></code> element is configured (see <a class="reference internal" href="wolf_config.html"><span class="doc">WolfLauncher Configuration File</span></a>).</p>
 <p>When a recipient is configured, the outline is written compressed and encrypted like an archive, with a <code class="docutils literal notranslate"><span class="pre">.7z.p7b</span></code> suffix (e.g. <code class="docutils literal notranslate"><span class="pre">outline.json.7z.p7b</span></code>), unless its element sets <code class="docutils literal notranslate"><span class="pre">encrypt=&quot;no&quot;</span></code>. It is decrypted with <code class="docutils literal notranslate"><span class="pre">orc-decrypt</span></code> and the private key of any recipient, as described in <a class="reference internal" href="wolf_config.html#wolf-config-decrypting-files"><span class="std std-ref">Decrypting a collection</span></a>.</p>
-<section id="dfir-orc-binary-executed">
-<h2>DFIR-ORC binary executed<a class="headerlink" href="#dfir-orc-binary-executed" title="Permalink to this heading">¶</a></h2>
+<section id="dfir-orc-binary-and-execution-context">
+<h2>DFIR-ORC Binary and Execution Context<a class="headerlink" href="#dfir-orc-binary-and-execution-context" title="Permalink to this heading">¶</a></h2>
+<p>As of 10.4, the <code class="docutils literal notranslate"><span class="pre">outline</span></code> element holds:</p>
 <ul class="simple">
-<li><p>version: The schema version of the outline file</p></li>
-<li><p>dfir_orc_id: The identifier of the binary version run</p></li>
+<li><p>id: The identifier of this run</p></li>
+<li><p>version: The version of DFIR-ORC</p></li>
+<li><p>commit: The source commit DFIR-ORC was built from (10.4.1)</p></li>
+<li><p>start: The start time of the collection (ISO 8601, UTC)</p></li>
+<li><p>timestamp: The timestamp replacement string used throughout this DFIR-ORC execution in the following form: YYYYMMDD_HHMMSS (cf <a class="reference internal" href="wolf_config.html"><span class="doc">WolfLauncher configuration</span></a>)</p></li>
+<li><p>computer_name: The DFIR-ORC computer name (<code class="docutils literal notranslate"><span class="pre">/FullComputer</span></code>)</p></li>
+<li><p>system_type: The system type (WorkStation, Server, DomainController)</p></li>
+<li><p>capsule: The command line and the SHA1 of the capsule that started DFIR-ORC (see <a class="reference internal" href="architecture.html#architecture-capsule"><span class="std std-ref">The Capsule</span></a>)</p></li>
+<li><p>output: The configured output directory</p></li>
+<li><p>temp: The configured directory for temp files</p></li>
+<li><p>archives: The archives to collect, with their timeouts, job limits and commands (with their expected output files)</p></li>
+<li><p>process: Detailed WolfLauncher process information (binary, command line, user context, environment)</p></li>
+<li><p>system, profiles: The system and user profile information below</p></li>
 </ul>
 <section id="example">
 <h3>Example<a class="headerlink" href="#example" title="Permalink to this heading">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"dfir-orc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"dfir_orc_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v10.0.14"</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">"[...]"</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="dfir-orc-execution-context">
-<h2>DFIR-ORC execution context<a class="headerlink" href="#dfir-orc-execution-context" title="Permalink to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>time: The time of DFIR-ORC execution in UTC</p></li>
-<li><p>timestamp: The timestamp replacement string used throughout this DFIR-ORC execution in the following form: YYYYMMDD_HHMMSS (cf <a class="reference internal" href="wolf_config.html"><span class="doc">WolfLauncher configuration</span></a>)</p></li>
-<li><p>command: The command line that started ORC execution</p></li>
-<li><p>output: The configured output directory</p></li>
-<li><p>temp: The configured directory fot temp files</p></li>
-<li><p>archives: The archives collected and their active commands (cf <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a>)</p></li>
-<li><p>process: Detailed WolfLauncher process information (command line, environment, user context, …)</p></li>
-</ul>
-<section id="id1">
-<h3>Example<a class="headerlink" href="#id1" title="Permalink to this heading">¶</a></h3>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"dfir-orc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-07-31 10:51:20.937"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"20200731_105120"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"\"C:\\temp\\dir-orc.exe\""</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"output"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:\\temp"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"temp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:\\Users\\Jean\\AppData\\Local\\Temp\\WorkingTemp"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"archives"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">"keyword"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ORC_Archive"</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ORC_WorkStation_Machine_Archive.7z"</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">                    </span><span class="s2">"... list of commands run in this archive (by their keyword)"</span>
-<span class="w">                </span><span class="p">]</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">"process"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">"binary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:\\Users\\Jean\\AppData\\Local\\Temp\\DFIR-Orc_x64.exe"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"syswow64"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"command_line"</span><span class="p">:</span><span class="w"> </span><span class="s2">"\"C:\\Users\\Jean\\AppData\\Local\\Temp\\DFIR-Orc_x64.exe\" WolfLauncher"</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MachineName\\UserName"</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">"SID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"S-1-5-21-164153534902-4134548383802-265243332323-1001"</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">"elevated"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">"locale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en-US"</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"English (United States)"</span>
+<span class="w">        </span><span class="nt">"outline"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6B2A3C1E-5F0D-4E8B-9C1A-2D3E4F5A6B7C"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.4.1"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"commit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-30T10:51:20Z"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"20261130_105120"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"computer_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MachineName.Domain.com"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"system_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WorkStation"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"capsule"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"command_line"</span><span class="p">:</span><span class="w"> </span><span class="s2">"\"C:\\temp\\DFIR-ORC.exe\""</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sha1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
 <span class="w">            </span><span class="p">},</span>
-<span class="w">            </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="nt">"output"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:\\temp"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"temp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:\\Windows\\Temp\\WorkingTemp"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"archives"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                </span><span class="p">{</span>
-<span class="w">                    </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"COMPUTERNAME"</span><span class="p">,</span>
-<span class="w">                    </span><span class="nt">"Value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MachineName"</span>
-<span class="w">                </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"keyword"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ORC_Archive"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ORC_WorkStation_Machine_Archive.7z"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"archive_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"command_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">10800</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                        </span><span class="s2">"[...]"</span>
+<span class="w">                    </span><span class="p">]</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="s2">"[...]"</span>
-<span class="w">            </span><span class="p">]</span>
-<span class="w">        </span><span class="p">},</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -178,7 +190,7 @@
 <li><p>language</p></li>
 <li><p>locale</p></li>
 <li><p>tag</p></li>
-<li><p>time_zone</p></li>
+<li><p>time_zone: names and biases of the time zone. <code class="docutils literal notranslate"><span class="pre">time_zone_key_name</span></code> (since 10.2.8) is the registry key name of the time zone (<code class="docutils literal notranslate"><span class="pre">TimeZoneKeyName</span></code>), which is always in English, unlike the <code class="docutils literal notranslate"><span class="pre">daylight</span></code> and <code class="docutils literal notranslate"><span class="pre">standard</span></code> names that follow the system language.</p></li>
 <li><p>qfe</p></li>
 </ul>
 </dd>
@@ -194,8 +206,8 @@
 </dl>
 </li>
 </ul>
-<section id="id2">
-<h3>Example<a class="headerlink" href="#id2" title="Permalink to this heading">¶</a></h3>
+<section id="id1">
+<h3>Example<a class="headerlink" href="#id1" title="Permalink to this heading">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"dfir-orc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -222,7 +234,8 @@
 <span class="w">                    </span><span class="nt">"standard"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Romance Standard Time"</span><span class="p">,</span>
 <span class="w">                    </span><span class="nt">"standard_bias"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">                    </span><span class="nt">"current_bias"</span><span class="p">:</span><span class="w"> </span><span class="mi">-60</span><span class="p">,</span>
-<span class="w">                    </span><span class="nt">"current"</span><span class="p">:</span><span class="w"> </span><span class="s2">"daylight"</span>
+<span class="w">                    </span><span class="nt">"current"</span><span class="p">:</span><span class="w"> </span><span class="s2">"daylight"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"time_zone_key_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Romance Standard Time"</span>
 <span class="w">                </span><span class="p">},</span>
 <span class="w">                </span><span class="nt">"qfe"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                    </span><span class="p">{</span>
@@ -336,8 +349,8 @@
 </dl>
 </li>
 </ul>
-<section id="id3">
-<h3>Example<a class="headerlink" href="#id3" title="Permalink to this heading">¶</a></h3>
+<section id="id2">
+<h3>Example<a class="headerlink" href="#id2" title="Permalink to this heading">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"dfir-orc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"profile_list"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -394,7 +407,21 @@
       <h3>Navigation</h3>
       <ul>
         
-        <li class="nav-item nav-item-0"><a href="index.html">DFIR ORC  documentation</a> &#187;</li> 
+        
+        <li class="right" >
+          <a href="outcome.html" title="DFIR-ORC Execution Outcome"
+             >next</a>
+          
+        
+        
+        <li class="right" >
+          <a href="orc_local_config.html" title="DFIR ORC Local Configuration File"
+             >previous</a>
+           |</li>
+          
+        
+        <li class="nav-item nav-item-0"><a href="index.html">DFIR ORC  documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="configuration.html" >Configuration</a> &#187;</li> 
       </ul>
     </div>
  

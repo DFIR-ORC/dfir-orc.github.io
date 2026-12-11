@@ -15,7 +15,7 @@ In a second step, architecture specific binaries are embedded into ``OrcCapsule.
 
 The binary ``DFIR-ORC.exe`` is still an **unconfigured binary**. It contains the :doc:`embedded specific tools <embedded_tool_suite>` developed as part of this project.
 However, as explained in :doc:`design_principles`, the framework is meant to build a single binary, embedding **external** tools and the whole
-list of data to collect. The process of creating such a binary is called **configuring DFIR ORC**. It results in a **configured binary**, typically called ``DFIR-Orc.exe``.
+list of data to collect. The process of creating such a binary is called **configuring DFIR-ORC**. It results in a **configured binary**.
 
 The configuration process takes as inputs:
 
@@ -33,6 +33,51 @@ Once all these inputs are gathered, running the following :doc:`ToolEmbed <ToolE
 Once the configured binary is created, it is ready for testing and, then, deployment.
 
 To try it on a relevant set of configurations, please refer to the GitHub repository dedicated to configurations: https://github.com/dfir-orc/dfir-orc-config/.
+
+.. _architecture-capsule:
+
+The Capsule
+-----------
+
+OrcCapsule is a small loader with minimal runtime dependencies. It holds the per-platform DFIR-ORC binaries as resources and, when run, starts the most capable one for the host:
+
+.. csv-table::
+    :header: Host, Binary started
+    :align: left
+    :widths: auto
+
+    "Windows 7 / Server 2008 R2 and later, 64-bit", ``x64``
+    "Windows 7 / Server 2008 R2 and later, 32-bit", ``x86``
+    "Windows 7 / Server 2008 R2 and later, ARM64", ``arm64`` (experimental)
+    "Windows XP, Server 2003, Vista, Server 2008, 64-bit", ``x64-xp``
+    "Windows XP, Server 2003, Vista, Server 2008, 32-bit", ``x86-xp``
+
+When the capsule does not hold the binary for the host, it falls back on the next one of the list ``arm64``, ``x64``, ``x64-xp``, ``x86``, ``x86-xp``.
+The default build packages ``x64-xp`` and ``x86-xp`` only.
+
+The selected binary is extracted to a working directory whose access is restricted to the current user, Administrators and SYSTEM, and is deleted when it exits.
+When the capsule embeds a WolfLauncher configuration and the command line does not name a tool, the binary runs ``WolfLauncher``.
+The capsule options are described in :doc:`cli_options`.
+
+The capsule also manages its own content with ``DFIR-ORC.exe capsule <command>``:
+
+.. csv-table::
+    :header: Command, Description
+    :align: left
+    :widths: auto
+
+    "``add <path>[:<arch>] ... [--output <path>] [--force]``", "Add binaries, one per platform slot (``x64``, ``x86``, ``x64-xp``, ``x86-xp``, ``arm64``; detected when omitted)"
+    "``get <arch> --output <path>``", Extract the binary of a platform
+    ``info``, List the platforms present
+    "``remove <arch> [--output <path>]``", Remove the binary of a platform
+    "``execute [<arch>]``", Extract and run the binary of a platform
+    "``resource list|get|set ...``", Manage other Win32 resources
+
+For instance, the build script packages the binaries with:
+
+.. code:: bat
+
+    OrcCapsule.exe capsule add DFIR-ORC_x64.exe:x64 DFIR-ORC_x86.exe:x86 --output DFIR-ORC.exe --force
 
 .. _architecture-tools-cli:
 

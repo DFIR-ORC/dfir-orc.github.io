@@ -83,8 +83,11 @@
 <li class="toctree-l2"><a class="reference internal" href="resources.html">Referencing Resources in Configurations</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">DFIR ORC Command-line Options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="wolf_config.html">WolfLauncher Configuration File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upload.html">Upload Configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ToolEmbed.html">ToolEmbed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="orc_local_config.html">DFIR ORC Local Configuration File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outline.html">DFIR-ORC Execution Outline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outcome.html">DFIR-ORC Execution Outcome</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="embedded_tool_suite.html">Embedded Tool Suite</a></li>
@@ -266,23 +269,48 @@ Allowed values are: <code class="docutils literal notranslate"><span class="pre"
 <p>By default, level <code class="docutils literal notranslate"><span class="pre">Normal</span></code> is used.</p>
 <p>This option overrides the <code class="docutils literal notranslate"><span class="pre">compression</span></code> attribute set in the <a class="reference internal" href="wolf_config.html#wolf-config-archive-element"><span class="std std-ref">archive element</span></a> in a WolfLauncher configuration file.</p>
 </section>
-<section id="archive-timeout-timeoutvalue-option">
-<h2><code class="docutils literal notranslate"><span class="pre">/archive_timeout=&lt;TimeoutValue&gt;</span></code> Option<a class="headerlink" href="#archive-timeout-timeoutvalue-option" title="Permalink to this heading">¶</a></h2>
+<section id="archive-timeout-timeoutvalue-or-archivetimeout-timeoutvalue-option">
+<h2><code class="docutils literal notranslate"><span class="pre">/archive_timeout=&lt;TimeoutValue&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">/ArchiveTimeout=&lt;TimeoutValue&gt;</span></code> Option<a class="headerlink" href="#archive-timeout-timeoutvalue-or-archivetimeout-timeoutvalue-option" title="Permalink to this heading">¶</a></h2>
 <p>This option configures the number of minutes during which the archive is allowed to run <strong>after</strong> the last command finishes. In other words, this parameter is the timeout after which the archive is canceled at the end of command execution.</p>
 <div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>/archive_timeout=10
 </pre></div>
 </div>
 <p>By default, an archive creation has to complete within 5 minutes after the last command terminates.</p>
 <p>This option overrides the <code class="docutils literal notranslate"><span class="pre">archive_timeout</span></code> attribute set in the <a class="reference internal" href="wolf_config.html#wolf-config-archive-element"><span class="std std-ref">archive element</span></a> in a WolfLauncher configuration file.</p>
+<p>The spelling <code class="docutils literal notranslate"><span class="pre">/ArchiveTimeout</span></code> is accepted since 10.3.0.</p>
 </section>
-<section id="command-timeout-timeoutvalue-option">
-<h2><code class="docutils literal notranslate"><span class="pre">/command_timeout=&lt;TimeoutValue&gt;</span></code> Option<a class="headerlink" href="#command-timeout-timeoutvalue-option" title="Permalink to this heading">¶</a></h2>
+<section id="command-timeout-timeoutvalue-or-commandtimeout-timeoutvalue-option">
+<h2><code class="docutils literal notranslate"><span class="pre">/command_timeout=&lt;TimeoutValue&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">/CommandTimeout=&lt;TimeoutValue&gt;</span></code> Option<a class="headerlink" href="#command-timeout-timeoutvalue-or-commandtimeout-timeoutvalue-option" title="Permalink to this heading">¶</a></h2>
 <p>This option configures the time span (in minutes) during which the command engine is allowed to run. In other words, this parameter configures the total amount of time, per archive, the commands can take to execute.</p>
 <div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>/command_timeout=180
 </pre></div>
 </div>
 <p>By default, after 3 hours, any pending command is killed, the archive is then properly completed and closed.</p>
 <p>This option overrides the attribute <code class="docutils literal notranslate"><span class="pre">command_timeout</span></code> of the <a class="reference internal" href="wolf_config.html#wolf-config-archive-element"><span class="std std-ref">archive element</span></a> in a WolfLauncher configuration file.</p>
+<p>The spelling <code class="docutils literal notranslate"><span class="pre">/CommandTimeout</span></code> is accepted since 10.3.0.</p>
+</section>
+<section id="diskfree-size-option">
+<h2><code class="docutils literal notranslate"><span class="pre">/diskfree=&lt;Size&gt;</span></code> Option<a class="headerlink" href="#diskfree-size-option" title="Permalink to this heading">¶</a></h2>
+<p>Stops the commands when the free space of the disk holding the temporary working directory falls below <code class="docutils literal notranslate"><span class="pre">&lt;Size&gt;</span></code> (for instance <code class="docutils literal notranslate"><span class="pre">10GB</span></code>). The space is checked every 30 seconds.
+It applies to every archive and every command, and overrides their <code class="docutils literal notranslate"><span class="pre">diskfree</span></code> attribute (cf. <a class="reference internal" href="wolf_config.html#wolf-config-archive-element"><span class="std std-ref">archive element</span></a> and <a class="reference internal" href="wolf_config.html#wolf-config-command-element"><span class="std std-ref">command element</span></a>).</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>/diskfree=10GB
+</pre></div>
+</div>
+</section>
+<section id="multipleinstance-and-instanceid-name-options">
+<h2><code class="docutils literal notranslate"><span class="pre">/MultipleInstance</span></code> and <code class="docutils literal notranslate"><span class="pre">/InstanceId=&lt;Name&gt;</span></code> Options<a class="headerlink" href="#multipleinstance-and-instanceid-name-options" title="Permalink to this heading">¶</a></h2>
+<p>By default, DFIR-ORC refuses to start while another instance is running on the host: a critical error is logged and nothing is collected.
+<code class="docutils literal notranslate"><span class="pre">/MultipleInstance</span></code> allows the new instance to run. Added in 10.3.0.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>/MultipleInstance
+</pre></div>
+</div>
+<p>An offline collection (<code class="docutils literal notranslate"><span class="pre">/offline=&lt;Image&gt;</span></code>) is always allowed to run beside another instance.</p>
+<p><code class="docutils literal notranslate"><span class="pre">/InstanceId=&lt;Name&gt;</span></code> sets the name used to detect another instance (default <code class="docutils literal notranslate"><span class="pre">dfir-orc-instance</span></code>). Instances started with different names do not see each other.</p>
+<p>These options override the <code class="docutils literal notranslate"><span class="pre">MultipleInstance</span></code> and <code class="docutils literal notranslate"><span class="pre">InstanceId</span></code> attributes of the <a class="reference internal" href="wolf_config.html#wolf-config-wolf-element"><span class="std std-ref">wolf element</span></a> and of the <a class="reference internal" href="orc_local_config.html#orc-local-config-dfir-orc-element"><span class="std std-ref">dfir-orc element</span></a> of a local configuration file.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Two instances uploading with BITS interfere: a run cancels the BITS jobs left by former runs before its own upload (see <a class="reference internal" href="upload.html#upload-bits-former-jobs"><span class="std std-ref">BITS: Jobs of Former Runs</span></a>).</p>
+</div>
 </section>
 <section id="tee-cleartext-option">
 <h2><code class="docutils literal notranslate"><span class="pre">/tee_cleartext</span></code> Option<a class="headerlink" href="#tee-cleartext-option" title="Permalink to this heading">¶</a></h2>
@@ -367,6 +395,37 @@ dfir-orc.exe /key=GetFoo /nolimits:GetFoo
 <p class="admonition-title">Note</p>
 <p>Multiple simultaneous instances of <code class="docutils literal notranslate"><span class="pre">OrcOffline</span></code> are allowed by default and do not require this option.</p>
 </div>
+</section>
+<section id="capsule-command-line-options">
+<h2>Capsule Command-line Options<a class="headerlink" href="#capsule-command-line-options" title="Permalink to this heading">¶</a></h2>
+<p>Since 10.3.0, <code class="docutils literal notranslate"><span class="pre">DFIR-ORC.exe</span></code> is a capsule that selects and runs the binary suited to the host (see <a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a>). The capsule replaces the former Mothership.
+The capsule reads the options below. It removes <code class="docutils literal notranslate"><span class="pre">/NoWait</span></code> and <code class="docutils literal notranslate"><span class="pre">/NoRelocate</span></code> and passes the rest of the command line to the binary it runs.
+When the capsule embeds a WolfLauncher configuration and the command line does not start with a tool name, it runs <code class="docutils literal notranslate"><span class="pre">WolfLauncher</span></code>.</p>
+<section id="nowait-no-wait-option">
+<h3><code class="docutils literal notranslate"><span class="pre">/NoWait</span></code> (<code class="docutils literal notranslate"><span class="pre">--no-wait</span></code>) Option<a class="headerlink" href="#nowait-no-wait-option" title="Permalink to this heading">¶</a></h3>
+<p>The capsule starts the binary in a detached process and returns immediately.
+This option is typically used in startup scripts which could limit the time <code class="docutils literal notranslate"><span class="pre">DFIR-ORC.exe</span></code> is allowed to run.</p>
+</section>
+<section id="norelocate-no-relocate-option">
+<h3><code class="docutils literal notranslate"><span class="pre">/NoRelocate</span></code> (<code class="docutils literal notranslate"><span class="pre">--no-relocate</span></code>) Option<a class="headerlink" href="#norelocate-no-relocate-option" title="Permalink to this heading">¶</a></h3>
+<p>By default, when <code class="docutils literal notranslate"><span class="pre">DFIR-ORC.exe</span></code> is run from a network path, it is first copied to the local temporary directory and run from there, to survive a network disconnection. This option disables the copy.</p>
+</section>
+<section id="tempdir-path-temp-dir-path-option">
+<h3><code class="docutils literal notranslate"><span class="pre">/TempDir=&lt;Path&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">--temp-dir=&lt;Path&gt;</span></code>) Option<a class="headerlink" href="#tempdir-path-temp-dir-path-option" title="Permalink to this heading">¶</a></h3>
+<p>Directory under which the capsule creates its working directory. The selected binary is extracted there and deleted when it exits.</p>
+</section>
+<section id="safetemp-path-safe-temp-path-option">
+<h3><code class="docutils literal notranslate"><span class="pre">/SafeTemp=&lt;Path&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">--safe-temp=&lt;Path&gt;</span></code>) Option<a class="headerlink" href="#safetemp-path-safe-temp-path-option" title="Permalink to this heading">¶</a></h3>
+<p>Use this directory as the working directory instead of creating one. It must be on a local disk.</p>
+</section>
+<section id="debug-option">
+<h3><code class="docutils literal notranslate"><span class="pre">--debug</span></code> Option<a class="headerlink" href="#debug-option" title="Permalink to this heading">¶</a></h3>
+<p>Logs the capsule at debug level, and passes <code class="docutils literal notranslate"><span class="pre">/debug</span></code> to the binary it runs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Mothership options <code class="docutils literal notranslate"><span class="pre">-WMI</span></code> and <code class="docutils literal notranslate"><span class="pre">-PreserveJob</span></code> do not exist any more.</p>
+</div>
+</section>
 </section>
 </section>
 

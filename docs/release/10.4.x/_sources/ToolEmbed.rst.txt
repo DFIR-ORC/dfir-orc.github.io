@@ -19,6 +19,13 @@ ToolEmbed is also able to extract all the resources from a configured binary, th
     .. code:: text
 
         [DEPRECATED] DFIR-ORC does not use Mothership anymore, call ToolEmbed from Capsule wrapper
+.. admonition:: Changes in 10.3 and 10.4
+   :class: note
+
+   * The ``input``, ``run``, ``run32`` and ``run64`` elements and options are deprecated: they are ignored, with a warning. The capsule selects the binary to run by itself.
+   * Relative paths in the configuration file are relative to the directory of the configuration file, no longer to the current directory. A relative ``input`` path found only from the current directory is still accepted, with a deprecation warning.
+   * New options ``/embed`` and ``/force`` (see below).
+   * Since 10.4.0, ToolEmbed checks the upload configuration of the WolfLauncher configuration it embeds, see `Upload Configuration Checks`_. 
 
 The layout of the XML configuration file is as follows:
 
@@ -36,7 +43,7 @@ The layout of the XML configuration file is as follows:
 | <`/toolembed <#toolembed-toolembed-element>`_>
 
 
-Here is a typical ToolEmbed configuration file.
+Here is a typical ToolEmbed configuration file (``embed.xml``).
 
 .. code:: xml
 
@@ -61,7 +68,6 @@ Here is a typical ToolEmbed configuration file.
         <file name="ruleset.yara" path=".\config\ruleset.yara"/>
 
         <archive name="Tools" format="7z" compression="Ultra">
-            <file name="DFIR-Orc_x64.exe" path=".\tools\DFIR-Orc_x64.exe"/>
             <file name="autorunsc.exe" path=".\tools\autorunsc.exe"/>
         </archive>
     </toolembed>
@@ -73,11 +79,13 @@ Usage
 
 There are two  most classical ways to use ToolEmbed:
 
-*  The following command allows to obtain a configured binary, using an XML configuration file specifying all necessary elements.
+*  The following commands allow to obtain a configured binary, using an XML configuration file specifying all necessary elements.
 
 .. code:: bat
 
     DFIR-Orc.exe ToolEmbed /config=DFIR-Orc_embed.xml
+    
+    DFIR-ORC.exe ToolEmbed /embed=<ConfigDirectory> /out=DFIR-ORC-ready.exe /force
 
 Alternatively, the ``/embed`` option can be used as a more flexible replacement:
 
@@ -103,7 +111,7 @@ ToolEmbed tries to detect a risky configuration and warns about it, but still bu
 It warns when:
 
 * collected data is uploaded unencrypted: an ``archive`` no `recipient <wolf_config.html#recipient-element>`_ covers, or a ``log``, ``console``, ``outline`` or ``outcome`` without encryption;
-* the `upload <orc_local_config.html#upload-element>`_ entries do not have the same ``include``/``exclude``;
+* the `upload <upload.html#upload-element>`_ entries do not have the same ``include``/``exclude``;
 * ``retry`` is used with ``mode="async"``, where it has no effect.
 
 .. _toolembed-toolembed-element:
@@ -261,6 +269,8 @@ Attributes
     The name of the resource to be created in the target binary
 * **path** *(optional=no, default=N/A)*
     The path to the file to be added to the resource
+* **url** *(optional=yes, default=N/A)*
+    Written by the configuration editor dfir-orc-forge (where the tool is downloaded from). ToolEmbed ignores it.
 
 Example
 -------
@@ -362,6 +372,8 @@ Attributes
     The name attribute is the name of the resource to be created in the target binary
 * **path** *(optional=no, default=N/A)*
     The file system path to the file to be added to the resource relative to the current directory.
+* **url** *(optional=yes, default=N/A)*
+    Written by the configuration editor dfir-orc-forge (where the tool is downloaded from). ToolEmbed ignores it.
 
 Example
 -------
@@ -378,7 +390,7 @@ This creates a resource named "Tools" in the 7zip file format. This archive will
 * ``DFIR-Orc_x64.exe`` copied from ``.\tools\DFIR-Orc_x64.exe``
 * ``autorunsc.exe`` copied from ``.\tools\autorunsc.exe``
 
-These paths are relative to the directory where ``DFIR-Orc.exe toolembed`` is launched.
+These paths are relative to the directory of the configuration file (before 10.3.0, they were relative to the directory where ToolEmbed was launched).
 
 `Back to Root <#anchor-root-toolembed>`_
 
@@ -430,3 +442,17 @@ Allow ToolEmbed to overwrite an existing output binary.
 
     DFIR-Orc.exe ToolEmbed /config=DFIR-Orc_embed.xml /out=DFIR-Orc.exe /force
 
+.. _toolembed-upload-checks:
+
+Upload Configuration Checks
+===========================
+
+Since 10.4.0, when ToolEmbed embeds a WolfLauncher configuration (the ``WOLFLAUNCHER_CONFIG`` resource, whatever the file name), it reads its ``upload`` and ``uploads`` elements:
+
+* a WolfLauncher configuration that cannot be read is refused,
+* an upload configuration that cannot work, or that is insecure without the attribute that allows it, is refused and no binary is produced,
+* other risky configurations produce a warning, for instance each upload to a Windows share (where a fake or intercepted server can obtain an NTLM response, or an anonymous connection is made), or outline, outcome, log and console files left in clear text.
+
+The same rules are applied again when the upload starts.
+
+.. warning:: In 10.4.1, these checks are run when embedding with ``/config``, not with ``/embed`` or ``/fromdump``. A configuration embedded with ``/embed`` is still checked when the upload starts.
