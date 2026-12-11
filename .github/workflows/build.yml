@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - uses: DFIR-ORC/actions-checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0  # required: sphinx-multiversion checks out every branch
 
@@ -41,13 +41,13 @@ jobs:
         run: Copy-Item -Force .\source\_static\root_redirect.html .\build\html\index.html
 
       - name: Upload html artifact
-        uses: actions/upload-artifact@v4
+        uses: DFIR-ORC/actions-upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: dfir-orc-doc.zip
           path: .\build\html
 
       - name: Upload singlehtml artifact
-        uses: actions/upload-artifact@v4
+        uses: DFIR-ORC/actions-upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: dfir-orc-doc-singlehtml.zip
           path: .\build\singlehtml
