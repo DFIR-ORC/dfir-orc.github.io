@@ -22,6 +22,9 @@ To help getting started, a tutorial describes step by step a few scenarios.
     resources
     cli_options
     wolf_config
+    upload
     ToolEmbed
     orc_local_config
+    outline
+    outcome
 
