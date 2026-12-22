@@ -132,6 +132,8 @@ All these configuration files and options are evaluated by a configured binary, 
 DFIR ORC Execution
 ==================
 
+.. seealso:: :doc:`execution_footprint` details the processes created during a run, with their command lines.
+
 As explained in :doc:`platforms`, most DFIR ORC collection tasks involving the NTFS Master File Table parser (NTFSInfo, GetThis) require administrative privilege to execute successfully.
 
 .. warning:: Administrative privilege is always requested when DFIR ORC is executed. If absent, a UAC elevation prompt may be triggered depending on the system configuration.

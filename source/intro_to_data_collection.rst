@@ -9,3 +9,4 @@ This part of the documentation aims to explain the basics of the inner workings 
 
     design_principles
     architecture
+    execution_footprint
